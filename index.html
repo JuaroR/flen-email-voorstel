@@ -284,7 +284,7 @@ const I = {
 const IMG = 'assets/mail/';
 
 /* ---------- modules: één functie per sectiemodule; data-mod = naam in HubSpot ---------- */
-const m = (name, html, fixed) => `<div class="mod${fixed ? ' fixed' : ''}" data-mod="${name.replace(/ · ([^·]+)$/, ' ($1)').replace(/ · /g, ' ')}">${html}</div>`;
+const m = (name, html, fixed) => `<div class="mod${fixed ? ' fixed' : ''}" data-mod="${(x => x.length > 2 ? x[0] + ' ' + x[1] + ' (' + x.slice(2).join(', ') + ')' : x.join(' '))(name.split(' · '))}">${html}</div>`;
 const btn = b => `<a class="btn${b.sec ? ' sec' : ''}" href="#">${b.icon ? I[b.icon] : ''}${b.t}</a>`;
 const btns = a => a && a.length ? `<div class="btns">${a.map(btn).join('')}</div>` : '';
 const ps = a => (a || []).map(x => `<p class="p">${x}</p>`).join('');
