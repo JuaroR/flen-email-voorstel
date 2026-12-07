@@ -123,13 +123,13 @@
   var fab = el('button', 'fb-fab', 'Feedback <span class="fb-n">0</span>'); fab.type = 'button';
   var panel = el('aside', 'fb-panel'); panel.hidden = true; panel.setAttribute('aria-label', 'Feedback');
   panel.innerHTML =
-    '<div class="fb-head"><b>Feedback op <span class="fb-view">deze pagina</span></b><button type="button" class="fb-x" aria-label="Sluiten">×</button></div>' +
-    (REMOTE ? '' : '<div class="fb-note">Testmodus: comments worden alleen in deze browser bewaard.</div>') +
-    '<div class="fb-tools"><button type="button" class="fb-add">+ Comment plaatsen</button>' +
-    '<span class="fb-who" hidden>Je reageert als <b></b> · <button type="button">Naam wijzigen</button></span>' +
-    '<div class="fb-tabs"><button type="button" data-tab="open" aria-pressed="true">Open</button><button type="button" data-tab="res" aria-pressed="false">Opgelost</button></div></div>' +
+    '<div class="fb-head"><b>Feedback on <span class="fb-view">this page</span></b><button type="button" class="fb-x" aria-label="Close">×</button></div>' +
+    (REMOTE ? '' : '<div class="fb-note">Test mode: comments are only saved in this browser.</div>') +
+    '<div class="fb-tools"><button type="button" class="fb-add">+ Add a comment</button>' +
+    '<span class="fb-who" hidden>Commenting as <b></b>, <button type="button">change name</button></span>' +
+    '<div class="fb-tabs"><button type="button" data-tab="open" aria-pressed="true">Open</button><button type="button" data-tab="res" aria-pressed="false">Resolved</button></div></div>' +
     '<div class="fb-list"></div>';
-  var bar = el('div', 'fb-bar', '<span>Klik op de plek waar je een comment wilt plaatsen.</span><button type="button">Annuleer</button>'); bar.hidden = true;
+  var bar = el('div', 'fb-bar', '<span>Click the spot where you want to add a comment.</span><button type="button">Cancel</button>'); bar.hidden = true;
   var layer = el('div', 'fb-layer');
   var pop = el('div', 'fb-pop'); pop.hidden = true;
   root.appendChild(fab); root.appendChild(panel); root.appendChild(bar);
@@ -187,7 +187,7 @@
       if (c.resolved && tab !== 'res' && openId !== c.id) return;
       var p = posOf(c), b = el('button', 'fb-pin' + (c.resolved ? ' is-res' : '') + (openId === c.id ? ' is-on' : ''), String(numberOf(c)));
       b.type = 'button'; b.style.left = p.x + 'px'; b.style.top = p.y + 'px';
-      b.setAttribute('aria-label', 'Comment ' + numberOf(c) + ' van ' + c.author);
+      b.setAttribute('aria-label', 'Comment ' + numberOf(c) + ' by ' + c.author);
       b.addEventListener('click', function (e) { e.stopPropagation(); openThread(c.id); });
       layer.appendChild(b);
     });
@@ -198,7 +198,7 @@
     // lijst
     var list = panel.querySelector('.fb-list');
     var shown = tops().filter(function (c) { return tab === 'res' ? c.resolved : !c.resolved; });
-    list.innerHTML = shown.length ? '' : '<div class="fb-empty">' + (tab === 'res' ? 'Nog niets opgelost.' : 'Nog geen open comments op deze pagina.') + '</div>';
+    list.innerHTML = shown.length ? '' : '<div class="fb-empty">' + (tab === 'res' ? 'Nothing resolved yet.' : 'No open comments on this page yet.') + '</div>';
     shown.forEach(function (c) {
       var n = replies(c.id).length;
       var it = el('button', 'fb-item',
@@ -228,7 +228,7 @@
   function closePop() { pop.hidden = true; openId = null; draft = null; render(); }
 
   function nameField() {
-    return getName() ? '' : '<label class="fb-lbl">Je naam<input class="fb-name" placeholder="Voor- en achternaam" maxlength="80" autocomplete="name"></label>';
+    return getName() ? '' : '<label class="fb-lbl">Your name<input class="fb-name" placeholder="First and last name" maxlength="80" autocomplete="name"></label>';
   }
   function readName(scope) {
     var f = scope.querySelector('.fb-name'); if (f) { var v = f.value.trim(); if (v) setName(v); return v; }
@@ -242,24 +242,24 @@
       return '<div class="fb-msg' + (i ? ' reply' : '') + '"><span class="fb-meta"><b style="color:#1f1f1f">' + esc(m.author) + '</b> · ' + when(m.created_at) + '</span><p>' + esc(m.body) + '</p></div>';
     }).join('');
     pop.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center"><b>Comment ' + numberOf(c) + '</b><button type="button" class="fb-x" data-act="close" aria-label="Sluiten">×</button></div>' +
-      (c.resolved ? '<span class="fb-status">Opgelost' + (c.resolved_by ? ' door ' + esc(c.resolved_by) : '') + '</span>' : '') +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b>Comment ' + numberOf(c) + '</b><button type="button" class="fb-x" data-act="close" aria-label="Close">×</button></div>' +
+      (c.resolved ? '<span class="fb-status">Resolved' + (c.resolved_by ? ' by ' + esc(c.resolved_by) : '') + '</span>' : '') +
       msgs +
       nameField() +
-      '<textarea class="fb-body" placeholder="Antwoord…" maxlength="4000"></textarea>' +
+      '<textarea class="fb-body" placeholder="Reply…" maxlength="4000"></textarea>' +
       '<span class="fb-err" hidden></span>' +
-      '<div class="fb-row"><button type="button" class="fb-btn ghost" data-act="toggle">' + (c.resolved ? 'Heropenen' : 'Resolve') + '</button><button type="button" class="fb-btn" data-act="reply">Antwoorden</button></div>';
+      '<div class="fb-row"><button type="button" class="fb-btn ghost" data-act="toggle">' + (c.resolved ? 'Reopen' : 'Resolve') + '</button><button type="button" class="fb-btn" data-act="reply">Reply</button></div>';
     render();
   }
 
   function openComposer(d) {
     draft = d; openId = null;
     pop.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center"><b>Nieuwe comment</b><button type="button" class="fb-x" data-act="close" aria-label="Sluiten">×</button></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b>New comment</b><button type="button" class="fb-x" data-act="close" aria-label="Close">×</button></div>' +
       nameField() +
-      '<label class="fb-lbl">Je comment<textarea class="fb-body" placeholder="Wat wil je hier aanpassen of vragen?" maxlength="4000"></textarea></label>' +
+      '<label class="fb-lbl">Your comment<textarea class="fb-body" placeholder="What would you like to change or ask here?" maxlength="4000"></textarea></label>' +
       '<span class="fb-err" hidden></span>' +
-      '<div class="fb-row"><button type="button" class="fb-btn ghost" data-act="close">Annuleer</button><button type="button" class="fb-btn" data-act="post">Plaatsen</button></div>';
+      '<div class="fb-row"><button type="button" class="fb-btn ghost" data-act="close">Cancel</button><button type="button" class="fb-btn" data-act="post">Post</button></div>';
     render(); placePopAt(d.page_x, d.page_y);
     var f = pop.querySelector('.fb-name') || pop.querySelector('.fb-body'); f.focus();
   }
@@ -273,7 +273,7 @@
     var body = (pop.querySelector('.fb-body') || {}).value || '';
     if (act === 'post' || act === 'reply') {
       var name = readName(pop);
-      if (!name) return showErr('Vul je naam in.');
+      if (!name) return showErr('Enter your name.');
       if (!body.trim()) return showErr('Schrijf eerst een comment.');
       b.disabled = true;
       var row = { site: SITE, page: PAGE, author: name, body: body.trim() };
@@ -283,18 +283,18 @@
         items.push(saved);
         if (act === 'post') { draft = null; tab = 'open'; syncTabs(); openThread(saved.id); }
         else openThread(openId);
-      }).catch(function (err) { b.disabled = false; showErr('Plaatsen mislukt. Probeer het opnieuw.'); console.warn(err); });
+      }).catch(function (err) { b.disabled = false; showErr('Could not post. Please try again.'); console.warn(err); });
     }
     if (act === 'toggle') {
       var c = find(openId); if (!c) return;
       var who = readName(pop);
-      if (!c.resolved && !who) return showErr('Vul je naam in.');
+      if (!c.resolved && !who) return showErr('Enter your name.');
       b.disabled = true;
       var fields = c.resolved ? { resolved: false, resolved_by: null, resolved_at: null } : { resolved: true, resolved_by: who, resolved_at: new Date().toISOString() };
       api.patch(c.id, fields).then(function (saved) {
         Object.assign(c, saved || fields);
         if (c.resolved) closePop(); else openThread(c.id);
-      }).catch(function (err) { b.disabled = false; showErr('Opslaan mislukt. Probeer het opnieuw.'); console.warn(err); });
+      }).catch(function (err) { b.disabled = false; showErr('Could not save. Please try again.'); console.warn(err); });
     }
   });
 

@@ -86,18 +86,18 @@
   bar.innerHTML =
     '<div class="lsb-box"><div class="lsb-start">' +
     '<a class="lsb-logo" href="https://www.leadstreet.be" target="_blank" rel="noopener" aria-label="leadstreet"><img src="assets/img/leadstreet-logo.png" alt="leadstreet"></a>' +
-    '<span class="lsb-ctx">' + esc(TITLE) + (BRAND ? ' voor <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
-    '<div class="lsb-nav" role="navigation" aria-label="Voorstel">' +
+    '<span class="lsb-ctx">' + esc(TITLE) + (BRAND ? ' for <b>' + esc(BRAND) + '</b>' : '') + '</span>' +
+    '<div class="lsb-nav" role="navigation" aria-label="Proposal">' +
     (NAV === null ? link('index.html', 'Pagina\'s') + link('modules.html', 'Modules') : NAV.split(';').filter(Boolean).map(function (n) { var p = n.split('|'); return link(p[1] || '#', p[0]); }).join('')) +
     (OTHER_URL ? '<a href="' + esc(OTHER_URL) + '">' + esc(OTHER) + ' →</a>' : '') +
     '</div></div>' +
     '<div class="lsb-end">' +
-    '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">Contactpersoon</span></button>' +
+    '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">Your contact</span></button>' +
     '<div class="lsb-card" hidden>' +
-    '<div class="lsb-who">' + avatar() + '<div><b>' + esc(CONTACT.name) + '</b><span>' + esc(CONTACT.role ? CONTACT.role + ' · leadstreet' : 'Je aanspreekpunt bij leadstreet') + '</span></div></div>' +
+    '<div class="lsb-who">' + avatar() + '<div><b>' + esc(CONTACT.name) + '</b><span>' + esc(CONTACT.role ? CONTACT.role + ' · leadstreet' : 'Your contact at leadstreet') + '</span></div></div>' +
     '<div class="lsb-row"><a href="mailto:' + esc(CONTACT.email) + '">' + esc(CONTACT.email) + '</a>' +
     (CONTACT.phone ? '<a href="tel:' + esc(CONTACT.phone.replace(/\s/g, '')) + '">' + esc(CONTACT.phone) + '</a>' : '') + '</div>' +
-    '<a class="lsb-cta" href="' + esc(mail) + '">Stuur een mail</a>' +
+    '<a class="lsb-cta" href="' + esc(mail) + '">Send an email</a>' +
     '</div></div>' +
     '</div></div>';
 
