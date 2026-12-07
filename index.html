@@ -227,7 +227,7 @@
 .swr i{display:block;height:40px;border-radius:10px;margin-bottom:5px;border:1px solid rgba(0,0,0,.06)}
 .swr b{display:block;color:#0b0a0a;font-size:12px}
 .fontdemo{font-family:var(--mont);color:var(--blue);border:1px solid #e5e5e5;border-radius:16px;padding:14px 16px}
-.fontdemo b{font-weight:700;font-size:26px;display:block}
+.fontdemo b{font-weight:600;font-size:24px;display:block;line-height:1.2;margin-bottom:6px}
 .fontdemo span{font-size:13px;color:var(--ink)}
 .ov{max-width:1100px;gap:20px}
 .ovc{background:#fff;border:1px solid #e5e5e5;border-radius:24px;padding:22px;font-family:Archivo,Arial,sans-serif}
@@ -435,18 +435,11 @@ const themeOf = v => ({ news: 't-news', onb: 't-onb', sub: 't-sub', evt: 't-evt'
 const labelOf = v => ({ news: 'Newsletter', onb: 'Welcome', sub: 'Stay connected', evt: 'Event', edu: 'Education' })[groupOf(v)];
 
 function overview() {
-  document.querySelector('.app').classList.add('solo'); $('#side').innerHTML = '';
-  $('#stage').innerHTML = `<div class="intro">
-    <h1>Email templates voor Flen Health</h1>
-    <p>Hetzelfde merk, maar zonder Photoshop. Elke mail is opgebouwd uit vaste sectiemodules in HubSpot. Het team vult alleen nog tekst en beelden in. Kleuren, knoppen, footer en de Flamicare-lijn staan vast en kunnen niet stukgaan.</p>
-    <div class="cols"><div><h3>Wat er verandert</h3><ol>
-      <li><b>Echte tekst in plaats van beelden.</b> Leesbaar op een gsm, in dark mode en als beelden uit staan. Beter voor spamfilters en toegankelijkheid.</li>
-      <li><b>Eén lettertype: Montserrat</b>, hetzelfde als de website. Rustiger gezet dan nu: geen hoofdletters, normale spatiëring en titels in bold blauw. Rood alleen voor knoppen en één accentzin. Standaard SemiBold (Type C). Met de knoppen Type A, B en C bij elke mail vergelijk je de zwaartes.</li>
-      <li><b>Twee signatuurelementen</b> uit de packshots: de spectrumbalk en de diagonaal. Ze maken elke mail herkenbaar Flen.</li>
-      <li><b>Een kleur per type mail</b> in het heropaneel, zodat een lezer meteen ziet wat voor mail het is.</li>
-      <li><b>Een volledige footer</b>: adres, voorkeuren, uitschrijven en de vermelding voor medische hulpmiddelen. Die ontbrak.</li></ol></div>
-    <div><h3>Tokens (email = website)</h3><div class="swr">${[['#023EA5', 'Blue', 'titels'], ['#E30613', 'Red', 'knoppen'], ['#0096DC', 'Sky', 'accent'], ['#FBB900', 'Yellow', 'events'], ['#0A8F96', 'Teal', 'education'], ['#0B1F55', 'Navy', 'footer'], ['#EEF1F5', 'Grey', 'vlakken']].map(s => `<div><i style="background:${s[0]}"></i><b>${s[1]}</b>${s[0]}<br>${s[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>balk</div></div>
-      <div class="fontdemo"><b>Montserrat SemiBold</b><span>Montserrat Regular voor lopende tekst. Terugval: Arial.</span></div></div></div></div>
+  document.querySelector('.app').classList.remove('solo');
+  $('#side').innerHTML = `<h2>Kleuren en font</h2>
+    <div class="swr">${[['#023EA5', 'Blue', 'titels'], ['#E30613', 'Red', 'knoppen'], ['#0096DC', 'Sky', 'accent'], ['#FBB900', 'Yellow', 'events'], ['#0A8F96', 'Teal', 'education'], ['#0B1F55', 'Navy', 'footer'], ['#EEF1F5', 'Grey', 'vlakken']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>balk</div></div>
+    <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titels. Lopende tekst in Montserrat Regular, terugval Arial.</span></div>`;
+  $('#stage').innerHTML = `
     <div class="ov">${Object.entries(T).map(([k, g]) => `
     <div class="ovc${g.isWeb ? ' web' : ''}"><h3><i style="background:${g.color === 'spectrum' ? 'var(--spectrum)' : g.color}"></i>${g.name}${g.isNew ? '<span class="new">nieuw</span>' : ''}</h3><p class="why">${g.why}</p>
       <div class="mini" data-go="${k}:0"><div>${renderV(g.versions[0])}</div></div>
