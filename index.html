@@ -445,11 +445,7 @@ function overview() {
       <div class="mini" data-go="${k}:0"><div>${renderV(g.versions[0])}</div></div>
       <table>${g.versions.map((v, i) => `<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table>
     </div>`).join('')}</div>
-    <div class="exc"><h2>Uitzonderingen op de leadstreet-standaard</h2><p>Drie modules die niet in de standaardkit zitten. Ze komen in <code>UITZONDERINGEN.md</code>.</p>
-    <table><tr><th>Module</th><th>Waarom</th></tr>
-    <tr><td>LS Kerncijfer</td><td>Flen communiceert met één sterk klinisch getal (“100% to the wound bed”). Groot getal, voetnoot en packshot.</td></tr>
-    <tr><td>LS Download</td><td>De grijze downloadstrook staat in 3 van de 4 huidige mails. Collage, rode knop en wat erin zit.</td></tr>
-    <tr><td>LS Flamicare-lijn</td><td>Vast blok met de vier productcategorieën. Het team zet het aan of uit en kiest de titel. Beelden en links staan vast.</td></tr></table></div>`;
+`;
   const fit = () => document.querySelectorAll('.mini').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; });
   fit(); requestAnimationFrame(fit); setTimeout(fit, 400);
 }
