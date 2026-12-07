@@ -1,0 +1,78 @@
+/* ls-ui.css · leadstreet-UI voor voorstelpagina's (Archivo, neutrale grijzen, rood #d02329, pills, kaarten 24px).
+   Alleen voor de interface rond het voorstel. Wat je toont (mockups, mails, pagina's) houdt de stijl van de klant.
+   Laad na je eigen CSS:  <link rel="stylesheet" href="ls-ui.css">
+   Vaste klassen: .app (.solo = zonder zijpaneel) · .stage · .bar > .vers (versieknoppen) + .ctrls > .seg (segmentschakelaar) + label>input[type=checkbox] (toggle)
+                  .frame (canvas) · .side (zijkaart) · .ov > .ovc (overzichtskaarten) met .mini (preview) en table (versielijst) */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap");
+*{box-sizing:border-box}
+body{margin:0}
+.app{max-width:1280px;margin:0 auto;padding:28px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.app.solo{grid-template-columns:1fr}.app.solo .side{display:none}
+@media (max-width:1000px){.app{grid-template-columns:1fr}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;width:100%}
+.vers,.seg{display:flex;flex-wrap:wrap}
+.vers button,.seg button{cursor:pointer}
+.bar label{display:flex;align-items:center;cursor:pointer}
+.frame{width:100%;display:flex;justify-content:center;overflow-x:auto}
+.side{position:sticky;top:96px}
+.side ol{margin:0}
+.sw{display:flex;gap:6px}.sw i{display:block;border:1px solid rgba(0,0,0,.06)}
+.ov{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.ov{grid-template-columns:1fr}}
+.mini{width:100%;aspect-ratio:600/820;overflow:hidden;position:relative;background:#fff;border:1px solid #e5e5e5;margin-bottom:12px;cursor:pointer}
+.mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
+.mini>*{position:absolute;top:0;left:0;transform-origin:0 0;width:600px;max-width:none}
+.ovc table{width:100%;border-collapse:collapse}
+.ovc td{vertical-align:top}.ovc td:first-child{width:46px}.ovc td small{display:block}
+/* leadstreet-nav: menu-items via data-nav in ls-bar.js; geef ze desgewenst een kleurblokje:
+   .lsb-nav a[href="#mijn-view"]::before{content:"";width:10px;height:10px;margin-right:8px;display:inline-block;background:#…} */
+.lsb .lsb-start{flex:1 1 auto;min-width:0}
+.lsb .lsb-nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+.lsb .lsb-nav::-webkit-scrollbar{display:none}
+@media (max-width:1280px){.lsb .lsb-ctx{display:none}}
+@media (max-width:1100px){.lsb .lsb-name{display:none}.lsb .lsb-me>button{padding:3px}.lsb .lsb-nav{gap:4px}}
+/* ===== leadstreet UI (chrome only; the emails keep the MeetDistrict style) ===== */
+:root{--ls-red:#d02329;--ls-ink:#0b0a0a;--ls-text:#404040;--ls-muted:#737373;--ls-line:#e5e5e5;--ls-bg:#f5f5f5;--ls-card:#fafafa;--ls-font:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--ls-bg)}
+.app{font-family:var(--ls-font);color:var(--ls-text);padding-top:28px}
+.bar{justify-content:space-between;gap:12px 16px}
+.vers{gap:8px}
+.ctrls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.vers button,.seg button{font-family:var(--ls-font);font-weight:600;font-size:14px;line-height:20px;border-radius:9999px;padding:8px 16px;border:1px solid var(--ls-line);background:#fff;color:var(--ls-text);transition:border-color .15s,background .15s,color .15s}
+.vers button:hover{border-color:#bdbdbd}
+.vers button[aria-pressed=true]{background:var(--ls-ink);border-color:var(--ls-ink);color:#fafafa}
+.seg{background:#ebebeb;border-radius:9999px;padding:3px;gap:0}
+.seg button{border:0;background:transparent;padding:6px 14px;color:var(--ls-muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ls-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bar label{font-family:var(--ls-font);font-weight:600;font-size:14px;color:var(--ls-text);gap:8px}
+.bar input[type=checkbox]{-webkit-appearance:none;appearance:none;width:34px;height:20px;border-radius:9999px;background:#d4d4d4;position:relative;cursor:pointer;margin:0;transition:background .15s;flex:0 0 34px}
+.bar input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.bar input[type=checkbox]:checked{background:var(--ls-red)}
+.bar input[type=checkbox]:checked::after{transform:translateX(14px)}
+.frame{background:#ececec;border-radius:24px;padding:32px 0}
+.side{font-family:var(--ls-font);background:var(--ls-card);border:1px solid var(--ls-line);border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(0,0,0,.18)}
+.side h2{font-family:var(--ls-font);font-weight:700;font-size:22px;line-height:28px;color:var(--ls-ink);margin-bottom:8px}
+.side .use{font-size:14px;line-height:21px;color:var(--ls-muted)}
+.side .use b{color:var(--ls-ink)!important}
+.side h3{font-family:var(--ls-font);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--ls-muted);margin:20px 0 10px}
+.side ol{font-size:14px;line-height:20px;padding-left:22px}
+.side ol li::marker{color:var(--ls-red);font-weight:700}
+.side li b{color:var(--ls-ink)}
+.sw i{width:30px;height:30px;border-radius:8px}
+.note{font-size:12px;line-height:18px;color:var(--ls-muted);border-top:1px solid var(--ls-line);margin-top:20px;padding-top:14px}
+.ov{gap:24px;max-width:none}
+.ovc{font-family:var(--ls-font);background:var(--ls-card);border:1px solid var(--ls-line);border-radius:24px;padding:24px;transition:border-color .15s,box-shadow .15s}
+.ovc:hover{border-color:#d4d4d4;box-shadow:0 14px 34px -20px rgba(0,0,0,.25)}
+.ovc h3{font-family:var(--ls-font);font-weight:700;font-size:22px;color:var(--ls-ink)}
+.ovc h3 svg{border-radius:8px}
+.ovc .why{font-size:14px;line-height:21px;color:var(--ls-muted);margin-bottom:16px}
+.mini{border-radius:16px;border-color:var(--ls-line)}
+.ovc table{font-size:14px}
+.ovc td{border-top:1px solid var(--ls-line);padding:10px 0}
+.ovc td:first-child{color:var(--ls-red);font-weight:700}
+.ovc td a{color:var(--ls-ink)!important;text-decoration:none;font-weight:600}
+.ovc tr:hover td a{color:var(--ls-red)!important}
+.ovc td a::after{content:" →";color:var(--ls-red);opacity:0;transition:opacity .15s}
+.ovc tr:hover td a::after{opacity:1}
+.ovc td small{color:var(--ls-muted)}
