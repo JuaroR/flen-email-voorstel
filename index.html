@@ -102,13 +102,17 @@
 .dl .h3{margin-bottom:16px}
 .dl img{width:100%;display:block}
 .dl ul{list-style:none;margin:16px 0 0;padding:0;font:500 15px/1.5 var(--mont);color:var(--blue)}
-.dl li{padding-left:22px;position:relative;margin-bottom:4px}
-.dl li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--yel)}
+.dl li{padding:8px 0;border-bottom:1px solid var(--line)}
+.cov{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cov .cb{background:var(--skyt);padding:24px 22px 30px;min-height:118px}
+.cov .cb span{display:block;font:600 13px/1.3 var(--mont);color:var(--sky)}
+.cov .cb b{display:block;font:var(--hw) 20px/1.25 var(--mont);letter-spacing:var(--ht);color:var(--blue);margin-top:8px}
+.cov .cf{padding:12px 22px}.cov .cf img{height:22px;width:auto;display:block}
 .dl .btns{margin-top:0}
 /* cards */
 .cards .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
 .cards.v3 .grid{grid-template-columns:repeat(3,1fr);gap:14px}
-.cards.v3 .card .ph{aspect-ratio:1/1}
+.cards.v3 .card .ph{aspect-ratio:4/3}
 @container (max-width:480px){.cards .grid{grid-template-columns:1fr}.cards.v3 .grid{grid-template-columns:1fr 1fr}}
 .card .cl{font:700 15px/1.3 var(--mont);letter-spacing:0;color:var(--blue);margin:0 0 10px}
 .card .ph{aspect-ratio:16/10}
@@ -194,6 +198,7 @@
 .wprod .bar{height:6px}
 .wedu{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
 .wedu .ph{aspect-ratio:16/10}
+.wcov{aspect-ratio:16/10;display:flex}.wcov .cov{flex:1;display:flex;flex-direction:column}.wcov .cb{flex:1}
 .wedu .cl{margin-top:16px}
 .wedu .h3{font-size:20px}
 .wband{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:56px;border-radius:0 0 80px 0;margin:0 56px 72px}
@@ -303,7 +308,8 @@ function hero(o) {
 const stat = o => m('LS · Kerncijfer (nieuw)', `<div class="stat pad" style="padding-top:20px"><div class="row"><div><p class="k2">${o.pre}</p><p class="num">${o.num}</p><p class="lbl">${o.post}</p>${o.fn ? `<p class="fn">${o.fn}</p>` : ''}</div><div style="flex:0 0 38%"><img class="pk" src="${IMG + o.img}" alt=""></div></div></div>`);
 const text = o => m('LS · Tekst', `<div class="pad" style="padding-top:${o.top ?? 20}px;padding-bottom:${o.bot ?? 20}px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="${o.small ? 'h3' : 'h2'}">${o.h}</h2>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}</div>`);
 const imgtext = o => m('LS · Beeld + tekst' + (o.flip ? ' · beeld rechts' : ''), `<div class="it pad${o.topAlign ? ' top' : ''}" style="padding-top:${o.top ?? 24}px;padding-bottom:${o.bot ?? 24}px"><div class="row" style="${o.flip ? 'flex-direction:row-reverse' : ''}"><div class="img" style="flex:0 0 ${o.w || 36}%"><img src="${IMG + o.img}" alt=""></div><div>${o.k ? `<p class="k">${o.k}</p>` : ''}${o.blocks.map(b => `<div class="blk">${b.h ? `<h3 class="h3">${b.h}</h3>` : ''}${ps(b.p)}</div>`).join('')}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}</div></div></div>`);
-const download = o => m('LS · Download (nieuw)', `<div class="dl pad">${o.t ? `<h3 class="h3">${o.t}</h3>` : ''}<div class="row"><div style="flex:0 0 52%"><img src="${IMG + (o.img || 'download-collage.jpg')}" alt=""></div><div>${btns([{ t: o.btn || 'Download', icon: 'dl' }])}<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`);
+const cover = d => `<div class="cov"><div class="cb"><span>${d[0]}</span><b>${d[1]}</b></div><div class="spec"></div><div class="cf"><img src="${IMG}flen-health-logo.png" alt=""></div></div>`;
+const download = o => m('LS · Download (nieuw)', `<div class="dl pad">${o.t ? `<h3 class="h3">${o.t}</h3>` : ''}<div class="row"><div style="flex:0 0 52%">${cover(o.doc)}</div><div>${btns([{ t: o.btn || 'Download', icon: 'dl' }])}<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`);
 const cards = o => m('LS · Kaarten · ' + (o.v3 ? 'video' : 'grid'), `<div class="cards pad${o.v3 ? ' v3' : ''}" style="padding-top:${o.top ?? 32}px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="h2">${o.h}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}<div class="ph" style="background-image:url(${IMG + c.img});background-position:${c.pos || 'center'}"></div>${c.t || c.play ? `<p class="ct">${c.t || ''}${c.play ? `<a href="#">${c.t ? 'Watch' : 'Watch the video'}</a>` : ''}</p>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
 const PRODUCTS = [['Clean', 'Flamirins', 'pk-flamirins.jpg'], ['Heal', 'Flaminal', 'pk-flaminal.jpg'], ['Repair', 'Flamigel', 'pk-flamigel.jpg'], ['Soothe', 'extra calm', 'pk-extracalm.jpg']];
 const products = t => m('LS · Flamicare-lijn (nieuw, vast)', `<div class="prod pad" style="padding-top:28px"><h2 class="h3" style="margin-bottom:6px">${t}</h2><div class="grid">${PRODUCTS.map(p => `<div class="p1"><img src="${IMG + p[2]}" alt="${p[1]}"></div>`).join('')}</div><div class="bar"></div><div class="lbls">${PRODUCTS.map(p => `<a href="#">${p[0]}<small>${p[1]}</small></a>`).join('')}</div></div>`, false);
@@ -318,14 +324,14 @@ const mail = (theme, label, mods) => `<div class="mail ${theme}">${header(label)
 const T = {
   news: { name: 'Newsletter', color: '#023EA5', why: 'Maandelijkse nieuwsbrief voor zorgverleners: één hoofdonderwerp, kerncijfer, verdieping, download en video.', versions: [
     { id: 'N1', name: 'Maandelijkse nieuwsbrief', type: 'Gebaseerd op de huidige nieuwsbrief', use: 'Het vaste maandformaat. Elke maand een ander thema (DFU, brandwonden, AMR…), dezelfde opbouw.',
-      fill: ['Hero: foto, titel, link naar de video', 'Kerncijfer: getal, twee regels tekst, packshot kiezen', 'Tekst: titel en alinea’s', 'Download: titel, collage-beeld, wat erin zit', 'Video’s: 3 thumbnails met link', 'Flamicare-lijn: alleen de titel'],
+      fill: ['Hero: foto, titel, link naar de video', 'Kerncijfer: getal, twee regels tekst, packshot kiezen', 'Tekst: titel en alinea’s', 'Download: soort document, titel, wat erin zit, PDF', 'Video’s: 3 illustraties met titel en link', 'Flamicare-lijn: alleen de titel'],
       note: 'Het blauwe paneel onder de foto vervangt de tekst die nu in de foto staat. Zo blijft de titel leesbaar en vindbaar, ook als beelden uit staan.',
       mods: () => [
         hero({ lay: 'photo', img: 'ph-dfu.jpg', pos: '30% center', k: 'Video on diabetic foot ulcers', t: 'How to manage dead space in diabetic foot ulcers?', b: [{ t: 'Watch the video', icon: 'play' }] }),
         stat({ pre: 'Flaminal® contours', num: '100%', post: 'to the wound bed.*', fn: '* When applied correctly.', img: 'pk-flaminal.jpg' }),
         text({ h: 'Every step matters when living with diabetes.', small: true, p: ['In the management of diabetic foot ulcers, maintaining close and continuous contact with the wound bed is essential. Gaps between the dressing and the wound bed can create dead space, allowing exudate to accumulate.', 'Rheological data demonstrate that <b>Flaminal® provides continual 3D contouring</b> of the wound bed, moulding closely to the wound’s contours while remaining where it is applied throughout wear time.'] }),
-        download({ t: 'Rheology in DFU care', img: 'dl-dfu.jpg', list: ['1 clinical study', '1 case report'] }),
-        cards({ v3: true, h: 'Rheology in 30 sec', items: [{ img: 'vid-3.jpg', play: 1, t: 'Not all antimicrobial dressings work the same' }, { img: 'vid-1.jpg', play: 1, t: 'How Flaminal® provides antimicrobial protection' }, { img: 'vid-2.jpg', play: 1, t: 'Why debridement matters' }] }),
+        download({ t: 'Rheology in DFU care', doc: ['Clinical study and case report', 'Rheology in DFU care'], list: ['1 clinical study', '1 case report'] }),
+        cards({ v3: true, h: 'Rheology in 30 sec', items: [{ img: 'vida-3.jpg', play: 1, t: 'Not all antimicrobial dressings work the same' }, { img: 'vida-1.jpg', play: 1, t: 'How Flaminal® provides antimicrobial protection' }, { img: 'vida-2.jpg', play: 1, t: 'Why debridement matters' }] }),
         products('Introducing Flamicare')
       ] }
   ]},
@@ -337,7 +343,7 @@ const T = {
         text({ k: 'Who we are', h: 'Advancing wound and skin healing', p: ['Flen Health is a medical device company dedicated to advancing wound and skin healing. Through science-driven innovation, we develop solutions that support healthcare professionals in delivering effective care.'] }),
         products('Understand Flamicare'),
         text({ k: 'What makes us different', h: 'Supporting the body’s natural healing', p: ['Our portfolio <b>supports the body’s natural healing process</b>, with non-cytotoxic solutions that help preserve healthy tissue. Designed <b>to avoid contributing to antimicrobial resistance (AMR)</b>.'], accent: 'Your free Flaminal welcome pack is waiting for you:' }),
-        download({ img: 'dl-welcome.jpg', list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] })
+        download({ doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] })
       ] },
     { id: 'O2', name: 'Bericht van het Medical team', type: 'Gebaseerd op de huidige mail van Astrid', use: 'Tweede mail in de flow: een persoonlijke video van het medisch team, en een herinnering aan het welcome pack.',
       fill: ['Hero: aanhef (voornaam komt automatisch), zin, video-link, portret (PNG, uitgeknipt), naam en functie', 'Beeld + tekst: packshot en twee “Did you know?”-blokken', 'Download', 'Beeld + tekst: beeld en twee YouTube-knoppen'],
@@ -345,7 +351,7 @@ const T = {
       mods: () => [
         hero({ lay: 'split', t: 'Hi <span class="tok">Sijo</span>!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], img: 'portret-astrid.jpg', cap: ['Astrid Fremau', 'Head of Medical'] }),
         imgtext({ img: 'pk-flaminal.jpg', w: 34, topAlign: 1, blocks: [{ h: 'Did you know?', p: ['Flaminal® protects against microbes and preserves the cells that heal: antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic</b>.'] }, { h: 'Did you know?', p: ['Flaminal® covers different indications: leg ulcers, diabetic foot ulcers, partial thickness burns, post-surgical and traumatic wounds, pressure ulcers, skin tears, radiotherapy and oncology wounds.'] }], accent: 'If not, don’t forget to download your Flaminal welcome pack!' }),
-        download({ img: 'dl-welcome.jpg', list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
+        download({ doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
         imgtext({ img: 'laptop.jpg', w: 42, k: 'Explore more for free', blocks: [{ p: ['Our channels bring together expert insights, clinical evidence and product know-how.'] }], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
         products('Understand Flamicare')
       ] }
@@ -375,9 +381,9 @@ const T = {
       fill: ['Hero: titel en zin', 'Kaarten: 4 foto’s met label', 'Tekst: 3 inzichten', 'Download: slides of poster'],
       mods: () => [
         hero({ lay: 'announce', dots: 1, diag: 1, k: 'Event recap', t: 'Thank you for visiting us at <span class="tok">[congres]</span>', p: ['Missed a session? Here are the highlights and the material to take home.'] }),
-        cards({ top: 16, items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vid-1.jpg', play: 1 }, { l: 'The team', img: 'ph-team.jpg' }] }),
+        cards({ top: 16, items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vida-1.jpg', play: 1 }, { l: 'The team', img: 'ph-team.jpg' }] }),
         text({ h: 'Three things we learned', p: ['<b>1.</b> Dead space in DFU care deserves more attention.<br><b>2.</b> Supported self-care works, when patients get the right tools.<br><b>3.</b> AMR starts with the choices we make at the bedside.'] }),
-        download({ t: 'Take the presentations home', img: 'dl-dfu.jpg', list: ['Symposium slides', 'Poster', 'Case report'] })
+        download({ t: 'Take the presentations home', doc: ['Symposium', 'Presentations and poster'], list: ['Symposium slides', 'Poster', 'Case report'] })
       ] }
   ]},
   edu: { name: 'Education', color: '#0A8F96', why: 'Nieuw voorstel: webinars, klinische casussen en studies. Het kennismerk van Flen Health in de inbox.', isNew: 1, versions: [
@@ -396,7 +402,7 @@ const T = {
         hero({ lay: 'photo', img: 'ph-doctor.jpg', pos: 'center 30%', k: 'Case report', t: '<span class="tok">[Titel van de casus]</span>', p: ['A short line on patient, wound and outcome.'] }),
         stat({ pre: 'Wound closure in', num: '<span class="tok">6</span> wks', post: 'with Flaminal® Forte', fn: 'Source: [referentie]', img: 'pk-flaminal.jpg' }),
         text({ h: 'The case in short', small: true, p: ['Patient background, treatment protocol and the key turning point, in three to five sentences. The full report is one click away.'] }),
-        download({ t: 'Read the full case', img: 'dl-case.jpg', btn: 'Download PDF', list: ['Case report (PDF)', 'Photo documentation'] }),
+        download({ t: 'Read the full case', doc: ['Case report', '<span class="tok">[Titel van de casus]</span>'], btn: 'Download PDF', list: ['Case report (PDF)', 'Photo documentation'] }),
         cta({ contact: 1, t: 'Discuss a case with our Medical team', p: ['Direct access to Astrid and the team.'], b: [{ t: 'Contact the team' }] })
       ] }
   ]},
@@ -418,7 +424,7 @@ function website(mob) {
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
   <div class="wsec" style="background:var(--grey)"><p class="k" style="color:var(--teal)">Education</p><h2 class="h2">Big knowledge, small bites.</h2>
-    <div class="wedu">${[['ph-dfu.jpg', 'Video', 'How to manage dead space in diabetic foot ulcers'], ['ph-care.jpg', 'Webinar', 'Supported self-care in wound management'], ['dl-case.jpg', 'Case reports', 'Real cases, documented step by step']].map(c => `<div><div class="ph" style="background-image:url(${IMG + c[0]})"></div><p class="k cl" style="color:var(--sky)">${c[1]}</p><h3 class="h3">${c[2]}</h3></div>`).join('')}</div></div>
+    <div class="wedu">${[['ph-dfu.jpg', 'Video', 'How to manage dead space in diabetic foot ulcers'], ['ph-care.jpg', 'Webinar', 'Supported self-care in wound management'], ['cov', 'Case reports', 'Real cases, documented step by step']].map(c => `<div>${c[0] === 'cov' ? `<div class="wcov">${cover(['Case report', 'Partial thickness burn in a paediatric patient'])}</div>` : `<div class="ph" style="background-image:url(${IMG + c[0]})"></div>`}<p class="k cl" style="color:var(--sky)">${c[1]}</p><h3 class="h3">${c[2]}</h3></div>`).join('')}</div></div>
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Not your usual newsletter</p><h2 class="h2">What’s new every month, straight to your inbox.</h2></div><a class="btn" href="#">Keep me informed</a></div>
   <div class="spec"></div>
