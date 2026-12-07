@@ -455,7 +455,7 @@ function view() {
   const g = T[cur.t], v = g.versions[cur.v], mob = cur.vp === 'm';
   $('#stage').innerHTML = `<div class="bar">
       <div class="vers">${g.versions.map((y, i) => `<button data-i="${i}" aria-pressed="${i === cur.v}"><b>${y.id}</b>&nbsp; ${y.name}</button>`).join('')}</div>
-      <div class="ctrls"><div class="seg" title="Typografie testen">${['a', 'b', 'c'].map(x => `<button data-ty="${x}" aria-pressed="${cur.ty === x}">Type ${x.toUpperCase()}</button>`).join('')}</div>${v.web ? '' : `<label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Modulenamen</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
+      <div class="ctrls">${v.web ? '' : `<label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Modulenamen</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
     </div>
     <div class="frame ty-${cur.ty}${cur.mods ? ' show-mods' : ''}">${v.web ? `<div class="webwrap" id="ww">${renderV(v, mob)}</div>` : renderV(v, mob)}</div>`;
   const modNames = v.web ? [] : [...new Set([...$('#stage').querySelectorAll('.mod')].map(x => x.dataset.mod))];
