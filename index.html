@@ -535,7 +535,7 @@ const T = {
       note: 'The website runs on <b>Joomla (YOOtheme)</b> today, in red and grey. With this theme in HubSpot, the website, emails and landing pages share one style and one editor.',
       web: 1 },
     { id: 'H2', name: 'Landing page', type: 'Website theme preview', use: 'A landing page for a download, here the Flamigel self-care guide: the form sits in the hero, next to the cover and what the guide offers. Below it: what is inside, who wrote it, and a second button back to the form.',
-      note: 'The form is a <b>HubSpot form</b>. Every download lands in the CRM as a contact, with profession and country, and can start a follow-up email right away. The checkbox for the newsletter sets the opt-in.',
+      note: 'The form is a <b>HubSpot form</b>. Every download lands in the CRM as a contact, with profession, and can start a follow-up email right away. The checkbox for the newsletter sets the opt-in.',
       web: 2 }
   ]}
 };
@@ -608,7 +608,7 @@ function landing(mob) {
     <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Download the free guide</h2><p class="sub">Fill in your details and the guide is in your inbox within a minute.</p>
       <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
       ${f('Email', 'name@example.com')}
-      <div class="two">${f('I am a', 'Choose', 1)}${f('Country', 'Choose', 1)}</div>
+      ${f('I am a', 'Choose', 1)}
       <div class="ok"><s></s><span>Send me the monthly newsletter with tips, new evidence and webinars too.</span></div>
       <a class="btn" href="#">Download the guide${I.dl}</a>
       <p class="fine">We use your details to send the guide and, if you tick the box, the newsletter. <a href="#" style="color:var(--blue)">Privacy policy</a></p></div></div>
