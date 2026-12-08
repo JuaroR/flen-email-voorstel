@@ -295,6 +295,7 @@
 .lp-f .tel.need .fi{border-color:var(--sky)}
 .lp-f .known{display:flex;gap:10px;align-items:center;background:var(--skyt);border-radius:8px;padding:10px 14px;margin:0 0 18px;font:400 14px/1.4 var(--mont);color:var(--ink)}.lp-f .known a{margin-left:auto;color:var(--blue);font-weight:600;white-space:nowrap}
 .lp-f .three{display:grid;grid-template-columns:130px 1fr;gap:14px}
+.lp-f .addr{display:grid;grid-template-columns:110px 1fr 1fr;gap:14px}
 .lp-f .ta{display:block;margin-top:6px;height:84px;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font:400 15px/1.4 var(--mont);color:var(--mut)}
 .lp-f .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
 .lp-f .chips span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px var(--mont);color:var(--ink)}
@@ -327,7 +328,7 @@
 .ct-map li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px var(--mont);color:var(--blue)}
 .ct-map li.more{background:var(--blue);color:#fff;border-color:var(--blue)}
 @container (max-width:600px){
-  .ct .lp-h{grid-template-columns:1fr}.lp-f .three{grid-template-columns:1fr;gap:0}
+  .ct .lp-h{grid-template-columns:1fr}.lp-f .three{grid-template-columns:1fr;gap:0}.lp-f .addr{grid-template-columns:110px 1fr;gap:0 14px}.lp-f .addr label:last-child{grid-column:1/-1}
   .ct .lp-t>.ct-gets{order:3;margin-top:34px}.ct .lp-t>.ct-team{order:3;margin-top:28px}
   .ct-steps{grid-template-columns:1fr}.ct-map{grid-template-columns:1fr;gap:24px}
 }
@@ -610,7 +611,7 @@ const T = {
       note: 'Content from the Roadshow page on flenhealth.com. The form is a <b>HubSpot form</b>: the venue is a dropdown, so each registration lands in the CRM with its venue and can start the confirmation and reminder emails (E1, E2). The programme and times are an example.',
       web: 3 },
     { id: 'H3', name: 'Talk to a regional specialist', type: 'Landing page', use: 'A landing page for sales: a professional asks to be contacted by their regional Flen Health specialist. A longer form in the hero, grouped in three parts, so sales has what it needs to call back.',
-      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right regional specialist (office or distribution partner) with a workflow. For a known contact, HubSpot <b>prefills</b> name, email and profession, so they only add what is missing, like the work phone number. Phone, organisation, type, wound care area (for example burns, diabetic foot ulcers, leg ulcers, pressure injuries, surgical wounds, skin care), number of wounds per month (for example fewer than 10, 10 to 50, 50 to 200, more than 200) and products of interest go straight to the CRM record, and the task for sales is created automatically.',
+      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right regional specialist (office or distribution partner) with a workflow. For a known contact, HubSpot <b>prefills</b> name, email and profession, so they only add what is missing, like the work phone number. Phone, organisation, address, type, wound care area (for example burns, diabetic foot ulcers, leg ulcers, pressure injuries, surgical wounds, skin care), number of wounds per month (for example fewer than 10, 10 to 50, 50 to 200, more than 200) and products of interest go straight to the CRM record, and the task for sales is created automatically.',
       web: 4 }
   ]}
 };
@@ -757,8 +758,9 @@ function contactPage(mob) {
       ${v('I am a', 'Nurse', 1)}
       <p class="grp">Your organisation</p>
       <div class="two">${f('Organisation name', 'Hospital, clinic, practice')}${f('Type of organisation', 'Choose', 1)}</div>
+      ${f('Street and number', 'Street and number')}
+      <div class="addr">${f('Postal code', '9000')}${f('City', 'City')}${f('Country', 'Belgium', 1)}</div>
       <div class="two">${f('Main wound care area', 'Choose', 1)}${f('Wounds treated per month', 'Choose', 1)}</div>
-      <div class="three">${f('Postal code', '9000')}${f('Country', 'Belgium', 1)}</div>
       <p class="grp">Your question</p>
       <label>I am interested in <span class="opt">(optional)</span></label>
       <div class="chips"><span class="on"><s></s>Flaminal</span><span><s></s>Flamigel</span><span><s></s>Flamirins</span><span><s></s>extra calm</span><span><s></s>A demonstration</span><span><s></s>Ordering</span></div>
