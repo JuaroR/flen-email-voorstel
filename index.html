@@ -289,8 +289,11 @@
 /* contact landing page (H3) */
 .ct .lp-h{background:var(--skyt);grid-template-columns:1fr 540px}
 .lp-f .opt{font-weight:400;color:var(--mut)}
-.lp-f .ph{display:flex;margin-top:6px}.lp-f .ph .fi{margin-top:0}
-.lp-f .ph .cc{flex:0 0 92px;border-radius:8px 0 0 8px;border-right:0}.lp-f .ph .num{flex:1;border-radius:0 8px 8px 0}
+.lp-f .tel{display:flex;margin-top:6px}.lp-f .tel .fi{margin-top:0}
+.lp-f .tel .cc{flex:0 0 92px;border-radius:8px 0 0 8px;border-right:0}.lp-f .tel .num{flex:1;border-radius:0 8px 8px 0}
+.lp-f .fi.val{color:var(--ink);background-color:#F7F9FC}
+.lp-f .tel.need .fi{border-color:var(--sky)}
+.lp-f .known{display:flex;gap:10px;align-items:center;background:var(--skyt);border-radius:8px;padding:10px 14px;margin:0 0 18px;font:400 14px/1.4 var(--mont);color:var(--ink)}.lp-f .known a{margin-left:auto;color:var(--blue);font-weight:600;white-space:nowrap}
 .lp-f .three{display:grid;grid-template-columns:130px 1fr;gap:14px}
 .lp-f .ta{display:block;margin-top:6px;height:84px;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font:400 15px/1.4 var(--mont);color:var(--mut)}
 .lp-f .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
@@ -321,7 +324,7 @@
 .ct-map li.more{background:var(--blue);color:#fff;border-color:var(--blue)}
 @container (max-width:600px){
   .ct .lp-h{grid-template-columns:1fr}.lp-f .three{grid-template-columns:1fr;gap:0}
-  .ct-rep{margin-top:26px}.ct .lp-t>.ct-gets{order:3;margin-top:34px}.ct .lp-t>.ct-rep{order:3}
+  .ct .lp-t>.ct-gets{order:3;margin-top:34px}
   .ct-steps{grid-template-columns:1fr}.ct-map{grid-template-columns:1fr;gap:24px}
 }
 @container (max-width:600px){
@@ -603,7 +606,7 @@ const T = {
       note: 'Content from the Roadshow page on flenhealth.com. The form is a <b>HubSpot form</b>: the venue is a dropdown, so each registration lands in the CRM with its venue and can start the confirmation and reminder emails (E1, E2). The programme and times are an example.',
       web: 3 },
     { id: 'H3', name: 'Talk to a regional specialist', type: 'Website theme preview', use: 'A landing page for sales: a professional asks to be contacted by their regional Flen Health specialist. A longer form in the hero, grouped in three parts, so sales has what it needs to call back.',
-      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right regional specialist (office or distribution partner) with a workflow. Phone, organisation, type, wound care area (for example burns, diabetic foot ulcers, leg ulcers, pressure injuries, surgical wounds, skin care) and products of interest go straight to the CRM record, and the task for sales is created automatically.',
+      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right regional specialist (office or distribution partner) with a workflow. For a known contact, HubSpot <b>prefills</b> name, email and profession, so they only add what is missing, like the phone number. Phone, organisation, type, wound care area (for example burns, diabetic foot ulcers, leg ulcers, pressure injuries, surgical wounds, skin care) and products of interest go straight to the CRM record, and the task for sales is created automatically.',
       web: 4 }
   ]}
 };
@@ -727,8 +730,8 @@ function eventPage(mob) {
 
 /* ---------- contact landing page preview (H3) ---------- */
 function contactPage(mob) {
-  const f = (l, ph, sel, opt) => `<label>${l} ${opt ? '<span class="opt">(optional)</span>' : '<i>*</i>'}<span class="fi${sel ? ' sel' : ''}">${ph}</span></label>`;
-  const T = x => `<span class="tbd">${x}</span>`;
+  const f = (l, ph, sel, opt, val) => `<label>${l} ${opt ? '<span class="opt">(optional)</span>' : '<i>*</i>'}<span class="fi${sel ? ' sel' : ''}${val ? ' val' : ''}">${ph}</span></label>`;
+  const v = (l, x, sel, opt) => f(l, x, sel, opt, 1);
   const ic = {
     talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
     pack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
@@ -740,13 +743,13 @@ function contactPage(mob) {
   <div class="lp-h">
     <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to your regional wound care specialist</h1>
       <p class="p lead">Tell us who you are and where you work. Your regional Flen Health specialist gets in touch to answer your questions, show the products and help you get started.</p>
-      <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our office or distribution partner in your region</span></div></li></ul>
-      <div class="ct-rep"><div class="av" style="background-image:url(${IMG}spk-andy.jpg)"></div><div><q>“We usually reply within ${T('[one working day]')}, by phone or email, whichever you prefer.”</q><b>Andy</b> <small>${T('[role, region]')}</small></div></div></div>
+      <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our office or distribution partner in your region</span></div></li></ul></div>
     <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Get in touch</h2><p class="sub">The fields help us connect you with the right specialist in your region.</p>
       <p class="grp">About you</p>
-      <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
-      <div class="two">${f('Work email', 'name@hospital.org')}<label>Phone <i>*</i><span class="ph"><span class="fi sel cc">+32</span><span class="fi num">470 12 34 56</span></span></label></div>
-      <div class="two">${f('I am a', 'Choose', 1)}${f('Job title', 'Wound care nurse', 0, 1)}</div>
+      <div class="known"><span>Welcome back, Sarah. We filled in what we already know.</span><a href="#">Not you?</a></div>
+      <div class="two">${v('First name', 'Sarah')}${v('Last name', 'Peeters')}</div>
+      <div class="two">${v('Work email', 's.peeters@hospital.org')}<label>Phone <i>*</i><span class="tel need"><span class="fi sel cc">+32</span><span class="fi num">470 12 34 56</span></span></label></div>
+      <div class="two">${v('I am a', 'Nurse', 1)}${v('Job title', 'Wound care nurse', 0, 1)}</div>
       <p class="grp">Your organisation</p>
       <div class="two">${f('Organisation name', 'Hospital, clinic, practice')}${f('Type of organisation', 'Choose', 1)}</div>
       ${f('Main wound care area', 'Choose', 1)}
