@@ -602,8 +602,8 @@ const T = {
     { id: 'H2', name: 'Event registration', type: 'Website theme preview', use: 'A landing page for an event, here the Flen Health Roadshow: the registration form sits in the hero, with the venue to pick. Below it: the venues, the programme and the speakers.',
       note: 'Content from the Roadshow page on flenhealth.com. The form is a <b>HubSpot form</b>: the venue is a dropdown, so each registration lands in the CRM with its venue and can start the confirmation and reminder emails (E1, E2). The programme and times are an example.',
       web: 3 },
-    { id: 'H3', name: 'Talk to a specialist', type: 'Website theme preview', use: 'A landing page for sales: a professional asks to be contacted by their local Flen Health specialist. A longer form in the hero, grouped in three parts, so sales has what it needs to call back.',
-      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right owner (office or distribution partner) with a workflow. Phone, organisation, type and products of interest go straight to the CRM record, and the task for sales is created automatically.',
+    { id: 'H3', name: 'Talk to a regional specialist', type: 'Website theme preview', use: 'A landing page for sales: a professional asks to be contacted by their regional Flen Health specialist. A longer form in the hero, grouped in three parts, so sales has what it needs to call back.',
+      note: 'Based on "Find your Flen Health contact person" on flenhealth.com. In the <b>HubSpot form</b>, country and postal code route the contact to the right regional specialist (office or distribution partner) with a workflow. Phone, organisation, type, wound care area (for example burns, diabetic foot ulcers, leg ulcers, pressure injuries, surgical wounds, skin care) and products of interest go straight to the CRM record, and the task for sales is created automatically.',
       web: 4 }
   ]}
 };
@@ -738,17 +738,18 @@ function contactPage(mob) {
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Adverse event? <a href="#">Safety request</a></span></div>
   <div class="spec"></div>
   <div class="lp-h">
-    <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to a wound care specialist near you</h1>
-      <p class="p lead">Tell us who you are and where you work. Your local Flen Health contact gets in touch to answer your questions, show the products and help you get started.</p>
-      <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our local office or distribution partner</span></div></li></ul>
+    <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to your regional wound care specialist</h1>
+      <p class="p lead">Tell us who you are and where you work. Your regional Flen Health specialist gets in touch to answer your questions, show the products and help you get started.</p>
+      <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our office or distribution partner in your region</span></div></li></ul>
       <div class="ct-rep"><div class="av" style="background-image:url(${IMG}spk-andy.jpg)"></div><div><q>“We usually reply within ${T('[one working day]')}, by phone or email, whichever you prefer.”</q><b>Andy</b> <small>${T('[role, region]')}</small></div></div></div>
-    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Get in touch</h2><p class="sub">The fields help us connect you with the right person in your country.</p>
+    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Get in touch</h2><p class="sub">The fields help us connect you with the right specialist in your region.</p>
       <p class="grp">About you</p>
       <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
       <div class="two">${f('Work email', 'name@hospital.org')}<label>Phone <i>*</i><span class="ph"><span class="fi sel cc">+32</span><span class="fi num">470 12 34 56</span></span></label></div>
       <div class="two">${f('I am a', 'Choose', 1)}${f('Job title', 'Wound care nurse', 0, 1)}</div>
       <p class="grp">Your organisation</p>
       <div class="two">${f('Organisation name', 'Hospital, clinic, practice')}${f('Type of organisation', 'Choose', 1)}</div>
+      ${f('Main wound care area', 'Choose', 1)}
       <div class="three">${f('Postal code', '9000')}${f('Country', 'Belgium', 1)}</div>
       <p class="grp">Your question</p>
       <label>I am interested in <span class="opt">(optional)</span></label>
@@ -756,15 +757,15 @@ function contactPage(mob) {
       <label>How can we help? <span class="opt">(optional)</span><span class="ta">Tell us about your patients, your question or what you use today.</span></label>
       <div class="ok"><s></s><span>Send me the monthly newsletter with new evidence, webinars and events.</span></div>
       <a class="btn" href="#">Contact me</a>
-      <p class="fine">We share your details only with your local Flen Health contact. <a href="#" style="color:var(--blue)">Privacy policy</a></p></div></div>
+      <p class="fine">We share your details only with your regional Flen Health specialist. <a href="#" style="color:var(--blue)">Privacy policy</a></p></div></div>
   </div>
   <div class="wsec"><p class="k" style="color:var(--sky)">How it works</p><h2 class="h2">From your question to the right product.</h2>
-    <div class="ct-steps">${[['1', 'Tell us about you', 'Fill in the form. It takes about a minute.'], ['2', 'We find your local contact', 'Your country and postal code bring your question to the right office or partner.'], ['3', 'Talk, try, order', 'Your contact calls or emails you, and arranges a visit, a demonstration or an order.']].map(c => `<div><p class="n">${c[0]}</p><h3 class="h3">${c[1]}</h3><p class="p">${c[2]}</p></div>`).join('')}</div></div>
-  <div class="wsec" style="background:var(--grey)"><div class="ct-map"><div><p class="k" style="color:var(--teal)">Local contacts</p><h2 class="h2">An office or partner in more than 40 countries.</h2><p class="p">Flen Health works with its own offices and with trusted distribution partners. Whichever it is in your country, you get one person who knows your market.</p></div>
+    <div class="ct-steps">${[['1', 'Tell us about you', 'Fill in the form. It takes about a minute.'], ['2', 'We find your regional specialist', 'Your country and postal code bring your question to the right specialist.'], ['3', 'Talk, try, order', 'Your specialist calls or emails you, and arranges a visit, a demonstration or an order.']].map(c => `<div><p class="n">${c[0]}</p><h3 class="h3">${c[1]}</h3><p class="p">${c[2]}</p></div>`).join('')}</div></div>
+  <div class="wsec" style="background:var(--grey)"><div class="ct-map"><div><p class="k" style="color:var(--teal)">Regional specialists</p><h2 class="h2">An office or partner in more than 40 countries.</h2><p class="p">Flen Health works with its own offices and with trusted distribution partners. Whichever it is in your country, you get one specialist who knows your region.</p></div>
     <ul>${['Belgium', 'Netherlands', 'France', 'Germany', 'United Kingdom', 'Ireland', 'Spain', 'Portugal', 'Italy', 'Poland', 'Switzerland', 'USA', 'Australia', 'South Africa'].map(c => `<li>${c}</li>`).join('')}<li class="more">and more</li></ul></div></div>
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
-  <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">One minute</p><h2 class="h2">Your local specialist is one form away.</h2></div><a class="btn" href="#">Contact me</a></div>
+  <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">One minute</p><h2 class="h2">Your regional specialist is one form away.</h2></div><a class="btn" href="#">Contact me</a></div>
   <div class="spec"></div>
   <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
 </div>`;
