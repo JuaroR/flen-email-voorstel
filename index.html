@@ -46,6 +46,8 @@
 .btn{display:inline-flex;align-items:center;gap:10px;font:var(--bw) 15px/1 var(--mont);letter-spacing:0;padding:15px 26px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;white-space:nowrap}
 .btn svg{width:16px;height:16px;flex:0 0 16px}
 .btn.sec{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}
+.btn.sec svg rect,.btn.sec svg circle{fill:var(--blue)}.btn.sec svg path[fill]{fill:#fff}
+.t-news .hero .btn.sec svg rect,.t-edu .hero .btn.sec svg rect,.cta .btn.sec svg rect,.t-news .hero .btn.sec svg circle,.t-edu .hero .btn.sec svg circle,.cta .btn.sec svg circle{fill:#fff}.t-news .hero .btn.sec svg path[fill],.t-edu .hero .btn.sec svg path[fill],.cta .btn.sec svg path[fill]{fill:#E30613}
 .on-dark .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .center{text-align:center}.center .btns{justify-content:center}
 @container (max-width:480px){.btns .btn{width:100%;justify-content:center}}
@@ -66,94 +68,92 @@
 .htag{display:flex;align-items:center;gap:8px;font:600 13px var(--mont);letter-spacing:0;color:var(--ink)}
 .htag i{width:10px;height:10px;border-radius:50%;background:var(--a);display:block}
 .spec{height:5px;background:var(--spectrum)}
-/* hero */
+/* hero: three versions, colour from the email type */
 .hero{background:var(--hero);color:var(--hero-ink)}
 .hero .k{color:var(--hero-k)}
 .hero .h1{color:var(--hero-t)}
 .hero .p{color:var(--hero-ink)}
+.hero.photo .pad{padding-bottom:8px}
+.hero.text .pad{padding-top:48px;padding-bottom:8px}
+.hero .below{margin-top:28px}
+.hero .fit{mix-blend-mode:multiply}
+.hero .sp{align-items:flex-end;gap:0}
+.hero .sp .txt{padding:44px 12px 36px 40px;align-self:center}
+.hero .sp .img{flex:0 0 45%}
+.hero .cap{font:500 12px/1.45 var(--mont);margin:22px 0 0;color:var(--hero-ink)}
+.hero .cap b{display:block;font-weight:700;color:var(--hero-t)}
+@container (max-width:480px){.hero .sp .txt{padding:30px 20px 10px}.hero .sp .img{width:70%;margin:0 0 0 auto}}
+.t-news .hero .btn.sec,.t-edu .hero .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.t-evt .hero .btn.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .diag{height:44px;background:linear-gradient(to bottom right,var(--hero) 49.6%,#fff 50%)}
 @container (max-width:480px){.diag{height:28px}}
-.hero.photo .ph{aspect-ratio:16/9}
-.hero.split .row{align-items:flex-end;gap:0}
-.hero.split .txt{padding:44px 0 44px 40px;align-self:center}
-.hero.split .img{position:relative;text-align:right}
-.hero.split .img img{width:100%;display:block;mix-blend-mode:multiply}
-.hero.split .cap{position:absolute;left:0;bottom:18px;font:500 12px/1.4 var(--mont);color:var(--ink);background:rgba(255,255,255,.85);padding:6px 10px}
-.hero.split .cap b{display:block;font-weight:700;color:var(--blue)}
-@container (max-width:480px){.hero.split .txt{padding:30px 20px 10px}.hero.split .img{width:78%;margin:0 0 0 auto}}
-.hero.center .pack{display:block;width:100%;margin-top:26px;mix-blend-mode:multiply}
-.hero.announce{border-bottom:0}
-.dots{position:absolute;right:28px;top:26px;width:120px;height:120px;background:radial-gradient(circle,var(--navy) 22%,transparent 24%) 0 0/12px 12px;opacity:.16;-webkit-mask:radial-gradient(circle at 70% 30%,#000 25%,transparent 70%);mask:radial-gradient(circle at 70% 30%,#000 25%,transparent 70%)}
-.t-news .dots,.t-edu .dots{background-image:radial-gradient(circle,#fff 22%,transparent 24%);opacity:.3}
-/* stat (uitzondering ls-stat) */
-.stat .num{font:var(--hw) 92px/0.95 var(--mont);letter-spacing:-.02em;color:var(--blue);margin:4px 0 6px}
-.stat .lbl{font:var(--hw) 28px/1.15 var(--mont);color:var(--blue);margin:0}
-.stat .k2{font:var(--hw) 28px/1.15 var(--mont);color:var(--blue);margin:0}
-.stat .fn{font:italic 500 12px var(--mont);color:var(--mut);margin-top:12px}
-.stat .pk{max-width:200px;margin-left:auto;display:block;mix-blend-mode:multiply}
-@container (max-width:480px){.stat .num{font-size:72px}.stat .lbl,.stat .k2{font-size:24px}.stat .row{display:flex;gap:10px}.stat .row>*+*{margin-top:0}.stat .pk{max-width:120px}}
-/* image + text */
-.it .img img{width:100%;display:block;mix-blend-mode:multiply}
-.it .blk+.blk{margin-top:26px}
+/* images: fill the frame in a ratio, or fit for cut-outs */
+.fit{width:100%;display:block;mix-blend-mode:multiply}
+/* text */
+.tx>.h2:first-child,.tx>.k:first-child{margin-top:0}
+/* image and text (+ key figure) */
+.it .row{align-items:center}
 .it.top .row{align-items:flex-start}
-@container (max-width:480px){.it .img{max-width:46%;margin:0 auto}}
-/* download (uitzondering ls-download) */
+.it .row.rev{flex-direction:row-reverse}
+.it.third .img{flex:0 0 34%}
+.it.half .img{flex:0 0 46%}
+.it .h3{margin-top:18px}.it .h3:first-child{margin-top:0}
+.fig .k2{font:var(--hw) 26px/1.15 var(--mont);color:var(--blue);margin:0}
+.fig .num{font:var(--hw) 88px/0.95 var(--mont);letter-spacing:-.02em;color:var(--blue);margin:4px 0 6px;white-space:nowrap}
+.fig .lbl{font:var(--hw) 26px/1.15 var(--mont);color:var(--blue);margin:0}
+.fig .fn{font:italic 500 12px var(--mont);color:var(--mut);margin:12px 0 0}
+@container (max-width:480px){.it .img{width:60%;margin:0 auto}.it.half .img{width:100%}.fig .num{font-size:68px}.fig .k2,.fig .lbl{font-size:22px}}
+/* download */
 .dl{background:var(--grey)}
 .dl .h3{margin-bottom:16px}
-.dl img{width:100%;display:block}
+.dl .dc{flex:0 0 52%}
 .dl ul{list-style:none;margin:16px 0 0;padding:0;font:500 15px/1.5 var(--mont);color:var(--blue)}
 .dl li{padding:8px 0;border-bottom:1px solid var(--line)}
+.dl .btns{margin-top:0}
 .cov{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .cov .cb{background:var(--skyt);padding:24px 22px 30px;min-height:118px}
 .cov .cb span{display:block;font:600 13px/1.3 var(--mont);color:var(--sky)}
 .cov .cb b{display:block;font:var(--hw) 20px/1.25 var(--mont);letter-spacing:var(--ht);color:var(--blue);margin-top:8px}
 .cov .cf{padding:12px 22px}.cov .cf img{height:22px;width:auto;display:block}
-.dl .btns{margin-top:0}
-/* cards */
-.cards .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px}
-.cards.v3 .grid{grid-template-columns:repeat(3,1fr);gap:14px}
-.cards.v3 .card .ph{aspect-ratio:4/3}
-@container (max-width:480px){.cards .grid{grid-template-columns:1fr}.cards.v3 .grid{grid-template-columns:1fr 1fr}}
-.card .cl{font:700 15px/1.3 var(--mont);letter-spacing:0;color:var(--blue);margin:0 0 10px}
-.card .ph{aspect-ratio:16/10}
-.card .ct{font:500 14px/1.45 var(--mont);color:var(--ink);margin-top:12px}
-.card .ct a{display:block;color:var(--red);font-weight:600;text-decoration:none;margin-top:4px}
-.play::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%23E30613'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.cards.v3 .play::after{width:36px;height:36px;margin:-18px 0 0 -18px;background-size:20px}
-/* products (uitzondering ls-products, vast blok) */
+/* cards (photos, videos, speakers) */
+.cards .grid{display:grid;gap:26px 20px}
+.cards.c2 .grid{grid-template-columns:1fr 1fr}
+.cards.c3 .grid{grid-template-columns:repeat(3,1fr);gap:22px 14px}
+@container (max-width:480px){.cards.c2 .grid{grid-template-columns:1fr}.cards.c3 .grid{grid-template-columns:1fr 1fr}}
+.card .cl{font:700 15px/1.3 var(--mont);color:var(--blue);margin:0 0 10px}
+.card .ct{font:700 15px/1.35 var(--mont);color:var(--blue);margin:12px 0 0}
+.card .cs{font:500 13px/1.45 var(--mont);color:var(--mut);margin:3px 0 0}
+.card .cln{display:block;font:600 14px var(--mont);color:var(--red);text-decoration:none;margin-top:6px}
+.card .ph+.cln{margin-top:12px}
+/* flamicare range */
+.prod .h3{margin-bottom:6px}
 .prod .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
 .prod .p1 img{width:100%;display:block;mix-blend-mode:multiply}
-.prod .bar{height:12px;background:var(--spectrum);margin:-6px 0 14px;border-radius:0}
+.prod .bar{height:12px;background:var(--spectrum);margin:-6px 0 14px}
 .prod .lbls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
-.prod .lbls a{font:700 15px var(--mont);letter-spacing:0;color:var(--blue);text-decoration:none}
-.prod .lbls small{display:block;font:500 11px var(--mont);letter-spacing:0;color:var(--mut);margin-top:3px}
-/* info rows (ls-info details) */
+.prod .lbls a{font:700 15px var(--mont);color:var(--blue);text-decoration:none}
+.prod .lbls small{display:block;font:500 11px var(--mont);color:var(--mut);margin-top:3px}
+/* list: details or checklist */
 .info .rows{border-top:2px solid var(--blue)}
 .info .r{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
 .info .r svg{width:22px;height:22px;flex:0 0 22px;color:var(--sky);margin-top:1px}
-.info .r b{display:block;font:500 13px var(--mont);letter-spacing:0;color:var(--mut);margin-bottom:2px}
+.info .r b{display:block;font:500 13px var(--mont);color:var(--mut);margin-bottom:2px}
 .info .r span{font:600 16px/1.4 var(--mont);color:var(--blue)}
 .info .r em{font-style:normal;background:#FFF1B8;padding:0 3px}
 .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
 @container (max-width:480px){.check{grid-template-columns:1fr}}
 .check li{position:relative;padding-left:34px;font:500 15px/1.45 var(--mont);color:var(--ink)}
-.check li b{display:block;color:var(--blue);font-weight:700;font-size:15px}
+.check li b{display:block;color:var(--blue);font-weight:700}
 .check li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B1F55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
-/* speakers */
-.spk .grid{display:flex;gap:0}
-.spk .pp{flex:1 1 0}
-.spk .ph{aspect-ratio:4/5}
-.spk .pp:first-child .ph{border-radius:28px 0 0 0}.spk .pp:last-child .ph{border-radius:0 0 28px 0}
-.spk .nm{padding:12px 14px 0 0;font:700 15px var(--mont);color:var(--blue)}
-.spk .nm small{display:block;font:500 13px/1.4 var(--mont);color:var(--mut);margin-top:2px}
-/* cta */
+/* call to action */
 .cta .box{background:var(--blue);color:#fff;padding:36px 40px;border-radius:0 0 48px 0;text-align:center}
-.cta .box .h2{color:#fff}.cta .box .p{color:#E3ECFA}
+.cta .box .h2{color:#fff}.cta .box .p{color:#E3ECFA}.cta .box .k{color:#8FD3F4}
 .cta .box .btns{justify-content:center}
-.cta.contact .box{display:flex;gap:22px;align-items:center;text-align:left}
-.cta.contact .av{width:84px;height:84px;border-radius:50%;flex:0 0 84px;background:#fff url(assets/mail/spk-astrid.jpg) 50% 18%/150% no-repeat;border:3px solid #fff}
-.cta.contact .btns{justify-content:flex-start;margin-top:16px}
-@container (max-width:480px){.cta .box{padding:28px 20px;border-radius:0 0 32px 0}.cta.contact .box{display:block}.cta.contact .av{margin-bottom:14px}}
+.cta .box .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.cta.ph-on .box{display:flex;gap:22px;align-items:center;text-align:left}
+.cta.ph-on .btns{justify-content:flex-start}
+.cta .av{width:84px;height:84px;border-radius:50%;flex:0 0 84px;background:#fff 50% 18%/150% no-repeat;border:3px solid #fff}
+@container (max-width:480px){.cta .box{padding:28px 20px;border-radius:0 0 32px 0}.cta.ph-on .box{display:block}.cta .av{margin-bottom:14px}}
 /* footer (fixed partial) */
 .ft .band{background:linear-gradient(90deg,var(--blue),var(--sky));padding:22px 40px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:#fff;font:700 16px var(--mont)}
 .ft .li{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px 8px 8px;font:700 13px var(--mont);text-decoration:none}
@@ -255,6 +255,24 @@
 .exc th{text-align:left;font-weight:600;font-size:13px;color:#737373;padding:8px 10px 8px 0}
 .exc td{border-top:1px solid #ececec;padding:10px 10px 10px 0;vertical-align:top}
 .exc td:first-child{font-weight:700;color:#0b0a0a;white-space:nowrap}
+.lib{max-width:1100px;display:flex;flex-direction:column;gap:20px;width:100%}
+.libc h3 .no{width:26px;height:26px;border-radius:50%;background:#0b0a0a;color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.lrow{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:start}
+@media (max-width:900px){.lrow{grid-template-columns:1fr}}
+.demos{display:grid;gap:14px}
+.demo{position:relative;overflow:hidden;border:1px solid #ececec;border-radius:16px;background:#fff}
+.demo>div{position:absolute;top:0;left:0;transform-origin:0 0;width:600px}
+.opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
+.opts li{padding:8px 0;border-top:1px solid #ececec}
+.hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
+.hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
+.hcol p i{width:12px;height:12px;border-radius:50%;border:1px solid #ddd;display:block}
+.side ol.line{padding-left:20px;font-size:14px;line-height:1.45}
+.side ol.line li{margin-bottom:8px}
+.side ol.line b{display:block;color:#0b0a0a}
+.side ol.line .skip{color:#a3a3a3}
+.side .lsb-like{display:inline-flex;margin-top:4px;padding:9px 16px;border-radius:999px;background:#d02329;color:#fff;font-weight:600;font-size:14px;text-decoration:none}
 .side ul.fill{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.45}
 .side ul.fill li{padding:7px 0;border-top:1px solid #ececec}
 .side ul.fill li b{color:#0b0a0a}
@@ -288,131 +306,205 @@ const I = {
 };
 const IMG = 'assets/mail/';
 
-/* ---------- modules: één functie per sectiemodule; data-mod = naam in HubSpot ---------- */
-const m = (name, html, fixed) => `<div class="mod${fixed ? ' fixed' : ''}" data-mod="${(x => x.length > 2 ? x[0] + ' ' + x[1] + ' (' + x.slice(2).join(', ') + ')' : x.join(' '))(name.split(' · '))}">${html}</div>`;
-const btn = b => `<a class="btn${b.sec ? ' sec' : ''}" href="#">${b.icon ? I[b.icon] : ''}${b.t}</a>`;
-const btns = a => a && a.length ? `<div class="btns">${a.map(btn).join('')}</div>` : '';
-const ps = a => (a || []).map(x => `<p class="p">${x}</p>`).join('');
+/* ---------- module set: 8 section modules, each with its own options ----------
+   Rules for every module:
+   - every button spot is a button group: button 1 (red) and an optional button 2 (outline)
+   - every field is optional: an empty field disappears and the rest moves up
+   - every photo fills its frame in the chosen ratio, or "Fit" for cut-out product images */
+const m = (name, opts, html, fixed) => `<div class="mod${fixed ? ' fixed' : ''}" data-mod="${name}${opts ? ' (' + opts + ')' : ''}">${html}</div>`;
+const btn = (b, i) => `<a class="btn${i ? ' sec' : ''}" href="#">${b.icon ? I[b.icon] : ''}${b.t}</a>`;
+const btns = a => a && a.length ? `<div class="btns">${a.slice(0, 2).map(btn).join('')}</div>` : '';
+const ps = a => (a || []).map(x => x.startsWith('<h3') ? x : `<p class="p">${x}</p>`).join('');
+const RATIO = { '16:9': '16/9', '3:2': '3/2', '4:3': '4/3', '1:1': '1/1', '4:5': '4/5' };
+const pic = (src, ratio, pos, fit) => fit
+  ? `<img class="fit" src="${IMG + src}" alt="">`
+  : `<div class="ph" style="aspect-ratio:${RATIO[ratio || '16:9']};background-image:url(${IMG + src});background-position:${pos || 'center'}"></div>`;
+const texts = (o, tag) => `${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<${tag === 'h1' ? 'h1 class="h1"' : 'h2 class="h2"'}>${o.t}</${tag === 'h1' ? 'h1' : 'h2'}>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}`;
 
-const header = (label) => m('Header (fixed)', `<div class="hd"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"></div><div class="spec"></div>`, true);
+const header = () => m('Header', 'fixed', `<div class="hd"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"></div><div class="spec"></div>`, true);
 
+/* 1. Hero: three versions. The colour follows the email type (newsletter, welcome, opt-in, event, education). */
+const HERO = { photo: 'Photo on top', split: 'Text and image', text: 'Text only' };
 function hero(o) {
-  const head = `${o.k ? `<p class="k${o.kit ? ' it' : ''}">${o.k}</p>` : ''}<h1 class="h1">${o.t}</h1>${ps(o.p).replace(/class="p"/g, 'class="p lead"')}${btns(o.b)}`;
+  const v = o.v, c = o.align === 'center' ? ' center' : '';
+  const body = texts(o, 'h1').replace('class="p"', 'class="p lead"');
   let h;
-  if (o.lay === 'photo') h = `<div class="hero photo"><div class="ph" style="background-image:url(${IMG + o.img});background-position:${o.pos || 'center'}"></div><div class="pad on-dark" style="position:relative">${head}</div></div><div class="diag"></div>`;
-  if (o.lay === 'split') h = `<div class="hero split"><div class="row"><div class="txt">${head}</div><div class="img"><img src="${IMG + o.img}" alt="">${o.cap ? `<div class="cap"><b>${o.cap[0]}</b>${o.cap[1]}</div>` : ''}</div></div></div><div class="diag"></div>`;
-  if (o.lay === 'center') h = `<div class="hero center"><div class="pad center" style="padding-bottom:0">${head}${o.img ? `<img class="pack" src="${IMG + o.img}" alt="">` : ''}</div></div><div class="diag"></div>`;
-  if (o.lay === 'announce') h = `<div class="hero announce" style="position:relative"><div class="pad${o.center ? ' center' : ''}" style="position:relative;padding-top:48px;padding-bottom:${o.diag ? 44 : 8}px">${head}</div></div>${o.diag ? '<div class="diag"></div>' : ''}`;
-  return m('LS · Hero · ' + o.lay, h);
+  if (v === 'photo') h = `${o.img ? pic(o.img, o.ratio || '16:9', o.pos) : ''}<div class="pad${c}">${body}</div>`;
+  if (v === 'split') h = o.img
+    ? `<div class="row sp"><div class="txt">${body}${o.cap ? `<p class="cap"><b>${o.cap[0]}</b>${o.cap[1]}</p>` : ''}</div><div class="img">${pic(o.img, o.ratio || '4:5', o.pos, o.fit)}</div></div>`
+    : `<div class="pad">${body}</div>`;
+  if (v === 'text') h = `<div class="pad${c}">${body}${o.img ? `<div class="below">${pic(o.img, o.ratio || '16:9', o.pos, o.fit)}</div>` : ''}</div>`;
+  return m('Hero', HERO[v], `<div class="hero ${v}">${h}</div><div class="diag"></div>`);
 }
-const stat = o => m('LS · Key figure (new)', `<div class="stat pad" style="padding-top:20px"><div class="row"><div><p class="k2">${o.pre}</p><p class="num">${o.num}</p><p class="lbl">${o.post}</p>${o.fn ? `<p class="fn">${o.fn}</p>` : ''}</div><div style="flex:0 0 38%"><img class="pk" src="${IMG + o.img}" alt=""></div></div></div>`);
-const text = o => m('LS · Text', `<div class="pad" style="padding-top:${o.top ?? 20}px;padding-bottom:${o.bot ?? 20}px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="${o.small ? 'h3' : 'h2'}">${o.h}</h2>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}</div>`);
-const imgtext = o => m('LS · Image + text' + (o.flip ? ' · image right' : ''), `<div class="it pad${o.topAlign ? ' top' : ''}" style="padding-top:${o.top ?? 24}px;padding-bottom:${o.bot ?? 24}px"><div class="row" style="${o.flip ? 'flex-direction:row-reverse' : ''}"><div class="img" style="flex:0 0 ${o.w || 36}%"><img src="${IMG + o.img}" alt=""></div><div>${o.k ? `<p class="k">${o.k}</p>` : ''}${o.blocks.map(b => `<div class="blk">${b.h ? `<h3 class="h3">${b.h}</h3>` : ''}${ps(b.p)}</div>`).join('')}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}</div></div></div>`);
+
+/* 2. Text */
+const text = o => m('Text', o.align === 'center' ? 'centred' : '', `<div class="pad tx${o.align === 'center' ? ' center' : ''}">${texts(o)}</div>`);
+
+/* 3. Image + text: image left or right, size, ratio. Optional big number turns it into a key figure. */
+function imgtext(o) {
+  const fig = o.num ? `<div class="fig"><p class="k2">${o.pre || ''}</p><p class="num">${o.num}</p><p class="lbl">${o.post || ''}</p>${o.fn ? `<p class="fn">${o.fn}</p>` : ''}</div>` : '';
+  const body = `${fig}${texts(o, 'h2')}`;
+  const opts = [o.num ? 'key figure' : '', 'image ' + (o.side || 'left'), o.fit ? 'fit' : (o.ratio || '4:3')].filter(Boolean).join(', ');
+  return m('Image and text', opts, `<div class="pad it ${o.size || 'third'}${o.top ? ' top' : ''}">${o.img
+    ? `<div class="row${o.side === 'right' ? ' rev' : ''}"><div class="img">${pic(o.img, o.ratio || '4:3', o.pos, o.fit)}</div><div class="tx">${body}</div></div>`
+    : body}</div>`);
+}
+
+/* 4. Cards: 2 or 3 columns, 1 to 6 cards. Also used for videos and speakers. */
+const cards = o => m('Cards', `${o.cols || 2} columns, ${o.ratio || '4:3'}`, `<div class="pad cards c${o.cols || 2}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}${c.img ? pic(c.img, o.ratio || '4:3', c.pos) : ''}${c.t ? `<p class="ct">${c.t}</p>` : ''}${c.s ? `<p class="cs">${c.s}</p>` : ''}${c.link ? `<a class="cln" href="#">${c.link}</a>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
+
+/* 5. List: details with icons, or a checklist */
+const list = o => m('List', o.check ? 'checklist' : 'details', `<div class="pad info">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}${o.check ? `<ul class="check">${o.check.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>` : `<div class="rows">${o.rows.map(r => `<div class="r">${I[r[0]]}<div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`}${btns(o.b)}</div>`);
+
+/* 6. Download: the cover is built from type and title, no image needed */
 const cover = d => `<div class="cov"><div class="cb"><span>${d[0]}</span><b>${d[1]}</b></div><div class="spec"></div><div class="cf"><img src="${IMG}flen-health-logo.png" alt=""></div></div>`;
-const download = o => m('LS · Download (new)', `<div class="dl pad">${o.t ? `<h3 class="h3">${o.t}</h3>` : ''}<div class="row"><div style="flex:0 0 52%">${cover(o.doc)}</div><div>${btns([{ t: o.btn || 'Download', icon: 'dl' }])}<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div>`);
-const cards = o => m('LS · Cards · ' + (o.v3 ? 'video' : 'grid'), `<div class="cards pad${o.v3 ? ' v3' : ''}" style="padding-top:${o.top ?? 32}px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="h2">${o.h}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}<div class="ph" style="background-image:url(${IMG + c.img});background-position:${c.pos || 'center'}"></div>${c.t || c.play ? `<p class="ct">${c.t || ''}${c.play ? `<a href="#">${c.t ? 'Watch' : 'Watch the video'}</a>` : ''}</p>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
+const download = o => m('Download', '', `<div class="dl pad">${o.t ? `<h2 class="h3">${o.t}</h2>` : ''}<div class="row"><div class="dc">${cover(o.doc)}</div><div>${btns(o.b || [{ t: 'Download', icon: 'dl' }])}${o.list ? `<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div></div>`);
+
+/* 7. Call to action: blue box, with or without a contact photo */
+const cta = o => m('Call to action', o.photo ? 'with photo' : 'banner', `<div class="pad cta${o.photo ? ' ph-on' : ''}"><div class="box">${o.photo ? `<div class="av" style="background-image:url(${IMG + o.photo})"></div>` : ''}<div>${texts(o)}</div></div></div>`);
+
+/* 8. Flamicare range: fixed content, only the title changes */
 const PRODUCTS = [['Clean', 'Flamirins', 'pk-flamirins.jpg'], ['Heal', 'Flaminal', 'pk-flaminal.jpg'], ['Repair', 'Flamigel', 'pk-flamigel.jpg'], ['Soothe', 'extra calm', 'pk-extracalm.jpg']];
-const products = t => m('LS · Flamicare range (new, fixed)', `<div class="prod pad" style="padding-top:28px"><h2 class="h3" style="margin-bottom:6px">${t}</h2><div class="grid">${PRODUCTS.map(p => `<div class="p1"><img src="${IMG + p[2]}" alt="${p[1]}"></div>`).join('')}</div><div class="bar"></div><div class="lbls">${PRODUCTS.map(p => `<a href="#">${p[0]}<small>${p[1]}</small></a>`).join('')}</div></div>`, false);
-const info = o => m('LS · Info list · ' + (o.check ? 'checklist' : 'details'), `<div class="info pad" style="padding-top:${o.top ?? 24}px;padding-bottom:${o.bot ?? 24}px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="h2">${o.h}</h2>` : ''}${o.check ? `<ul class="check">${o.check.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>` : `<div class="rows">${o.rows.map(r => `<div class="r">${I[r[0]]}<div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`}</div>`);
-const speakers = o => m('LS · Speakers', `<div class="spk pad" style="padding-top:20px">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.h ? `<h2 class="h2">${o.h}</h2>` : ''}<div class="grid">${o.people.map(p => `<div class="pp"><div class="ph" style="background-image:url(${IMG + p.img});background-position:${p.pos || 'center top'}"></div><div class="nm">${p.n}<small>${p.r}</small></div></div>`).join('')}</div></div>`);
-const cta = o => m('LS · CTA · ' + (o.contact ? 'contact' : 'banner'), `<div class="cta${o.contact ? ' contact' : ''} pad" style="padding-top:${o.top ?? 24}px">${o.pre ? ps([o.pre]).replace('class="p"', 'class="p center lead" style="color:var(--blue);margin-bottom:18px"') : ''}<div class="box on-dark">${o.contact ? '<div class="av"></div>' : ''}<div>${o.k ? `<p class="k" style="color:#8FD3F4">${o.k}</p>` : ''}<h2 class="h2">${o.t}</h2>${ps(o.p)}${btns(o.b)}</div></div></div>`);
-const footer = () => m('Footer (fixed)', `<div class="ft" style="margin-top:16px"><div class="band"><span>Follow our weekly news on</span><a class="li" href="#"><i>${I.li}</i>Flen Health</a></div><div class="legal"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health">Flen Health<br><span class="tbd">[address]</span><br><a href="#">flenhealth.com</a><br><br>You receive this email because you subscribed to Flen Health updates.<br><span class="lk"><a href="#">Manage preferences</a><a href="#">Unsubscribe</a><a href="#">Privacy policy</a></span><div class="dis">Flaminal®, Flamigel®, Flamirins® and extra calm are medical devices. Always read the label and instructions for use. <span class="tbd">[exact legal notice per country, to be confirmed]</span></div></div></div>`, true);
+const products = t => m('Flamicare range', 'title only', `<div class="prod pad">${t ? `<h2 class="h3">${t}</h2>` : ''}<div class="grid">${PRODUCTS.map(p => `<div class="p1"><img src="${IMG + p[2]}" alt="${p[1]}"></div>`).join('')}</div><div class="bar"></div><div class="lbls">${PRODUCTS.map(p => `<a href="#">${p[0]}<small>${p[1]}</small></a>`).join('')}</div></div>`);
 
-const mail = (theme, label, mods) => `<div class="mail ${theme}">${header(label)}${mods.join('')}${footer()}</div>`;
+const footer = () => m('Footer', 'fixed', `<div class="ft"><div class="band"><span>Follow our news on</span><a class="li" href="#"><i>${I.li}</i>Flen Health</a></div><div class="legal"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health">Flen Health<br><span class="tbd">[address]</span><br><a href="#">flenhealth.com</a><br><br>You receive this email because you subscribed to Flen Health updates.<br><span class="lk"><a href="#">Manage preferences</a><a href="#">Unsubscribe</a><a href="#">Privacy policy</a></span><div class="dis">Flaminal®, Flamigel®, Flamirins® and extra calm are medical devices. Always read the label and instructions for use. <span class="tbd">[exact legal notice per country, to be confirmed]</span></div></div></div>`, true);
 
-/* ---------- inhoud: types (= menu-items) met versies ---------- */
+const mail = (theme, mods) => `<div class="mail ${theme}">${header()}${mods.join('')}${footer()}</div>`;
+
+/* ---------- the fixed line every template follows ---------- */
+const LINE = [
+  ['Hero', 'One of the three heroes, in the colour of the email type.'],
+  ['Key info', 'Text, List or Image and text: the one thing the reader needs first.'],
+  ['Content', 'Image and text or Cards: the story, the videos, the people.'],
+  ['Action', 'Download or Call to action: what the reader does next.'],
+  ['Close', 'Flamicare range, optional. Then the fixed footer.']
+];
+
+/* ---------- content: types (= menu items) with versions ---------- */
 const T = {
   news: { name: 'Newsletter', color: '#023EA5', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
-    { id: 'N1', name: 'Monthly newsletter', type: 'Based on the current newsletter', use: 'The fixed monthly format. A different theme every month (DFU, burns, AMR…), the same structure.',
-      fill: ['Hero: photo, title, link to the video', 'Key figure: number, two lines of text, choose a packshot', 'Text: title and paragraphs', 'Download: document type, title, what is inside, PDF', 'Videos: 3 illustrations with title and link', 'Flamicare range: only the title'],
+    { id: 'N1', name: 'Monthly newsletter', type: 'Based on the current newsletter', use: 'The fixed monthly format. A different theme every month (DFU, burns, AMR), the same structure.',
+      line: ['Hero, photo on top', 'Image and text as key figure', 'Text, then Cards with 3 videos', 'Download', 'Flamicare range'],
       note: 'The blue panel below the photo replaces the text that is now inside the photo. The title stays readable and searchable, even when images are turned off.',
       mods: () => [
-        hero({ lay: 'photo', img: 'ph-dfu.jpg', pos: '30% center', k: 'Video on diabetic foot ulcers', t: 'How to manage dead space in diabetic foot ulcers?', b: [{ t: 'Watch the video', icon: 'play' }] }),
-        stat({ pre: 'Flaminal® contours', num: '100%', post: 'to the wound bed.*', fn: '* When applied correctly.', img: 'pk-flaminal.jpg' }),
-        text({ h: 'Every step matters when living with diabetes.', small: true, p: ['In the management of diabetic foot ulcers, maintaining close and continuous contact with the wound bed is essential. Gaps between the dressing and the wound bed can create dead space, allowing exudate to accumulate.', 'Rheological data demonstrate that <b>Flaminal® provides continual 3D contouring</b> of the wound bed, moulding closely to the wound’s contours while remaining where it is applied throughout wear time.'] }),
+        hero({ v: 'photo', img: 'ph-dfu.jpg', pos: '30% center', k: 'Video on diabetic foot ulcers', t: 'How to manage dead space in diabetic foot ulcers?', b: [{ t: 'Watch the video', icon: 'play' }, { t: 'Read the study' }] }),
+        imgtext({ side: 'right', size: 'third', fit: 1, img: 'pk-flaminal.jpg', pre: 'Flaminal® contours', num: '100%', post: 'to the wound bed.*', fn: '* When applied correctly.' }),
+        text({ t: 'Every step matters when living with diabetes.', p: ['In the management of diabetic foot ulcers, maintaining close and continuous contact with the wound bed is essential. Gaps between the dressing and the wound bed can create dead space, allowing exudate to accumulate.', 'Rheological data demonstrate that <b>Flaminal® provides continual 3D contouring</b> of the wound bed, moulding closely to the wound’s contours while remaining where it is applied throughout wear time.'] }),
+        cards({ cols: 3, ratio: '4:3', t: 'Rheology in 30 sec', items: [{ img: 'vida-3.jpg', t: 'Not all antimicrobial dressings work the same', link: 'Watch' }, { img: 'vida-1.jpg', t: 'How Flaminal® provides antimicrobial protection', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Why debridement matters', link: 'Watch' }] }),
         download({ t: 'Rheology in DFU care', doc: ['Clinical study and case report', 'Rheology in DFU care'], list: ['1 clinical study', '1 case report'] }),
-        cards({ v3: true, h: 'Rheology in 30 sec', items: [{ img: 'vida-3.jpg', play: 1, t: 'Not all antimicrobial dressings work the same' }, { img: 'vida-1.jpg', play: 1, t: 'How Flaminal® provides antimicrobial protection' }, { img: 'vida-2.jpg', play: 1, t: 'Why debridement matters' }] }),
         products('Introducing Flamicare')
       ] }
   ]},
   onb: { name: 'Welcome flow', color: '#0096DC', why: 'Automated emails after sign-up: introduction, welcome pack and a direct line to the Medical team.', versions: [
     { id: 'O1', name: 'Welcome', type: 'Based on the current welcome email', use: 'First email after sign-up, sent by a workflow. Introduces Flen Health and Flamicare and delivers the welcome pack.',
-      fill: ['Hero: title, sentence, video link, product image', 'Two text blocks', 'Flamicare range: title', 'Download: what is in the welcome pack'],
+      line: ['Hero, text only, with product image', 'Text', 'Image and text', 'Download', 'Flamicare range'],
       mods: () => [
-        hero({ lay: 'center', t: 'Welcome', p: ['To get started, discover in 20 seconds how we impact patient healing.'], b: [{ t: 'Watch the video', icon: 'play' }], img: 'pack-groep.png' }),
-        text({ k: 'Who we are', h: 'Advancing wound and skin healing', p: ['Flen Health is a medical device company dedicated to advancing wound and skin healing. Through science-driven innovation, we develop solutions that support healthcare professionals in delivering effective care.'] }),
-        products('Understand Flamicare'),
-        text({ k: 'What makes us different', h: 'Supporting the body’s natural healing', p: ['Our portfolio <b>supports the body’s natural healing process</b>, with non-cytotoxic solutions that help preserve healthy tissue. Designed <b>to avoid contributing to antimicrobial resistance (AMR)</b>.'], accent: 'Your free Flaminal welcome pack is waiting for you:' }),
-        download({ doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] })
+        hero({ v: 'text', align: 'center', t: 'Welcome', p: ['To get started, discover in 20 seconds how we impact patient healing.'], b: [{ t: 'Watch the video', icon: 'play' }], img: 'pack-groep.png', fit: 1 }),
+        text({ k: 'Who we are', t: 'Advancing wound and skin healing', p: ['Flen Health is a medical device company dedicated to advancing wound and skin healing. Through science-driven innovation, we develop solutions that support healthcare professionals in delivering effective care.'] }),
+        imgtext({ side: 'left', size: 'third', img: 'ph-care.jpg', ratio: '1:1', k: 'What makes us different', t: 'Supporting the body’s natural healing', p: ['Our portfolio <b>supports the body’s natural healing process</b>, with non-cytotoxic solutions that help preserve healthy tissue. Designed <b>to avoid contributing to antimicrobial resistance (AMR)</b>.'] }),
+        download({ t: 'Your free Flaminal welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
+        products('Understand Flamicare')
       ] },
     { id: 'O2', name: 'Message from the Medical team', type: 'Based on the current email from Astrid', use: 'Second email in the flow: a personal video from the Medical team, and a reminder of the welcome pack.',
-      fill: ['Hero: greeting (first name is filled in automatically), sentence, video link, portrait (cut-out PNG), name and role', 'Image + text: packshot and two “Did you know?” blocks', 'Download', 'Image + text: image and two YouTube buttons'],
+      line: ['Hero, text and image, with first name', 'Image and text with a packshot', 'Image and text, two buttons', 'Download', 'Flamicare range'],
       note: 'The first name comes from HubSpot: <span class="tok">{{ contact.firstname }}</span>, with “there” as a fallback when the first name is missing.',
       mods: () => [
-        hero({ lay: 'split', t: 'Hi <span class="tok">Sijo</span>!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], img: 'portret-astrid.jpg', cap: ['Astrid Fremau', 'Head of Medical'] }),
-        imgtext({ img: 'pk-flaminal.jpg', w: 34, topAlign: 1, blocks: [{ h: 'Did you know?', p: ['Flaminal® protects against microbes and preserves the cells that heal: antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic</b>.'] }, { h: 'Did you know?', p: ['Flaminal® covers different indications: leg ulcers, diabetic foot ulcers, partial thickness burns, post-surgical and traumatic wounds, pressure ulcers, skin tears, radiotherapy and oncology wounds.'] }], accent: 'If not, don’t forget to download your Flaminal welcome pack!' }),
-        download({ doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
-        imgtext({ img: 'laptop.jpg', w: 42, k: 'Explore more for free', blocks: [{ p: ['Our channels bring together expert insights, clinical evidence and product know-how.'] }], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
+        hero({ v: 'split', t: 'Hi <span class="tok">Sijo</span>!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], img: 'portret-astrid.jpg', fit: 1, cap: ['Astrid Fremau', 'Head of Medical'] }),
+        imgtext({ side: 'left', size: 'third', fit: 1, top: 1, img: 'pk-flaminal.jpg', p: ['<h3 class="h3">Did you know?</h3>', 'Flaminal® protects against microbes and preserves the cells that heal: antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic</b>.', '<h3 class="h3">Did you know?</h3>', 'Flaminal® covers different indications: leg ulcers, diabetic foot ulcers, partial thickness burns, post-surgical and traumatic wounds, pressure ulcers, skin tears, radiotherapy and oncology wounds.'] }),
+        imgtext({ side: 'right', size: 'half', fit: 1, img: 'laptop.jpg', k: 'Explore more for free', p: ['Our channels bring together expert insights, clinical evidence and product know-how.'], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
+        download({ t: 'Don’t forget your welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
         products('Understand Flamicare')
       ] }
   ]},
-  sub: { name: 'Opt-in',color: '#E30613', why: 'Ask contacts to stay subscribed (re-permission), with a clear picture of what they get.', versions: [
+  sub: { name: 'Opt-in', color: '#E30613', why: 'Ask contacts to stay subscribed (re-permission), with a clear picture of what they get.', versions: [
     { id: 'S1', name: 'Keep me informed', type: 'Based on the current re-permission email', use: 'One-off campaign to confirm opt-ins. The button is linked to the subscription type in HubSpot.',
-      fill: ['Hero: short line, title, button', 'Checklist: what the newsletter brings (title and one line)', 'Cards: 4 images with a label', 'CTA: the button repeated'],
+      line: ['Hero, text only, centred', 'List as checklist', 'Cards with 4 photos', 'Call to action', ''],
       note: 'The annotated newsletter image with yellow arrows is replaced by a checklist in live text. It is readable on a phone, and no new image has to be made.',
       mods: () => [
-        hero({ lay: 'announce', center: 1, dots: 1, kit: 1, k: 'Not your usual newsletter', t: 'Stay connected with Flen Health', p: ['To make sure you continue hearing from us, simply click below to confirm that you’d like to stay connected.'], b: [{ t: 'Yes, keep me informed' }] }),
-        info({ top: 40, h: 'What’s new every month, straight to your inbox', check: [['Practical answers', 'for patients & professionals'], ['Key outcomes', 'from new studies'], ['One paragraph', 'with all you need to know'], ['One click away', 'patient reports and brand new studies'], ['Short videos', 'big knowledge, small bites'], ['Flamicare', 'direct access, every month']] }),
-        cards({ items: [{ l: 'Flen Health event', img: 'ph-team.jpg' }, { l: 'International event', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Expert interviews', img: 'foto-expert.jpg' }, { l: 'Extraordinary patient story', img: 'ph-family.jpg', play: 1 }] }),
+        hero({ v: 'text', align: 'center', k: 'Not your usual newsletter', t: 'Stay connected with Flen Health', p: ['To make sure you continue hearing from us, simply click below to confirm that you’d like to stay connected.'], b: [{ t: 'Yes, keep me informed' }] }),
+        list({ t: 'What’s new every month, straight to your inbox', check: [['Practical answers', 'for patients and professionals'], ['Key outcomes', 'from new studies'], ['One paragraph', 'with all you need to know'], ['One click away', 'patient reports and brand new studies'], ['Short videos', 'big knowledge, small bites'], ['Flamicare', 'direct access, every month']] }),
+        cards({ cols: 2, ratio: '3:2', items: [{ l: 'Flen Health event', img: 'ph-team.jpg' }, { l: 'International event', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Expert interviews', img: 'foto-expert.jpg' }, { l: 'Extraordinary patient story', img: 'ph-family.jpg' }] }),
         cta({ t: 'Get more in our newsletter', p: ['One click and you stay in the loop.'], b: [{ t: 'Yes, keep me informed' }] })
       ] }
   ]},
   evt: { name: 'Events', color: '#FBB900', why: 'New proposal: invitations to congresses, the booth and symposia, and a recap afterwards.', isNew: 1, versions: [
     { id: 'E1', name: 'Congress invitation', type: 'New', use: 'Invitation to visit the Flen Health booth or symposium at a congress.',
-      fill: ['Hero: congress name, title, button', 'Details: date, location, booth', 'Text: what there is to see', 'Speakers: 1 to 3 people', 'CTA with a contact person'],
+      line: ['Hero, text only', 'List with details', 'Image and text, then Cards with speakers', 'Call to action with photo', ''],
       mods: () => [
-        hero({ lay: 'announce', dots: 1, diag: 1, k: 'International event', t: 'Meet us at <span class="tok">[congress]</span>', p: ['Visit our booth for live demos, the latest clinical evidence and a chat with our Medical team.'], b: [{ t: 'Book a meeting' }] }),
-        info({ top: 16, rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>'], ['flag', 'Booth', '<em>[booth number]</em>']] }),
-        imgtext({ img: 'spk-booth.jpg', w: 36, blocks: [{ h: 'What to expect', p: ['Hands-on demonstrations of Flaminal® and the full Flamicare range, plus our new DFU material.'] }] }),
-        speakers({ h: 'Satellite symposium', people: [{ img: 'spk-astrid.jpg', n: 'Astrid Fremau', r: 'Head of Medical, Flen Health' }, { img: 'spk-andy.jpg', n: '<span class="tok">[speaker]</span>', r: '[role, hospital]' }, { img: 'spk-kristine.jpg', n: '<span class="tok">[speaker]</span>', r: '[role, hospital]' }] }),
-        cta({ contact: 1, t: 'Questions about the event?', p: ['Our team is happy to plan a meeting with you.'], b: [{ t: 'Contact us' }] })
+        hero({ v: 'text', k: 'International event', t: 'Meet us at <span class="tok">[congress]</span>', p: ['Visit our booth for live demos, the latest clinical evidence and a chat with our Medical team.'], b: [{ t: 'Book a meeting' }, { t: 'Add to calendar' }] }),
+        list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>'], ['flag', 'Booth', '<em>[booth number]</em>']] }),
+        imgtext({ side: 'left', size: 'third', img: 'spk-booth.jpg', ratio: '4:5', pos: 'center 20%', t: 'What to expect', p: ['Hands-on demonstrations of Flaminal® and the full Flamicare range, plus our new DFU material.'] }),
+        cards({ cols: 3, ratio: '4:5', t: 'Satellite symposium', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-andy.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
+        cta({ photo: 'spk-astrid.jpg', t: 'Questions about the event?', p: ['Our team is happy to plan a meeting with you.'], b: [{ t: 'Contact us' }] })
       ] },
     { id: 'E2', name: 'Recap', type: 'New', use: 'After a congress or own event: a thank you, photos and the key insights.',
-      fill: ['Hero: title and sentence', 'Cards: 4 photos with a label', 'Text: 3 insights', 'Download: slides or poster'],
+      line: ['Hero, text only, no button', 'Cards with 4 photos', 'Text with 3 insights', 'Download', ''],
       mods: () => [
-        hero({ lay: 'announce', dots: 1, diag: 1, k: 'Event recap', t: 'Thank you for visiting us at <span class="tok">[congress]</span>', p: ['Missed a session? Here are the highlights and the material to take home.'] }),
-        cards({ top: 16, items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vida-1.jpg', play: 1 }, { l: 'The team', img: 'ph-team.jpg' }] }),
-        text({ h: 'Three things we learned', p: ['<b>1.</b> Dead space in DFU care deserves more attention.<br><b>2.</b> Supported self-care works, when patients get the right tools.<br><b>3.</b> AMR starts with the choices we make at the bedside.'] }),
+        hero({ v: 'text', k: 'Event recap', t: 'Thank you for visiting us at <span class="tok">[congress]</span>', p: ['Missed a session? Here are the highlights and the material to take home.'] }),
+        cards({ cols: 2, ratio: '3:2', items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vida-1.jpg', link: 'Watch the video' }, { l: 'The team', img: 'ph-team.jpg' }] }),
+        text({ t: 'Three things we learned', p: ['<b>1.</b> Dead space in DFU care deserves more attention.<br><b>2.</b> Supported self-care works, when patients get the right tools.<br><b>3.</b> AMR starts with the choices we make at the bedside.'] }),
         download({ t: 'Take the presentations home', doc: ['Symposium', 'Presentations and poster'], list: ['Symposium slides', 'Poster', 'Case report'] })
       ] }
   ]},
   edu: { name: 'Education', color: '#0A8F96', why: 'New proposal: webinars, clinical cases and studies. Flen Health as a knowledge brand in the inbox.', isNew: 1, versions: [
     { id: 'L1', name: 'Webinar', type: 'New', use: 'Invitation to a webinar, with speakers and practical info.',
-      fill: ['Hero: photo, title, registration button', 'Details: date, time, online', 'Speakers', 'Text: what you will learn', 'CTA'],
+      line: ['Hero, photo on top', 'List with details', 'Cards with speakers, then Text', 'Call to action', ''],
       mods: () => [
-        hero({ lay: 'photo', img: 'ph-lab.jpg', k: 'Free webinar', t: 'Supported self-care in wound management', b: [{ t: 'Register for free', icon: 'arrow' }] }),
-        info({ top: 16, rows: [['cal', 'Date', '<em>[date]</em>'], ['clock', 'Time', '<em>[time] CET, 45 minutes</em>'], ['screen', 'Where', 'Online, on demand afterwards']] }),
-        speakers({ h: 'Your speakers', people: [{ img: 'spk-astrid.jpg', n: 'Astrid Fremau', r: 'Head of Medical, Flen Health' }, { img: 'spk-kristine.jpg', n: '<span class="tok">[speaker]</span>', r: '[role, hospital]' }] }),
-        text({ h: 'What you will learn', p: ['How to decide which patients can self-manage, which tools they need, and how to follow up without losing control of the healing process.'] }),
+        hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Free webinar', t: 'Supported self-care in wound management', b: [{ t: 'Register for free', icon: 'arrow' }, { t: 'Add to calendar' }] }),
+        list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['clock', 'Time', '<em>[time] CET, 45 minutes</em>'], ['screen', 'Where', 'Online, on demand afterwards']] }),
+        cards({ cols: 2, ratio: '1:1', t: 'Your speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
+        text({ t: 'What you will learn', p: ['How to decide which patients can self-manage, which tools they need, and how to follow up without losing control of the healing process.'] }),
         cta({ t: 'Save your seat', p: ['Can’t make it live? Register anyway and we send you the recording.'], b: [{ t: 'Register for free', icon: 'arrow' }] })
       ] },
     { id: 'L2', name: 'Clinical case', type: 'New', use: 'One case report or study in the spotlight, with the key figure and the download.',
-      fill: ['Hero: photo, title', 'Key figure', 'Text: summary', 'Download: case report', 'CTA to the Medical team'],
+      line: ['Hero, photo on top', 'Image and text as key figure', 'Text', 'Download, then Call to action with photo', ''],
       mods: () => [
-        hero({ lay: 'photo', img: 'ph-doctor.jpg', pos: 'center 30%', k: 'Case report', t: '<span class="tok">[Case title]</span>', p: ['A short line on patient, wound and outcome.'] }),
-        stat({ pre: 'Wound closure in', num: '<span class="tok">6</span> wks', post: 'with Flaminal® Forte', fn: 'Source: [reference]', img: 'pk-flaminal.jpg' }),
-        text({ h: 'The case in short', small: true, p: ['Patient background, treatment protocol and the key turning point, in three to five sentences. The full report is one click away.'] }),
-        download({ t: 'Read the full case', doc: ['Case report', '<span class="tok">[Case title]</span>'], btn: 'Download PDF', list: ['Case report (PDF)', 'Photo documentation'] }),
-        cta({ contact: 1, t: 'Discuss a case with our Medical team', p: ['Direct access to Astrid and the team.'], b: [{ t: 'Contact the team' }] })
+        hero({ v: 'photo', img: 'ph-doctor.jpg', pos: 'center 30%', k: 'Case report', t: '<span class="tok">[Case title]</span>', p: ['A short line on patient, wound and outcome.'] }),
+        imgtext({ side: 'right', size: 'third', fit: 1, img: 'pk-flaminal.jpg', pre: 'Wound closure in', num: '<span class="tok">6</span> wks', post: 'with Flaminal® Forte', fn: 'Source: [reference]' }),
+        text({ t: 'The case in short', p: ['Patient background, treatment protocol and the key turning point, in three to five sentences. The full report is one click away.'] }),
+        download({ t: 'Read the full case', doc: ['Case report', '<span class="tok">[Case title]</span>'], b: [{ t: 'Download PDF', icon: 'dl' }], list: ['Case report (PDF)', 'Photo documentation'] }),
+        cta({ photo: 'spk-astrid.jpg', t: 'Discuss a case with our Medical team', p: ['Direct access to Astrid and the team.'], b: [{ t: 'Contact the team' }] })
       ] }
   ]},
   web: { name: 'On the website', color: 'spectrum', why: 'The same tokens, carried over to a homepage. A preview of how a HubSpot website theme in this style would look.', isWeb: 1, versions: [
     { id: 'H1', name: 'Homepage', type: 'Website theme preview', use: 'Not part of the email templates. A preview: the same colours, Montserrat, the spectrum bar, the diagonal and the red pill button.',
-      fill: [],
       note: 'The website runs on <b>Joomla (YOOtheme)</b> today, in red and grey. With this theme in HubSpot, the website, emails and landing pages share one style and one editor.',
       web: 1 }
   ]}
 };
+
+/* ---------- module library (menu item "Modules") ---------- */
+const COLOURS = [['t-news', 'Newsletter', '#023EA5'], ['t-onb', 'Welcome flow', '#EAF5FC'], ['t-sub', 'Opt-in', '#FFFFFF'], ['t-evt', 'Event', '#FBB900'], ['t-edu', 'Education', '#0A8F96']];
+const LIB = [
+  { n: 'Hero', what: 'The top of every email. Pick one of three versions; the colour follows the email type.',
+    opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
+    demo: [['t-edu', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
+           ['t-onb', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
+           ['t-evt', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
+  { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
+    opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred'],
+    demo: [['t-news', text({ k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
+  { n: 'Image and text', what: 'Image next to text. Add a big number and it becomes a key figure.',
+    opts: ['Image left or right', 'Image width: one third or half', 'Image ratio, or Fit for packshots', 'Big number with lines above and below (optional)', 'Small line, title, text, button group', 'No image: the text takes the full width'],
+    demo: [['t-news', imgtext({ side: 'left', img: 'ph-care.jpg', ratio: '1:1', k: 'Small line', t: 'Image and text', p: ['The photo always fills its frame.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })],
+           ['t-news', imgtext({ side: 'right', fit: 1, img: 'pk-flaminal.jpg', pre: 'Line above', num: '100%', post: 'line below', fn: 'Footnote' })]] },
+  { n: 'Cards', what: 'A grid of 1 to 6 cards. For photos, videos and speakers.',
+    opts: ['2 or 3 columns', 'Image ratio for all cards', 'Per card: label, image, title, text, link', 'Button group below the grid'],
+    demo: [['t-edu', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
+           ['t-news', cards({ cols: 3, ratio: '4:3', t: 'Videos', items: [{ img: 'vida-3.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-1.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Video title', link: 'Watch' }] })]] },
+  { n: 'List', what: 'Practical details with an icon, or a checklist of benefits.',
+    opts: ['Style: details or checklist', 'Per row: icon, label, value', 'Title and button group'],
+    demo: [['t-evt', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
+           ['t-sub', list({ check: [['Practical answers', 'for professionals'], ['Short videos', 'big knowledge, small bites']] })]] },
+  { n: 'Download', what: 'A document with its cover. The cover is built from type and title, so no design work is needed.',
+    opts: ['Document type and title (the cover)', 'File (PDF)', 'What is inside: 1 to 5 lines', 'Button group'],
+    demo: [['t-news', download({ t: 'Title', doc: ['Case report', 'Title of the document'], list: ['1 clinical study', '1 case report'] })]] },
+  { n: 'Call to action', what: 'The closing ask, in a blue box. With a contact photo when a person invites.',
+    opts: ['With or without photo', 'Title, text', 'Button group'],
+    demo: [['t-evt', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
+  { n: 'Flamicare range', what: 'The four products with the spectrum bar. Only the title can change.',
+    opts: ['Title'], demo: [['t-onb', products('Understand Flamicare')]] }
+];
 
 /* ---------- website preview ---------- */
 function website(mob) {
@@ -435,16 +527,17 @@ function website(mob) {
 /* ---------- weergave ---------- */
 let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c' };
 const $ = s => document.querySelector(s);
-const renderV = (v, mob) => v.web ? website(mob) : mail(themeOf(v), labelOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
+const renderV = (v, mob) => v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
 const themeOf = v => ({ news: 't-news', onb: 't-onb', sub: 't-sub', evt: 't-evt', edu: 't-edu' })[groupOf(v)];
-const labelOf = v => ({ news: 'Newsletter', onb: 'Welcome', sub: 'Stay connected', evt: 'Event', edu: 'Education' })[groupOf(v)];
 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
     <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'accent'], ['#FBB900', 'Yellow', 'events'], ['#0A8F96', 'Teal', 'education'], ['#0B1F55', 'Navy', 'footer'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
-    <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>`;
+    <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
+    <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
+    <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
   $('#stage').innerHTML = `
     <div class="ov">${Object.entries(T).map(([k, g]) => `
     <div class="ovc${g.isWeb ? ' webcard' : ''}"><h3><i style="background:${g.color === 'spectrum' ? 'var(--spectrum)' : g.color}"></i>${g.name}${g.isNew ? '<span class="new">new</span>' : ''}</h3><p class="why">${g.why}</p>
@@ -452,8 +545,29 @@ function overview() {
       <table>${g.versions.map((v, i) => `<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table>
     </div>`).join('')}</div>
 `;
-  const fit = () => document.querySelectorAll('.mini').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; });
-  fit(); requestAnimationFrame(fit); setTimeout(fit, 400);
+  fitMini();
+}
+
+const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; if (mi.classList.contains('demo')) mi.style.height = (c.firstElementChild.offsetHeight * mi.clientWidth / w) + 'px'; }); f(); requestAnimationFrame(f); setTimeout(f, 400); };
+
+function library() {
+  document.querySelector('.app').classList.remove('solo');
+  $('#side').innerHTML = `<h2>Eight modules, one line</h2>
+    <p class="use">Every email is built from the same eight section modules, plus the fixed header and footer. Each module has its options inside, so there is no long list of look-alike modules to choose from.</p>
+    <h3>The line every template follows</h3><ol class="line">${LINE.map(l => `<li><b>${l[0]}</b>${l[1]}</li>`).join('')}</ol>
+    <h3>Rules in every module</h3><ul class="fill">
+      <li><b>Button group.</b> Every button spot takes 1 or 2 buttons: red first, outline second. On a phone they stack.</li>
+      <li><b>Empty is fine.</b> Leave a field empty and it disappears; the spacing stays right.</li>
+      <li><b>Photos fill the frame.</b> Choose a ratio (16:9, 3:2, 4:3, 1:1, 4:5). Fit is only for cut-out product images.</li>
+      <li><b>Colour by type.</b> The hero colour follows the email type. The team does not pick colours.</li></ul>`;
+  $('#stage').innerHTML = `<div class="lib">
+    <div class="ovc libc"><h3>Hero colours per email type</h3><p class="why">The same three heroes, five colours. The colour is set by the template, so every event email looks like an event.</p>
+      <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i>${c[1]}</p></div>`).join('')}</div></div>
+    ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
+      <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
+      <ul class="opts">${x.opts.map(o => `<li>${o}</li>`).join('')}</ul></div></div>`).join('')}
+  </div>`;
+  fitMini();
 }
 
 function view() {
@@ -466,8 +580,8 @@ function view() {
     <div class="frame ty-${cur.ty}${cur.mods ? ' show-mods' : ''}">${v.web ? `<div class="webwrap" id="ww">${renderV(v, mob)}</div>` : renderV(v, mob)}</div>`;
   const modNames = v.web ? [] : [...new Set([...$('#stage').querySelectorAll('.mod')].map(x => x.dataset.mod))];
   $('#side').innerHTML = `<h2>${v.id}&nbsp; ${v.name}</h2><p class="use"><b>${v.type}.</b> ${v.use}</p>
-    ${modNames.length ? `<h3>Structure</h3><ol>${modNames.map(n => `<li>${n}</li>`).join('')}</ol>` : ''}
-    ${v.fill && v.fill.length ? `<h3>What the team fills in</h3><ul class="fill">${v.fill.map(f => `<li>${f}</li>`).join('')}</ul>` : ''}
+    ${v.line ? `<h3>The line</h3><ol class="line">${LINE.map((l, i) => `<li><b>${l[0]}</b>${v.line[i] || '<span class="skip">not used</span>'}</li>`).join('')}</ol>` : ''}
+    ${modNames.length ? `<h3>Modules in this email</h3><ol>${modNames.map(n => `<li>${n}</li>`).join('')}</ol>` : ''}
     ${v.note ? `<p class="note">${v.note}</p>` : ''}
     <p class="note"><b>Images</b> in this proposal come from flenhealth.com and the current emails. Text highlighted in yellow is to be filled in.</p>`;
   if (v.web) fitWeb();
@@ -478,17 +592,17 @@ function fitWeb() {
   if (w.classList.contains('m')) { ww.style.width = (nat * s) + 'px'; ww.style.margin = '0 auto'; }
 }
 
-function key() { return cur.t === 'overview' ? 'overview' : cur.t + '-' + T[cur.t].versions[cur.v].id; }
-function label() { return cur.t === 'overview' ? 'the overview' : T[cur.t].versions[cur.v].id + ' ' + T[cur.t].versions[cur.v].name; }
+function key() { return cur.t === 'overview' || cur.t === 'mods' ? cur.t : cur.t + '-' + T[cur.t].versions[cur.v].id; }
+function label() { return cur.t === 'overview' ? 'the overview' : cur.t === 'mods' ? 'the modules' : T[cur.t].versions[cur.v].id + ' ' + T[cur.t].versions[cur.v].name; }
 function navState() {
   document.querySelectorAll('.lsb-nav a').forEach(a => {
     const k = (a.getAttribute('href') || '').slice(1);
-    const on = (k === 'overview' && cur.t === 'overview') || k === cur.t;
+    const on = k === cur.t;
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
 }
 function render() {
-  cur.t === 'overview' ? overview() : view();
+  cur.t === 'overview' ? overview() : cur.t === 'mods' ? library() : view();
   document.documentElement.setAttribute('data-view', key());
   document.documentElement.setAttribute('data-view-label', label());
   try { history.replaceState(null, '', '#' + key() + (cur.t !== 'overview' && cur.vp === 'm' ? '-m' : '')); } catch (e) {}
@@ -498,12 +612,13 @@ function render() {
 (function () {
   const h = (location.hash || '').slice(1), mm = h.match(/^(\w+)-([A-Z]\d+)(-m)?$/);
   if (mm && T[mm[1]]) { const i = T[mm[1]].versions.findIndex(x => x.id === mm[2]); if (i >= 0) { cur.t = mm[1]; cur.v = i; if (mm[3]) cur.vp = 'm'; } }
-  else if (T[h]) cur.t = h;
+  else if (T[h] || h === 'mods') cur.t = h;
 })();
 document.addEventListener('change', e => { if (e.target.id === 'mods') { cur.mods = e.target.checked; document.querySelector('.frame').classList.toggle('show-mods', cur.mods); } });
 document.addEventListener('click', e => {
   const n = e.target.closest('.lsb-nav a[href^="#"]');
-  if (n) { e.preventDefault(); const k = n.getAttribute('href').slice(1); cur.t = (k === 'overview' || !T[k]) ? 'overview' : k; cur.v = 0; render(); scrollTo(0, 0); return; }
+  if (n) { e.preventDefault(); const k = n.getAttribute('href').slice(1); cur.t = k === 'mods' ? 'mods' : (k === 'overview' || !T[k]) ? 'overview' : k; cur.v = 0; render(); scrollTo(0, 0); return; }
+  if (e.target.closest('[data-lib]')) { e.preventDefault(); cur.t = 'mods'; render(); scrollTo(0, 0); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); const [a, b] = g.dataset.go.split(':'); cur.t = a; cur.v = +b; render(); scrollTo(0, 0); return; }
   if (e.target.closest('.mail a, .web a')) { e.preventDefault(); return; }
@@ -511,13 +626,13 @@ document.addEventListener('click', e => {
   if (b.dataset.i) cur.v = +b.dataset.i; else if (b.dataset.vp) cur.vp = b.dataset.vp; else if (b.dataset.ty) cur.ty = b.dataset.ty; else return;
   render();
 });
-addEventListener('resize', () => { if (cur.t === 'overview') overview(); else fitWeb(); });
-addEventListener('load', () => { if (cur.t === 'overview') overview(); else fitWeb(); });
+addEventListener('resize', () => { if (cur.t === 'overview') overview(); else if (cur.t === 'mods') fitMini(); else fitWeb(); });
+addEventListener('load', () => { if (cur.t === 'overview') overview(); else if (cur.t === 'mods') fitMini(); else fitWeb(); });
 addEventListener('DOMContentLoaded', () => setTimeout(navState, 0));
 render();
 </script>
 
-<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;News|#news;Welcome|#onb;Opt-in|#sub;Events|#evt;Education|#edu;Website|#web" defer></script>
+<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Opt-in|#sub;Events|#evt;Education|#edu;Website|#web" defer></script>
 <script src="feedback.js" data-site="flen-email" data-accent="#d02329" defer></script>
 </body>
 </html>
