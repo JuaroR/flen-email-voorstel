@@ -106,7 +106,7 @@
 .fig .fn{font:italic 500 12px var(--mont);color:var(--mut);margin:12px 0 0}
 @container (max-width:480px){.it.zz .img{width:100%}.it.zz>.row+.row{margin-top:32px}.it .img{width:60%;margin:0 auto}.it.half .img{width:100%}.fig .num{font-size:68px}.fig .k2,.fig .lbl{font-size:22px}}
 /* download */
-.dl{background:var(--grey)}
+.bg-grey{background:var(--grey)}.bg-tint{background:var(--skyt)}
 .dl .h3{margin-bottom:16px}
 .dl .dc{flex:0 0 52%}
 .dl ul{list-style:none;margin:16px 0 0;padding:0;font:500 15px/1.5 var(--mont);color:var(--blue)}
@@ -129,10 +129,11 @@
 .card .ph+.cln{margin-top:12px}
 /* flamicare range */
 .prod .h3{margin-bottom:6px}
-.prod .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end}
+.prod .grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;align-items:end;max-width:calc(var(--n,4) * 130px);margin:0 auto}
 .prod .p1 img{width:100%;display:block;mix-blend-mode:multiply}
 .prod .bar{height:12px;background:var(--spectrum);margin:-6px 0 14px}
-.prod .lbls{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.prod .lbls{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;text-align:center;max-width:calc(var(--n,4) * 130px);margin:0 auto}
+.prod .bar{max-width:calc(var(--n,4) * 130px);margin-left:auto;margin-right:auto}
 .prod .lbls a{font:700 15px var(--mont);color:var(--blue);text-decoration:none}
 .prod .lbls small{display:block;font:500 11px var(--mont);color:var(--mut);margin-top:3px}
 /* list: details or checklist */
@@ -269,6 +270,7 @@
 .hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
+.hcol p small{display:block;font-weight:400;color:#737373;font-size:12px}
 .hcol p i{width:12px;height:12px;border-radius:50%;border:1px solid #ddd;display:block}
 .side ol.line{padding-left:20px;font-size:14px;line-height:1.45}
 .side ol.line li{margin-bottom:8px}
@@ -317,6 +319,8 @@ const m = (name, opts, html, fixed) => `<div class="mod${fixed ? ' fixed' : ''}"
 const btn = (b, i) => `<a class="btn${i ? ' sec' : ''}" href="#">${b.icon ? I[b.icon] : ''}${b.t}</a>`;
 const btns = a => a && a.length ? `<div class="btns">${a.slice(0, 2).map(btn).join('')}</div>` : '';
 const ps = a => (a || []).map(x => x.startsWith('<h3') ? x : `<p class="p">${x}</p>`).join('');
+const bgc = (o, d) => (o.bg || d) && (o.bg || d) !== 'white' ? ' bg-' + (o.bg || d) : '';
+const bgo = (o, d) => (o.bg || d) && (o.bg || d) !== 'white' ? (o.bg || d) + ' background' : '';
 const RATIO = { '16:9': '16/9', '3:2': '3/2', '4:3': '4/3', '1:1': '1/1', '4:5': '4/5' };
 const pic = (src, ratio, pos, fit) => fit
   ? `<img class="fit" src="${IMG + src}" alt="">`
@@ -336,11 +340,12 @@ function hero(o) {
     ? `<div class="row sp"><div class="txt">${body}${o.cap ? `<p class="cap"><b>${o.cap[0]}</b>${o.cap[1]}</p>` : ''}</div><div class="img">${pic(o.img, o.ratio || '4:5', o.pos, o.fit)}</div></div>`
     : `<div class="pad">${body}</div>`;
   if (v === 'text') h = `<div class="pad${c}">${body}${o.img ? `<div class="below">${pic(o.img, o.ratio || '16:9', o.pos, o.fit)}</div>` : ''}</div>`;
-  return m('Hero', HERO[v], `<div class="hero ${v}">${h}</div><div class="diag"></div>`);
+  const col = o.color ? COLOURS.find(c => c[3] === o.color) : null;
+  return m('Hero', HERO[v] + (col ? ', ' + o.color : ''), `<div class="${col ? col[0] : ''}"><div class="hero ${v}">${h}</div><div class="diag"></div></div>`);
 }
 
 /* 2. Text */
-const text = o => m('Text', o.align === 'center' ? 'centred' : '', `<div class="pad tx${o.align === 'center' ? ' center' : ''}">${texts(o)}</div>`);
+const text = o => m('Text', [o.align === 'center' ? 'centred' : '', bgo(o)].filter(Boolean).join(', '), `<div class="pad tx${o.align === 'center' ? ' center' : ''}${bgc(o)}">${texts(o)}</div>`);
 
 /* 3. Image + text: image left or right, size, ratio. Optional big number turns it into a key figure. */
 function imgtext(o) {
@@ -353,25 +358,27 @@ function imgtext(o) {
     return r.img ? `<div class="row${side === 'right' ? ' rev' : ''}"><div class="img">${pic(r.img, o.ratio || '4:3', r.pos, o.fit)}</div><div class="tx">${body}</div></div>` : `<div class="tx">${body}</div>`;
   };
   const opts = rows.length > 1 ? `zigzag, ${rows.length} rows, ${o.ratio || '4:3'}` : [o.num ? 'key figure' : '', 'image ' + start, o.fit ? 'fit' : (o.ratio || '4:3')].filter(Boolean).join(', ');
-  return m('Image and text', opts, `<div class="pad it ${o.size || 'third'}${o.top ? ' top' : ''}${rows.length > 1 ? ' zz' : ''}">${rows.map(row).join('')}</div>`);
+  return m('Image and text', [opts, bgo(o)].filter(Boolean).join(', '), `<div class="pad it ${o.size || 'third'}${o.top ? ' top' : ''}${rows.length > 1 ? ' zz' : ''}${bgc(o)}">${rows.map(row).join('')}</div>`);
 }
 
 /* 4. Cards: 2 or 3 columns, 1 to 6 cards. Also used for videos and speakers. */
-const cards = o => m('Cards', `${o.cols || 2} columns, ${o.ratio || '4:3'}`, `<div class="pad cards c${o.cols || 2}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}${c.img ? pic(c.img, o.ratio || '4:3', c.pos) : ''}${c.t ? `<p class="ct">${c.t}</p>` : ''}${c.s ? `<p class="cs">${c.s}</p>` : ''}${c.link ? `<a class="cln" href="#">${c.link}</a>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
+const cards = o => m('Cards', [`${o.cols || 2} columns, ${o.ratio || '4:3'}`, bgo(o)].filter(Boolean).join(', '), `<div class="pad cards c${o.cols || 2}${bgc(o)}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}${c.img ? pic(c.img, o.ratio || '4:3', c.pos) : ''}${c.t ? `<p class="ct">${c.t}</p>` : ''}${c.s ? `<p class="cs">${c.s}</p>` : ''}${c.link ? `<a class="cln" href="#">${c.link}</a>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
 
 /* 5. List: details with icons, or a checklist */
-const list = o => m('List', o.check ? 'checklist' : 'details', `<div class="pad info">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}${o.check ? `<ul class="check">${o.check.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>` : `<div class="rows">${o.rows.map(r => `<div class="r">${I[r[0]]}<div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`}${btns(o.b)}</div>`);
+const list = o => m('List', [o.check ? 'checklist' : 'details', bgo(o)].filter(Boolean).join(', '), `<div class="pad info${bgc(o)}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}${o.check ? `<ul class="check">${o.check.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>` : `<div class="rows">${o.rows.map(r => `<div class="r">${I[r[0]]}<div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`}${btns(o.b)}</div>`);
 
-/* 6. Download: the cover is built from type and title, no image needed */
+/* 6. Document: any file or resource. The cover is built from type and title, or use your own cover image */
 const cover = d => `<div class="cov"><div class="cb"><span>${d[0]}</span><b>${d[1]}</b></div><div class="spec"></div><div class="cf"><img src="${IMG}flen-health-logo.png" alt=""></div></div>`;
-const download = o => m('Download', '', `<div class="dl pad">${o.t ? `<h2 class="h3">${o.t}</h2>` : ''}<div class="row"><div class="dc">${cover(o.doc)}</div><div>${btns(o.b || [{ t: 'Download', icon: 'dl' }])}${o.list ? `<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div></div>`);
+const download = o => m('Document', [o.coverImg ? 'own cover' : 'built cover', bgo(o, 'grey')].join(', '), `<div class="dl pad${bgc(o, 'grey')}">${o.t ? `<h2 class="h3">${o.t}</h2>` : ''}<div class="row"><div class="dc">${o.coverImg ? pic(o.coverImg, '3:2') : cover(o.doc)}</div><div>${btns(o.b || [{ t: 'Download', icon: 'dl' }])}${o.list ? `<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div></div>`);
 
 /* 7. Call to action: blue box, with or without a contact photo */
-const cta = o => m('Call to action', o.photo ? 'with photo' : 'banner', `<div class="pad cta${o.photo ? ' ph-on' : ''}"><div class="box">${o.photo ? `<div class="av" style="background-image:url(${IMG + o.photo})"></div>` : ''}<div>${texts(o)}</div></div></div>`);
+const cta = o => m('Call to action', [o.photo ? 'with photo' : 'banner', bgo(o)].filter(Boolean).join(', '), `<div class="pad cta${o.photo ? ' ph-on' : ''}${bgc(o)}"><div class="box">${o.photo ? `<div class="av" style="background-image:url(${IMG + o.photo})"></div>` : ''}<div>${texts(o)}</div></div></div>`);
 
-/* 8. Flamicare range: fixed content, only the title changes */
-const PRODUCTS = [['Clean', 'Flamirins', 'pk-flamirins.jpg'], ['Heal', 'Flaminal', 'pk-flaminal.jpg'], ['Repair', 'Flamigel', 'pk-flamigel.jpg'], ['Soothe', 'extra calm', 'pk-extracalm.jpg']];
-const products = t => m('Flamicare range', 'title only', `<div class="prod pad">${t ? `<h2 class="h3">${t}</h2>` : ''}<div class="grid">${PRODUCTS.map(p => `<div class="p1"><img src="${IMG + p[2]}" alt="${p[1]}"></div>`).join('')}</div><div class="bar"></div><div class="lbls">${PRODUCTS.map(p => `<a href="#">${p[0]}<small>${p[1]}</small></a>`).join('')}</div></div>`);
+/* 8. Products: pick 1 to 5 products from the range, in any order */
+const PRODUCTS = { flamirins: ['Clean', 'Flamirins', 'pk-flamirins.jpg'], flaminal: ['Heal', 'Flaminal', 'pk-flaminal.jpg'], flamigel: ['Repair', 'Flamigel', 'pk-flamigel.jpg'], flamigelrt: ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg'], extracalm: ['Soothe', 'extra calm', 'pk-extracalm.jpg'] };
+const RANGE = ['flamirins', 'flaminal', 'flamigel', 'extracalm'];
+const products = x => { const o = typeof x === 'string' ? { t: x } : x, list = (o.items || RANGE).map(k => PRODUCTS[k]), n = list.length;
+  return m('Products', [n + ' products', o.bar === false ? 'no bar' : '', bgo(o)].filter(Boolean).join(', '), `<div class="prod pad${bgc(o)}" style="--n:${n}">${o.t ? `<h2 class="h3">${o.t}</h2>` : ''}<div class="grid">${list.map(p => `<div class="p1"><img src="${IMG + p[2]}" alt="${p[1]}"></div>`).join('')}</div>${o.bar === false ? '' : '<div class="bar"></div>'}<div class="lbls">${list.map(p => `<a href="#">${p[0]}<small>${p[1]}</small></a>`).join('')}</div>${btns(o.b)}</div>`); };
 
 const footer = () => m('Footer', 'fixed', `<div class="ft"><div class="band"><span>Follow our news on</span><a class="li" href="#"><i>${I.li}</i>Flen Health</a></div><div class="legal"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health">Flen Health<br><span class="tbd">[address]</span><br><a href="#">flenhealth.com</a><br><br>You receive this email because you subscribed to Flen Health updates.<br><span class="lk"><a href="#">Manage preferences</a><a href="#">Unsubscribe</a><a href="#">Privacy policy</a></span><div class="dis">Flaminal®, Flamigel®, Flamirins® and extra calm are medical devices. Always read the label and instructions for use. <span class="tbd">[exact legal notice per country, to be confirmed]</span></div></div></div>`, true);
 
@@ -382,15 +389,15 @@ const LINE = [
   ['Hero', 'One of the three heroes, in the colour of the email type.'],
   ['Key info', 'Text, List or Image and text: the one thing the reader needs first.'],
   ['Content', 'Image and text or Cards: the story, the videos, the people.'],
-  ['Action', 'Download or Call to action: what the reader does next.'],
-  ['Close', 'Flamicare range, optional. Then the fixed footer.']
+  ['Action', 'Document or Call to action: what the reader does next.'],
+  ['Close', 'Products, optional. Then the fixed footer.']
 ];
 
 /* ---------- content: types (= menu items) with versions ---------- */
 const T = {
   news: { name: 'Newsletter', color: '#023EA5', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
     { id: 'N1', name: 'Monthly newsletter', type: 'Based on the current newsletter', use: 'The fixed monthly format. A different theme every month (DFU, burns, AMR), the same structure.',
-      line: ['Hero, photo on top', 'Image and text as key figure', 'Text, then Cards with 3 videos', 'Download', 'Flamicare range'],
+      line: ['Hero, photo on top', 'Image and text as key figure', 'Text, then Cards with 3 videos', 'Document', 'Products, whole range'],
       note: 'The blue panel below the photo replaces the text that is now inside the photo. The title stays readable and searchable, even when images are turned off.',
       mods: () => [
         hero({ v: 'photo', img: 'ph-dfu.jpg', pos: '30% center', k: 'Video on diabetic foot ulcers', t: 'How to manage dead space in diabetic foot ulcers?', b: [{ t: 'Watch the video', icon: 'play' }, { t: 'Read the study' }] }),
@@ -403,7 +410,7 @@ const T = {
   ]},
   onb: { name: 'Welcome flow', color: '#0096DC', why: 'Automated emails after sign-up: introduction, welcome pack and a direct line to the Medical team.', versions: [
     { id: 'O1', name: 'Welcome', type: 'Based on the current welcome email', use: 'First email after sign-up, sent by a workflow. Introduces Flen Health and Flamicare and delivers the welcome pack.',
-      line: ['Hero, text only, with product image', 'Image and text, zigzag row 1', 'Image and text, zigzag row 2', 'Download', 'Flamicare range'],
+      line: ['Hero, text only, with product image', 'Image and text, zigzag row 1', 'Image and text, zigzag row 2', 'Document', 'Products, whole range'],
       mods: () => [
         hero({ v: 'text', align: 'center', t: 'Welcome', p: ['To get started, discover in 20 seconds how we impact patient healing.'], b: [{ t: 'Watch the video', icon: 'play' }], img: 'pack-groep.png', fit: 1 }),
         imgtext({ size: 'half', ratio: '4:3', rows: [
@@ -413,12 +420,12 @@ const T = {
         products('Understand Flamicare')
       ] },
     { id: 'O2', name: 'Message from the Medical team', type: 'Based on the current email from Astrid', use: 'Second email in the flow: a personal video from the Medical team, and a reminder of the welcome pack.',
-      line: ['Hero, text and image, with first name', 'Image and text with a packshot', 'Image and text, two buttons', 'Download', 'Flamicare range'],
+      line: ['Hero, text and image, with first name', 'Image and text with a packshot', 'Image and text, two buttons', 'Document', 'Products, whole range'],
       note: 'The first name comes from HubSpot: <span class="tok">{{ contact.firstname }}</span>, with “there” as a fallback when the first name is missing.',
       mods: () => [
         hero({ v: 'split', t: 'Hi <span class="tok">Sijo</span>!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], img: 'portret-astrid.jpg', fit: 1, cap: ['Astrid Fremau', 'Head of Medical'] }),
         imgtext({ side: 'left', size: 'third', fit: 1, top: 1, img: 'pk-flaminal.jpg', p: ['<h3 class="h3">Did you know?</h3>', 'Flaminal® protects against microbes and preserves the cells that heal: antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic</b>.', '<h3 class="h3">Did you know?</h3>', 'Flaminal® covers different indications: leg ulcers, diabetic foot ulcers, partial thickness burns, post-surgical and traumatic wounds, pressure ulcers, skin tears, radiotherapy and oncology wounds.'] }),
-        imgtext({ side: 'right', size: 'half', fit: 1, img: 'laptop.jpg', k: 'Explore more for free', p: ['Our channels bring together expert insights, clinical evidence and product know-how.'], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
+        imgtext({ side: 'right', size: 'half', fit: 1, bg: 'tint', img: 'laptop.jpg', k: 'Explore more for free', p: ['Our channels bring together expert insights, clinical evidence and product know-how.'], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
         download({ t: 'Don’t forget your welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
         products('Understand Flamicare')
       ] }
@@ -445,7 +452,7 @@ const T = {
         cta({ photo: 'spk-astrid.jpg', t: 'Questions about the event?', p: ['Our team is happy to plan a meeting with you.'], b: [{ t: 'Contact us' }] })
       ] },
     { id: 'E2', name: 'Recap', type: 'New', use: 'After a congress or own event: a thank you, photos and the key insights.',
-      line: ['Hero, text only, no button', 'Cards with 4 photos', 'Text with 3 insights', 'Download', ''],
+      line: ['Hero, text only, no button', 'Cards with 4 photos', 'Text with 3 insights', 'Document', ''],
       mods: () => [
         hero({ v: 'text', k: 'Event recap', t: 'Thank you for visiting us at <span class="tok">[congress]</span>', p: ['Missed a session? Here are the highlights and the material to take home.'] }),
         cards({ cols: 2, ratio: '3:2', items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vida-1.jpg', link: 'Watch the video' }, { l: 'The team', img: 'ph-team.jpg' }] }),
@@ -464,7 +471,7 @@ const T = {
         cta({ t: 'Save your seat', p: ['Can’t make it live? Register anyway and we send you the recording.'], b: [{ t: 'Register for free', icon: 'arrow' }] })
       ] },
     { id: 'L2', name: 'Clinical case', type: 'New', use: 'One case report or study in the spotlight, with the key figure and the download.',
-      line: ['Hero, photo on top', 'Image and text as key figure', 'Text', 'Download, then Call to action with photo', ''],
+      line: ['Hero, photo on top', 'Image and text as key figure', 'Text', 'Document, then Call to action with photo', ''],
       mods: () => [
         hero({ v: 'photo', img: 'ph-doctor.jpg', pos: 'center 30%', k: 'Case report', t: '<span class="tok">[Case title]</span>', p: ['A short line on patient, wound and outcome.'] }),
         imgtext({ side: 'right', size: 'third', fit: 1, img: 'pk-flaminal.jpg', pre: 'Wound closure in', num: '<span class="tok">6</span> wks', post: 'with Flaminal® Forte', fn: 'Source: [reference]' }),
@@ -481,37 +488,38 @@ const T = {
 };
 
 /* ---------- module library (menu item "Modules") ---------- */
-const COLOURS = [['t-news', 'Newsletter', '#023EA5'], ['t-onb', 'Welcome flow', '#EAF5FC'], ['t-sub', 'Opt-in', '#FFFFFF'], ['t-evt', 'Event', '#FBB900'], ['t-edu', 'Education', '#0A8F96']];
+const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome flow'], ['t-sub', 'White', '#FFFFFF', 'white', 'opt-in'], ['t-evt', 'Yellow', '#FBB900', 'yellow', 'events'], ['t-edu', 'Teal', '#0A8F96', 'teal', 'education']];
 const LIB = [
-  { n: 'Hero', what: 'The top of every email. Pick one of three versions; the colour follows the email type.',
-    opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
+  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour comes from the template, and can be set to any of the five brand colours.',
+    opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
     demo: [['t-edu', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-onb', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
            ['t-evt', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
   { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
-    opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred'],
-    demo: [['t-news', text({ k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
+    opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred', 'Background: white, grey or light blue'],
+    demo: [['t-news', text({ bg: 'grey', k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
   { n: 'Image and text', what: 'Image next to text. Add rows for a zigzag. Add a big number and it becomes a key figure.',
-    opts: ['Image left or right', 'Zigzag: add rows and the image switches side on every row', 'Image width: one third or half', 'Image ratio, or Fit for packshots', 'Big number with lines above and below (optional)', 'Small line, title, text, button group', 'No image: the text takes the full width'],
+    opts: ['Image left or right', 'Zigzag: add rows and the image switches side on every row', 'Image width: one third or half', 'Image ratio, or Fit for packshots', 'Big number with lines above and below (optional)', 'Small line, title, text, button group', 'No image: the text takes the full width', 'Background: white, grey or light blue'],
     demo: [['t-onb', imgtext({ size: 'half', ratio: '4:3', rows: [{ img: 'ph-team.jpg', k: 'Row 1', t: 'Image left, text right', p: ['Each row has its own title, text and buttons.'], b: [{ t: 'Button one' }, { t: 'Button two' }] }, { img: 'ph-care.jpg', k: 'Row 2', t: 'Image right, text left', p: ['The side switches on its own. No setting needed.'], b: [{ t: 'Button one' }] }, { img: 'foto-event.jpg', k: 'Row 3', t: 'And back again', p: ['Up to four rows.'] }] })],
            ['t-news', imgtext({ side: 'left', img: 'ph-care.jpg', ratio: '1:1', k: 'Small line', t: 'Image and text', p: ['The photo always fills its frame.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-news', imgtext({ side: 'right', fit: 1, img: 'pk-flaminal.jpg', pre: 'Line above', num: '100%', post: 'line below', fn: 'Footnote' })]] },
-  { n: 'Cards', what: 'A grid of 1 to 6 cards. For photos, videos and speakers.',
-    opts: ['2 or 3 columns', 'Image ratio for all cards', 'Per card: label, image, title, text, link', 'Button group below the grid'],
+  { n: 'Cards', what: 'A grid of 1 to 6 cards. For photos, videos, people, articles or anything that comes in a set.',
+    opts: ['2 or 3 columns', 'Image ratio for all cards', 'Per card: label, image, title, text, link', 'Button group below the grid', 'Background: white, grey or light blue'],
     demo: [['t-edu', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
            ['t-news', cards({ cols: 3, ratio: '4:3', t: 'Videos', items: [{ img: 'vida-3.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-1.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Video title', link: 'Watch' }] })]] },
-  { n: 'List', what: 'Practical details with an icon, or a checklist of benefits.',
-    opts: ['Style: details or checklist', 'Per row: icon, label, value', 'Title and button group'],
+  { n: 'List', what: 'Rows with an icon (date, place, time, contact), or a checklist.',
+    opts: ['Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
     demo: [['t-evt', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
            ['t-sub', list({ check: [['Practical answers', 'for professionals'], ['Short videos', 'big knowledge, small bites']] })]] },
-  { n: 'Download', what: 'A document with its cover. The cover is built from type and title, so no design work is needed.',
-    opts: ['Document type and title (the cover)', 'File (PDF)', 'What is inside: 1 to 5 lines', 'Button group'],
+  { n: 'Document', what: 'Any file or resource: a brochure, a study, slides, a welcome pack. The cover is built from type and title, or use your own cover image.',
+    opts: ['Cover: built from type and title, or own image', 'Link or file', 'What is inside: 0 to 5 lines', 'Button group (text free, for example Download, Read, Watch)', 'Background: grey, white or light blue'],
     demo: [['t-news', download({ t: 'Title', doc: ['Case report', 'Title of the document'], list: ['1 clinical study', '1 case report'] })]] },
-  { n: 'Call to action', what: 'The closing ask, in a blue box. With a contact photo when a person invites.',
-    opts: ['With or without photo', 'Title, text', 'Button group'],
+  { n: 'Call to action', what: 'The ask, in a blue box: register, sign up, contact, buy. With a photo when a person invites.',
+    opts: ['With or without photo', 'Small line, title, text', 'Button group'],
     demo: [['t-evt', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
-  { n: 'Flamicare range', what: 'The four products with the spectrum bar. Only the title can change.',
-    opts: ['Title'], demo: [['t-onb', products('Understand Flamicare')]] }
+  { n: 'Products', what: 'One to five products from the range, in any order. For the whole range, a launch or a single product.',
+    opts: ['Pick products: Flamirins, Flaminal, Flamigel, Flamigel RT, extra calm', 'Title', 'Spectrum bar: on or off', 'Button group', 'Background: white, grey or light blue'],
+    demo: [['t-onb', products('Understand Flamicare')], ['t-news', products({ t: 'For burns', items: ['flaminal', 'flamigel'], bar: false, b: [{ t: 'See the products' }] })]] }
 ];
 
 /* ---------- website preview ---------- */
@@ -561,16 +569,18 @@ const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo'
 function library() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Eight modules, one line</h2>
-    <p class="use">Every email is built from the same eight section modules, plus the fixed header and footer. Each module has its options inside, so there is no long list of look-alike modules to choose from.</p>
+    <p class="use">Every email is built from the same eight section modules, plus the fixed header and footer. They are not tied to one email type: the same modules build a newsletter, an event, a product launch or a survey. Each module has its options inside, so there is no long list of look-alike modules to choose from.</p>
     <h3>The line every template follows</h3><ol class="line">${LINE.map(l => `<li><b>${l[0]}</b>${l[1]}</li>`).join('')}</ol>
     <h3>Rules in every module</h3><ul class="fill">
       <li><b>Button group.</b> Every button spot takes 1 or 2 buttons: red first, outline second. On a phone they stack.</li>
       <li><b>Empty is fine.</b> Leave a field empty and it disappears; the spacing stays right.</li>
       <li><b>Photos fill the frame.</b> Choose a ratio (16:9, 3:2, 4:3, 1:1, 4:5). Fit is only for cut-out product images.</li>
-      <li><b>Colour by type.</b> The hero colour follows the email type. The team does not pick colours.</li></ul>`;
+      <li><b>Any purpose.</b> Modules are named after what they look like, not after an email type. A new kind of email needs no new module.</li>
+      <li><b>Background.</b> Content modules can sit on white, grey or light blue, to separate sections.</li>
+      <li><b>Colour from the template.</b> The hero takes the template colour, and can be set to any of the five brand colours.</li></ul>`;
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc"><h3>Hero colours per email type</h3><p class="why">The same three heroes, five colours. The colour is set by the template, so every event email looks like an event.</p>
-      <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i>${c[1]}</p></div>`).join('')}</div></div>
+    <div class="ovc libc"><h3>Five hero colours</h3><p class="why">Each template sets a default colour, so every event email looks like an event. For a new kind of email, pick any of the five.</p>
+      <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
       <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
       <ul class="opts">${x.opts.map(o => `<li>${o}</li>`).join('')}</ul></div></div>`).join('')}
