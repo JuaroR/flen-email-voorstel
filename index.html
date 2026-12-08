@@ -95,6 +95,8 @@
 .it .row{align-items:center}
 .it.top .row{align-items:flex-start}
 .it .row.rev{flex-direction:row-reverse}
+.it.zz>.row+.row,.it.zz>.tx+.row,.it.zz>.row+.tx{margin-top:40px}
+.it .tx>.btns{margin-top:20px}
 .it.third .img{flex:0 0 34%}
 .it.half .img{flex:0 0 46%}
 .it .h3{margin-top:18px}.it .h3:first-child{margin-top:0}
@@ -102,7 +104,7 @@
 .fig .num{font:var(--hw) 88px/0.95 var(--mont);letter-spacing:-.02em;color:var(--blue);margin:4px 0 6px;white-space:nowrap}
 .fig .lbl{font:var(--hw) 26px/1.15 var(--mont);color:var(--blue);margin:0}
 .fig .fn{font:italic 500 12px var(--mont);color:var(--mut);margin:12px 0 0}
-@container (max-width:480px){.it .img{width:60%;margin:0 auto}.it.half .img{width:100%}.fig .num{font-size:68px}.fig .k2,.fig .lbl{font-size:22px}}
+@container (max-width:480px){.it.zz .img{width:100%}.it.zz>.row+.row{margin-top:32px}.it .img{width:60%;margin:0 auto}.it.half .img{width:100%}.fig .num{font-size:68px}.fig .k2,.fig .lbl{font-size:22px}}
 /* download */
 .dl{background:var(--grey)}
 .dl .h3{margin-bottom:16px}
@@ -342,12 +344,16 @@ const text = o => m('Text', o.align === 'center' ? 'centred' : '', `<div class="
 
 /* 3. Image + text: image left or right, size, ratio. Optional big number turns it into a key figure. */
 function imgtext(o) {
-  const fig = o.num ? `<div class="fig"><p class="k2">${o.pre || ''}</p><p class="num">${o.num}</p><p class="lbl">${o.post || ''}</p>${o.fn ? `<p class="fn">${o.fn}</p>` : ''}</div>` : '';
-  const body = `${fig}${texts(o, 'h2')}`;
-  const opts = [o.num ? 'key figure' : '', 'image ' + (o.side || 'left'), o.fit ? 'fit' : (o.ratio || '4:3')].filter(Boolean).join(', ');
-  return m('Image and text', opts, `<div class="pad it ${o.size || 'third'}${o.top ? ' top' : ''}">${o.img
-    ? `<div class="row${o.side === 'right' ? ' rev' : ''}"><div class="img">${pic(o.img, o.ratio || '4:3', o.pos, o.fit)}</div><div class="tx">${body}</div></div>`
-    : body}</div>`);
+  /* one row, or several rows (zigzag): the image switches side on every row */
+  const rows = o.rows || [o], start = o.side || 'left';
+  const row = (r, i) => {
+    const side = rows.length > 1 ? ((i % 2 === 0) === (start === 'left') ? 'left' : 'right') : start;
+    const fig = r.num ? `<div class="fig"><p class="k2">${r.pre || ''}</p><p class="num">${r.num}</p><p class="lbl">${r.post || ''}</p>${r.fn ? `<p class="fn">${r.fn}</p>` : ''}</div>` : '';
+    const body = `${fig}${texts(r, 'h2')}`;
+    return r.img ? `<div class="row${side === 'right' ? ' rev' : ''}"><div class="img">${pic(r.img, o.ratio || '4:3', r.pos, o.fit)}</div><div class="tx">${body}</div></div>` : `<div class="tx">${body}</div>`;
+  };
+  const opts = rows.length > 1 ? `zigzag, ${rows.length} rows, ${o.ratio || '4:3'}` : [o.num ? 'key figure' : '', 'image ' + start, o.fit ? 'fit' : (o.ratio || '4:3')].filter(Boolean).join(', ');
+  return m('Image and text', opts, `<div class="pad it ${o.size || 'third'}${o.top ? ' top' : ''}${rows.length > 1 ? ' zz' : ''}">${rows.map(row).join('')}</div>`);
 }
 
 /* 4. Cards: 2 or 3 columns, 1 to 6 cards. Also used for videos and speakers. */
@@ -397,11 +403,12 @@ const T = {
   ]},
   onb: { name: 'Welcome flow', color: '#0096DC', why: 'Automated emails after sign-up: introduction, welcome pack and a direct line to the Medical team.', versions: [
     { id: 'O1', name: 'Welcome', type: 'Based on the current welcome email', use: 'First email after sign-up, sent by a workflow. Introduces Flen Health and Flamicare and delivers the welcome pack.',
-      line: ['Hero, text only, with product image', 'Text', 'Image and text', 'Download', 'Flamicare range'],
+      line: ['Hero, text only, with product image', 'Image and text, zigzag row 1', 'Image and text, zigzag row 2', 'Download', 'Flamicare range'],
       mods: () => [
         hero({ v: 'text', align: 'center', t: 'Welcome', p: ['To get started, discover in 20 seconds how we impact patient healing.'], b: [{ t: 'Watch the video', icon: 'play' }], img: 'pack-groep.png', fit: 1 }),
-        text({ k: 'Who we are', t: 'Advancing wound and skin healing', p: ['Flen Health is a medical device company dedicated to advancing wound and skin healing. Through science-driven innovation, we develop solutions that support healthcare professionals in delivering effective care.'] }),
-        imgtext({ side: 'left', size: 'third', img: 'ph-care.jpg', ratio: '1:1', k: 'What makes us different', t: 'Supporting the body’s natural healing', p: ['Our portfolio <b>supports the body’s natural healing process</b>, with non-cytotoxic solutions that help preserve healthy tissue. Designed <b>to avoid contributing to antimicrobial resistance (AMR)</b>.'] }),
+        imgtext({ size: 'half', ratio: '4:3', rows: [
+          { img: 'ph-team.jpg', k: 'Who we are', t: 'Advancing wound and skin healing', p: ['Flen Health is a medical device company dedicated to advancing wound and skin healing. Through science-driven innovation, we develop solutions that support healthcare professionals in delivering effective care.'], b: [{ t: 'About Flen Health' }] },
+          { img: 'ph-care.jpg', k: 'What makes us different', t: 'Supporting the body’s natural healing', p: ['Our portfolio <b>supports the body’s natural healing process</b>, with non-cytotoxic solutions that help preserve healthy tissue. Designed <b>to avoid contributing to antimicrobial resistance (AMR)</b>.'], b: [{ t: 'Our approach' }, { t: 'AMR brochure', icon: 'dl' }] }] }),
         download({ t: 'Your free Flaminal welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
         products('Understand Flamicare')
       ] },
@@ -484,9 +491,10 @@ const LIB = [
   { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
     opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred'],
     demo: [['t-news', text({ k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
-  { n: 'Image and text', what: 'Image next to text. Add a big number and it becomes a key figure.',
-    opts: ['Image left or right', 'Image width: one third or half', 'Image ratio, or Fit for packshots', 'Big number with lines above and below (optional)', 'Small line, title, text, button group', 'No image: the text takes the full width'],
-    demo: [['t-news', imgtext({ side: 'left', img: 'ph-care.jpg', ratio: '1:1', k: 'Small line', t: 'Image and text', p: ['The photo always fills its frame.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })],
+  { n: 'Image and text', what: 'Image next to text. Add rows for a zigzag. Add a big number and it becomes a key figure.',
+    opts: ['Image left or right', 'Zigzag: add rows and the image switches side on every row', 'Image width: one third or half', 'Image ratio, or Fit for packshots', 'Big number with lines above and below (optional)', 'Small line, title, text, button group', 'No image: the text takes the full width'],
+    demo: [['t-onb', imgtext({ size: 'half', ratio: '4:3', rows: [{ img: 'ph-team.jpg', k: 'Row 1', t: 'Image left, text right', p: ['Each row has its own title, text and buttons.'], b: [{ t: 'Button one' }, { t: 'Button two' }] }, { img: 'ph-care.jpg', k: 'Row 2', t: 'Image right, text left', p: ['The side switches on its own. No setting needed.'], b: [{ t: 'Button one' }] }, { img: 'foto-event.jpg', k: 'Row 3', t: 'And back again', p: ['Up to four rows.'] }] })],
+           ['t-news', imgtext({ side: 'left', img: 'ph-care.jpg', ratio: '1:1', k: 'Small line', t: 'Image and text', p: ['The photo always fills its frame.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-news', imgtext({ side: 'right', fit: 1, img: 'pk-flaminal.jpg', pre: 'Line above', num: '100%', post: 'line below', fn: 'Footnote' })]] },
   { n: 'Cards', what: 'A grid of 1 to 6 cards. For photos, videos and speakers.',
     opts: ['2 or 3 columns', 'Image ratio for all cards', 'Per card: label, image, title, text, link', 'Button group below the grid'],
