@@ -35,18 +35,19 @@
     '.lsb{position:fixed;top:0;left:50%;z-index:2147483000;width:min(1312px,calc(100% - 128px));transform:translateX(-50%);transition:transform .35s ease;color:#404040;font-size:14px;line-height:20px}' +
     '.lsb.lsb-hide{transform:translate(-50%,-110%)}' +
     '.lsb-box{height:72px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fafafa;border:1px solid #e5e5e5;border-top:0;border-radius:0 0 24px 24px;box-shadow:0 10px 30px -16px rgba(0,0,0,.25)}' +
-    '.lsb-start{min-width:0;display:flex;align-items:center;gap:40px}' +
+    '.lsb-start{min-width:0;flex:1 1 auto;display:flex;align-items:center;gap:40px}' +
     '.lsb a{color:inherit;text-decoration:none;background:none;padding:0;display:inline-flex;align-items:center;font-size:14px;font-weight:600;line-height:20px;gap:0;justify-content:flex-start;min-height:0;border:0;border-radius:0}' +
     '.lsb .lsb-logo img{width:117px;height:auto;display:block}' +
-    '.lsb-nav{display:flex;flex-direction:row;align-items:center;gap:16px}' +
+    '.lsb-nav{display:flex;flex-direction:row;align-items:center;gap:16px;min-width:0;overflow-x:auto;scrollbar-width:none}' +
+    '.lsb-nav::-webkit-scrollbar{display:none}' +
     '.lsb .lsb-nav a{color:#404040;white-space:nowrap;padding:4px 8px;border-radius:8px;transition:opacity .15s}' +
     '.lsb .lsb-nav a:hover{opacity:.7}' +
     '.lsb .lsb-nav a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:#d02329}' +
     '.lsb-ctx{color:#737373;font-size:13px;font-weight:500;white-space:nowrap;padding-left:16px;border-left:1px solid #e5e5e5}' +
     '.lsb-ctx b{color:#404040;font-weight:600}' +
-    '.lsb-end{display:flex;align-items:center;gap:16px}' +
+    '.lsb-end{display:flex;align-items:center;gap:16px;flex-shrink:0}' +
     '.lsb-me{position:relative}' +
-    '.lsb-me>button{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d02329;background:transparent;border-radius:9999px;padding:2px 14px 2px 3px;font:inherit;font-size:14px;font-weight:600;color:#0b0a0a;cursor:pointer;transition:opacity .15s}' +
+    '.lsb-me>button{display:flex;align-items:center;gap:8px;height:36px;white-space:nowrap;flex-shrink:0;border:1px solid #d02329;background:transparent;border-radius:9999px;padding:2px 14px 2px 3px;font:inherit;font-size:14px;font-weight:600;color:#0b0a0a;cursor:pointer;transition:opacity .15s}' +
     '.lsb-me>button:hover{opacity:.7}' +
     '.lsb-av{width:28px;height:28px;border-radius:50%;background:#d02329;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}' +
     '.lsb-av img{width:100%;height:100%;object-fit:cover;display:block}' +
@@ -61,7 +62,8 @@
     '.lsb-row{display:flex;flex-direction:column;gap:6px}' +
     '.lsb .lsb-row a{font-weight:500;color:#0b0a0a;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}' +
     '.lsb .lsb-card .lsb-cta{height:40px}' +
-    '@media (max-width:1180px){.lsb-ctx{display:none}.lsb-start{gap:24px}}' +
+    '@media (max-width:1180px){.lsb-ctx{display:none}.lsb-start{gap:24px}.lsb-nav{gap:4px}.lsb-box{padding:0 32px}}' +
+    '@media (max-width:1060px){.lsb-start{gap:16px}.lsb .lsb-logo img{width:100px}.lsb .lsb-nav a{font-size:13px;padding:4px 5px}.lsb-box{padding:0 24px}}' +
     '@media (max-width:900px){.lsb{width:calc(100% - 32px)}.lsb-box{padding:0 20px}.lsb-end>.lsb-cta{display:none}.lsb-name{display:none}.lsb-me>button{padding:3px}}' +
     '@media (max-width:640px){.lsb{width:calc(100% - 16px)}.lsb-box{height:auto;padding:12px 16px 8px;flex-wrap:wrap;row-gap:8px;border-radius:0 0 20px 20px}.lsb-start{display:contents}.lsb-nav{order:3;width:100%;gap:8px;margin-left:-8px;overflow-x:auto}.lsb .lsb-logo img{width:100px}.lsb-card{width:min(300px,calc(100vw - 32px))}}';
   if (!document.querySelector('link[href*="family=Archivo"]')) {
@@ -94,7 +96,7 @@
     '<div class="lsb-end">' +
     '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">Your contact</span></button>' +
     '<div class="lsb-card" hidden>' +
-    '<div class="lsb-who">' + avatar() + '<div><b>' + esc(CONTACT.name) + '</b><span>' + esc(CONTACT.role ? CONTACT.role + ' · leadstreet' : 'Your contact at leadstreet') + '</span></div></div>' +
+    '<div class="lsb-who">' + avatar() + '<div><b>' + esc(CONTACT.name) + '</b><span>' + esc(CONTACT.role ? CONTACT.role + ' at leadstreet' : 'Your contact at leadstreet') + '</span></div></div>' +
     '<div class="lsb-row"><a href="mailto:' + esc(CONTACT.email) + '">' + esc(CONTACT.email) + '</a>' +
     (CONTACT.phone ? '<a href="tel:' + esc(CONTACT.phone.replace(/\s/g, '')) + '">' + esc(CONTACT.phone) + '</a>' : '') + '</div>' +
     '<a class="lsb-cta" href="' + esc(mail) + '">Send an email</a>' +
