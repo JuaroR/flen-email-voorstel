@@ -259,6 +259,33 @@
   .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au q{font-size:20px}
   .lp-foot{flex-direction:column;align-items:flex-start;gap:10px;padding:26px 20px}.lp-foot span:last-child{margin-left:0}
 }
+/* event landing page (H2) */
+.ev .lp-h{background:var(--yelt)}
+.ev-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px 34px;margin:28px 0 0;padding:0;list-style:none}
+.ev-facts li{display:flex;gap:12px;align-items:center;font:500 15px/1.35 var(--mont);color:var(--ink)}
+.ev-facts li b{display:block;font:700 15px var(--mont);color:var(--navy)}
+.ev-facts svg{width:22px;height:22px;flex:0 0 22px;color:var(--org)}
+.ev-ph{margin-top:34px;aspect-ratio:16/8;border-radius:12px;background-size:cover;background-position:center 40%}
+.ev-ven{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.ev-ven>div{border:1px solid var(--line);border-radius:12px;padding:26px 26px 24px;background:#fff}
+.ev-ven .d{display:inline-block;background:var(--yelt);color:var(--navy);font:700 14px var(--mont);padding:8px 12px;border-radius:8px;margin-bottom:16px}
+.ev-ven .h3{margin-bottom:4px}
+.ev-ven p{font:400 15px/1.5 var(--mont);color:var(--mut);margin:0 0 18px}
+.ev-ven a{font:700 15px var(--mont);color:var(--red);text-decoration:none}
+.ev-ag{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+.ev-ag ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ev-ag li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.ev-ag li span{font:700 15px var(--mont);color:var(--org)}
+.ev-ag li b{display:block;font:var(--hw) 18px/1.3 var(--mont);color:var(--blue)}
+.ev-ag li small{font:400 15px/1.5 var(--mont);color:var(--mut)}
+.ev-spk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.ev-spk .ph{aspect-ratio:4/5;border-radius:12px;background-size:cover;background-position:center top}
+.ev-spk .h3{margin:16px 0 2px}.ev-spk small{font:400 15px var(--mont);color:var(--mut)}
+@container (max-width:600px){
+  .ev-facts{grid-template-columns:1fr}.ev .lp-t>.ev-ph{order:3;margin-top:30px}
+  .ev-ven,.ev-spk{grid-template-columns:1fr}.ev-spk{grid-template-columns:1fr 1fr;gap:16px}
+  .ev-ag{grid-template-columns:1fr;gap:20px}.ev-ag li{grid-template-columns:80px 1fr;gap:12px}
+}
 @container (max-width:600px){
   .wn{padding:16px 20px;gap:12px}.wn nav{display:none}.wn img{height:30px}.wn .btn{margin-left:auto;padding:11px 16px;font-size:12px}
   .wh{grid-template-columns:1fr}.wh .t{padding:40px 20px 30px}.wh .h1{font-size:36px}.wh .p{font-size:16px}
@@ -530,10 +557,13 @@ const T = {
         cta({ photo: 'spk-astrid.jpg', t: 'Discuss a case with our Medical team', p: ['Direct access to Astrid and the team.'], b: [{ t: 'Contact the team' }] })
       ] }
   ]},
-  web: { name: 'On the website', color: 'spectrum', why: 'The same tokens, carried over to a landing page. A preview of how a HubSpot website theme in this style would look.', isWeb: 1, versions: [
+  web: { name: 'On the website', color: 'spectrum', why: 'The same tokens, carried over to landing pages for a download and an event. A preview of how a HubSpot website theme in this style would look.', isWeb: 1, versions: [
     { id: 'H1', name: 'Landing page', type: 'Website theme preview', use: 'A landing page for a download, here the Flamigel self-care guide: the form sits in the hero, next to the cover and what the guide offers. Below it: what is inside, who wrote it, and a second button back to the form.',
       note: 'The form is a <b>HubSpot form</b>. Every download lands in the CRM as a contact, with profession, and can start a follow-up email right away. The checkbox for the newsletter sets the opt-in.',
-      web: 2 }
+      web: 2 },
+    { id: 'H2', name: 'Event registration', type: 'Website theme preview', use: 'A landing page for an event, here the Flen Health Roadshow: the registration form sits in the hero, with the venue to pick. Below it: the venues, the programme and the speakers.',
+      note: 'Content from the Roadshow page on flenhealth.com. The form is a <b>HubSpot form</b>: the venue is a dropdown, so each registration lands in the CRM with its venue and can start the confirmation and reminder emails (E1, E2). The programme and times are an example.',
+      web: 3 }
   ]}
 };
 
@@ -621,10 +651,43 @@ function landing(mob) {
 </div>`;
 }
 
+/* ---------- event landing page preview (H2) ---------- */
+function eventPage(mob) {
+  const f = (l, ph, sel) => `<label>${l} <i>*</i><span class="fi${sel ? ' sel' : ''}">${ph}</span></label>`;
+  const T = x => `<span class="tbd">${x}</span>`;
+  return `<div class="web ev${mob ? ' m' : ''}">
+  <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Questions? <a href="#">Contact our team</a></span></div>
+  <div class="spec"></div>
+  <div class="lp-h">
+    <div class="lp-t"><p class="k" style="color:var(--org)">Flen Health Roadshow</p><h1 class="h1">Educational Wound Care Day</h1>
+      <p class="p lead">A day to explore the latest in wound care. Learn from experts, discuss best practices and meet colleagues, at a venue near you.</p>
+      <ul class="ev-facts"><li>${I.cal}<span><b>${T('[dates]')}</b>one day, 09:00 to 16:00</span></li><li>${I.pin}<span><b>Three venues</b>pick the one near you</span></li><li>${I.flag}<span><b>Free</b>for healthcare professionals</span></li></ul>
+      <div class="ev-ph" style="background-image:url(${IMG}foto-event.jpg)"></div></div>
+    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Reserve your seat</h2><p class="sub">Places are limited. Fill in your details and pick your venue.</p>
+      <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
+      ${f('Work email', 'name@hospital.org')}
+      ${f('I am a', 'Choose', 1)}
+      ${f('Venue', 'Choose your venue', 1)}
+      <div class="ok"><s></s><span>Send me the monthly newsletter with new evidence, webinars and events.</span></div>
+      <a class="btn" href="#">Reserve my seat</a>
+      <p class="fine">You get a confirmation by email, and a reminder the day before. <a href="#" style="color:var(--blue)">Privacy policy</a></p></div></div>
+  </div>
+  <div class="wsec"><p class="k" style="color:var(--org)">Venues</p><h2 class="h2">Pick the venue near you.</h2>
+    <div class="ev-ven">${[['[date 1]', '[City 1]', '[Venue, address]'], ['[date 2]', '[City 2]', '[Venue, address]'], ['[date 3]', '[City 3]', '[Venue, address]']].map(v => `<div><span class="d">${v[0]}</span><h3 class="h3">${T(v[1])}</h3><p>${T(v[2])}</p><a href="#">Reserve a seat here</a></div>`).join('')}</div></div>
+  <div class="wsec" style="background:var(--grey)"><div class="ev-ag"><div><p class="k" style="color:var(--org)">Programme</p><h2 class="h2">One day, from science to practice.</h2><p class="p">Talks in the morning, hands-on workshops in the afternoon, and time to talk with the experts in between.</p></div>
+    <ol>${[['09:00', 'Welcome and coffee', 'Meet the team and your colleagues.'], ['09:30', 'The latest in wound care', 'What new evidence means for daily practice.'], ['11:00', 'Supported self-care', 'Which patients can care for their own wound, and how to follow up.'], ['12:30', 'Lunch', ''], ['13:30', 'Hands-on workshops', 'Real cases in small groups, with Flaminal and Flamigel.'], ['15:30', 'Questions and close', '']].map(a => `<li><span>${a[0]}</span><div><b>${a[1]}</b>${a[2] ? `<small>${a[2]}</small>` : ''}</div></li>`).join('')}</ol></div></div>
+  <div class="wsec"><p class="k" style="color:var(--org)">Speakers</p><h2 class="h2">Learn from people who treat wounds every day.</h2>
+    <div class="ev-spk">${[['spk-astrid.jpg', 'Astrid'], ['spk-andy.jpg', 'Andy'], ['spk-kristine.jpg', 'Kristine']].map(p => `<div><div class="ph" style="background-image:url(${IMG + p[0]})"></div><h3 class="h3">${p[1]}</h3><small>${T('[role, organisation]')}</small></div>`).join('')}</div></div>
+  <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Places are limited</p><h2 class="h2">Join us at a Flen Health Roadshow.</h2></div><a class="btn" href="#">Reserve my seat</a></div>
+  <div class="spec"></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+</div>`;
+}
+
 /* ---------- weergave ---------- */
 let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c' };
 const $ = s => document.querySelector(s);
-const renderV = (v, mob) => v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
+const renderV = (v, mob) => v.web === 3 ? eventPage(mob) : v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
 const themeOf = v => ({ news: 't-news', onb: 't-onb', sub: 't-sub', evt: 't-evt', edu: 't-edu' })[groupOf(v)];
 
