@@ -445,6 +445,12 @@
 .side .note{font-size:13px;line-height:1.5;color:#737373;border-top:1px solid #e5e5e5;margin-top:18px;padding-top:14px}
 .side .note b{color:#0b0a0a}
 @media (max-width:1600px){.lsb .lsb-ctx{display:none}}
+.em-dd{display:inline-flex;align-items:center;gap:6px}
+.em-dd::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+.em-menu{position:fixed;z-index:9999;background:#fff;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.25);padding:8px;min-width:200px;font-family:var(--ls-font,system-ui)}
+.em-menu a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#262626;text-decoration:none;font-size:15px;font-weight:500}
+.em-menu a:hover{background:#f5f5f5}.em-menu a[aria-current=page]{background:#f5f5f5;font-weight:600}
+.em-menu a i{width:9px;height:9px;border-radius:50%;display:block}
 .lsb-nav a[href="#news"]::before,.lsb-nav a[href="#onb"]::before,.lsb-nav a[href="#sub"]::before,.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before,.lsb-nav a[href="#web"]::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
 .lsb-nav a[href="#news"]::before{background:#51535A}.lsb-nav a[href="#onb"]::before{background:#E30613}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before{background:#0096DC}.lsb-nav a[href="#dl"]::before{background:#FFC600}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
 </style>
@@ -848,10 +854,26 @@ function fitWeb() {
 
 function key() { return cur.t === 'overview' || cur.t === 'mods' ? cur.t : cur.t + '-' + T[cur.t].versions[cur.v].id; }
 function label() { return cur.t === 'overview' ? 'the overview' : cur.t === 'mods' ? 'the modules' : T[cur.t].versions[cur.v].id + ' ' + T[cur.t].versions[cur.v].name; }
+const EMAIL_GROUPS = ['news', 'onb', 'evt', 'dl'];
+function emailMenu() {
+  const a = document.querySelector('.lsb-nav a[href="#email"]');
+  if (!a) { requestAnimationFrame(emailMenu); return; }
+  a.classList.add('em-dd'); a.setAttribute('aria-haspopup', 'true'); a.setAttribute('aria-expanded', 'false');
+  const m = document.createElement('div'); m.className = 'em-menu'; m.hidden = true;
+  m.innerHTML = EMAIL_GROUPS.map(k => `<a href="#${k}" data-em="${k}"><i style="background:${T[k].color}"></i>${({ news: 'News', onb: 'Welcome', evt: 'Events', dl: 'Downloadable' })[k]}</a>`).join('');
+  document.body.appendChild(m);
+  const close = () => { m.hidden = true; a.setAttribute('aria-expanded', 'false'); };
+  a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!m.hidden) return close(); const r = a.getBoundingClientRect(); m.style.left = r.left + 'px'; m.style.top = (r.bottom + 10) + 'px'; m.hidden = false; a.setAttribute('aria-expanded', 'true'); });
+  m.addEventListener('click', e => { const l = e.target.closest('[data-em]'); if (!l) return; e.preventDefault(); close(); cur.t = l.dataset.em; cur.v = 0; render(); scrollTo(0, 0); });
+  document.addEventListener('click', e => { if (!m.hidden && !m.contains(e.target)) close(); });
+  addEventListener('scroll', close, { passive: true }); addEventListener('resize', close);
+  navState();
+}
+emailMenu();
 function navState() {
-  document.querySelectorAll('.lsb-nav a').forEach(a => {
+  document.querySelectorAll('.lsb-nav a, .em-menu a').forEach(a => {
     const k = (a.getAttribute('href') || '').slice(1);
-    const on = k === cur.t;
+    const on = k === cur.t || (k === 'email' && EMAIL_GROUPS.includes(cur.t));
     on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
 }
@@ -870,7 +892,7 @@ function render() {
 })();
 document.addEventListener('change', e => { if (e.target.matches('.bsw select')) { const y = scrollY; cur.lb = Object.assign({}, cur.lb, { [e.target.dataset.m]: e.target.value }); library(); scrollTo(0, y); return; } if (e.target.id === 'mods') { cur.mods = e.target.checked; document.querySelector('.frame').classList.toggle('show-mods', cur.mods); } });
 document.addEventListener('click', e => {
-  const n = e.target.closest('.lsb-nav a[href^="#"]');
+  const n = e.target.closest('.lsb-nav a[href^="#"]:not([href="#email"])');
   if (n) { e.preventDefault(); const k = n.getAttribute('href').slice(1); cur.t = k === 'mods' ? 'mods' : (k === 'overview' || !T[k]) ? 'overview' : k; cur.v = 0; render(); scrollTo(0, 0); return; }
   if (e.target.closest('[data-lib]')) { e.preventDefault(); cur.t = 'mods'; render(); scrollTo(0, 0); return; }
   const g = e.target.closest('[data-go]');
@@ -888,7 +910,7 @@ addEventListener('DOMContentLoaded', () => setTimeout(navState, 0));
 render();
 </script>
 
-<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Events|#evt;Downloadable|#dl;Landing pages|#web;Brand guide|brands.html" defer></script>
+<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;Emails|#email;Landing pages|#web;Brand guide|brands.html" defer></script>
 <script src="feedback.js" data-site="flen-email" data-accent="#d02329" defer></script>
 </body>
 </html>
