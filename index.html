@@ -396,8 +396,8 @@
 .demo>div{position:absolute;top:0;left:0;transform-origin:0 0;width:600px}
 .opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
 .opts li{padding:8px 0;border-top:1px solid #ececec}
-.hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-@media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
+.hcol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:600px){.hcol{grid-template-columns:1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
 .hcol p small{display:block;font-weight:400;color:#737373;font-size:12px}
 .hcol p i{width:12px;height:12px;border-radius:50%;border:1px solid #ddd;display:block}
@@ -776,17 +776,8 @@ function overview() {
 const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; if (mi.classList.contains('demo')) mi.style.height = (c.firstElementChild.offsetHeight * mi.clientWidth / w) + 'px'; }); f(); requestAnimationFrame(f); setTimeout(f, 400); };
 
 function library() {
-  document.querySelector('.app').classList.remove('solo');
-  $('#side').innerHTML = `<h2>Eight modules, one line</h2>
-    <p class="use">Every email is built from the same eight section modules, plus the fixed header and footer. They are not tied to one email type: the same modules build a newsletter, an event, a product launch or a survey. Each module has its options inside, so there is no long list of look-alike modules to choose from.</p>
-    <h3>The line every template follows</h3><ol class="line">${LINE.map(l => `<li><b>${l[0]}</b>${l[1]}</li>`).join('')}</ol>
-    <h3>Rules in every module</h3><ul class="fill">
-      <li><b>Button group.</b> Every button spot takes 1 or 2 buttons: red first, outline second. On a phone they stack.</li>
-      <li><b>Empty is fine.</b> Leave a field empty and it disappears; the spacing stays right.</li>
-      <li><b>Photos fill the frame.</b> Choose a ratio (16:9, 3:2, 4:3, 1:1, 4:5). Fit is only for cut-out product images.</li>
-      <li><b>Any purpose.</b> Modules are named after what they look like, not after an email type. A new kind of email needs no new module.</li>
-      <li><b>Background.</b> Content modules can sit on white, grey or light blue, to separate sections.</li>
-      <li><b>Colour from the template.</b> The hero takes the template colour, and can be set to blue, light blue or white. Fewer colours keep the emails calm.</li></ul>`;
+  document.querySelector('.app').classList.add('solo');
+  $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
     <div class="ovc libc"><h3>Three hero colours</h3><p class="why">Blue for the newsletter, light blue for the other emails, white for a quiet message. Red stays for the buttons only.</p>
       <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
