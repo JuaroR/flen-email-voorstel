@@ -798,20 +798,14 @@ function library() {
 }
 
 function view() {
-  document.querySelector('.app').classList.remove('solo');
+  document.querySelector('.app').classList.add('solo');
   const g = T[cur.t], v = g.versions[cur.v], mob = cur.vp === 'm';
   $('#stage').innerHTML = `<div class="bar">
       <div class="vers">${g.versions.map((y, i) => `<button data-i="${i}" aria-pressed="${i === cur.v}"><b>${y.id}</b>&nbsp; ${y.name}</button>`).join('')}</div>
       <div class="ctrls">${v.web ? '' : `<div class="seg brand">${Object.entries(BRANDS).map(([k, n]) => `<button data-brand="${k}" aria-pressed="${cur.brand === k}">${n}</button>`).join('')}</div><label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
     </div>
     <div class="frame ty-${cur.ty}${cur.mods ? ' show-mods' : ''}">${v.web ? `<div class="webwrap" id="ww">${renderV(v, mob)}</div>` : renderV(v, mob)}</div>`;
-  const modNames = v.web ? [] : [...new Set([...$('#stage').querySelectorAll('.mod')].map(x => x.dataset.mod))];
-  $('#side').innerHTML = `<h2>${v.id}&nbsp; ${v.name}</h2><p class="use"><b>${v.type}.</b> ${v.use}</p>
-    ${v.line ? `<h3>The line</h3><ol class="line">${LINE.map((l, i) => `<li><b>${l[0]}</b>${v.line[i] || '<span class="skip">not used</span>'}</li>`).join('')}</ol>` : ''}
-    ${modNames.length ? `<h3>Modules in this email</h3><ol>${modNames.map(n => `<li>${n}</li>`).join('')}</ol>` : ''}
-    ${v.note ? `<p class="note">${v.note}</p>` : ''}
-    ${v.web ? '' : `<p class="note"><b>Sender brand.</b> Every template can be sent as Flen Health, Flamicare or Flamigel: pick the brand in the Header module, try it with the switch above. Flamicare and Flamigel show their name in text until Flen sends the logos.</p>`}
-    <p class="note"><b>Images</b> in this proposal come from flenhealth.com and the current emails. Text highlighted in yellow is to be filled in.</p>`;
+  $('#side').innerHTML = '';
   if (v.web) fitWeb();
 }
 function fitWeb() {
