@@ -58,13 +58,25 @@
 .t-news{--a:var(--blue);--hero:var(--blue);--hero-ink:#fff;--hero-t:#fff;--hero-k:#8FD3F4}
 .t-onb{--a:var(--sky);--hero:var(--skyt);--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--sky)}
 .t-sub{--a:var(--red);--hero:#fff;--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--blue)}
+.t-grey{--a:var(--red);--hero:var(--slate);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--red)}
+.t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red)}
+.t-hydro{--a:#40BAEC;--hero:#12239E;--hero-ink:#fff;--hero-t:#fff;--hero-k:#40BAEC}
+.t-forte{--a:#12239E;--hero:#FFD200;--hero-ink:#12239E;--hero-t:#12239E;--hero-k:#12239E}
+.t-gel{--a:#FCDC00;--hero:#ECF0F5;--hero-ink:#515865;--hero-t:#001689;--hero-k:#0058A2;--blue:#001689}
+.t-gel .check li::before{background-color:#FCDC00}
+.t-gel .btn{background:#001689;color:#fff}
+.t-gel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
+.t-gel .cta .box{background:#001689}.t-gel .cta .box .k{color:#FCDC00}
+.t-gel .cta .box .btn:not(.sec){background:#FCDC00;color:#001689}
+.t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#001689}
+.t-white .hero{box-shadow:inset 0 -1px 0 #fff}
 .t-evt{--a:#B98600;--hero:var(--yel);--hero-ink:var(--navy);--hero-t:var(--navy);--hero-k:var(--navy)}
 .t-edu{--a:var(--teal);--hero:var(--teal);--hero-ink:#fff;--hero-t:#fff;--hero-k:#BFEDEA}
 .t-evt .htag i{background:var(--yel)}
 /* header (fixed partial) */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 40px 20px}
 .hd img{height:38px;display:block}
-.hd .wm{display:flex;flex-direction:column;line-height:1}.hd .wm b{font:700 30px/1 var(--mont);color:var(--blue);letter-spacing:-.01em}.hd .wm sup{font-size:12px;vertical-align:14px;margin-left:1px}.hd .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}
+.hd .wm{display:flex;flex-direction:column;line-height:1}.hd .wm b{font:700 30px/1 var(--mont);color:var(--wm,var(--blue));letter-spacing:-.01em}.hd .wm sup{font-size:12px;vertical-align:14px;margin-left:1px}.hd .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}
 @container (max-width:480px){.hd .wm b{font-size:24px}}
 
 @container (max-width:480px){.hd{padding:16px 20px}.hd img{height:30px}}
@@ -86,7 +98,10 @@
 .hero .cap{font:500 12px/1.45 var(--mont);margin:22px 0 0;color:var(--hero-ink)}
 .hero .cap b{display:block;font-weight:700;color:var(--hero-t)}
 @container (max-width:480px){.hero .sp .txt{padding:30px 20px 10px}.hero .sp .img{width:70%;margin:0 0 0 auto}}
-.t-news .hero .btn.sec,.t-edu .hero .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.t-news .hero .btn.sec,.t-edu .hero .btn.sec,.t-grey .hero .btn.sec,.t-hydro .hero .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.t-grey .hero .btn.sec svg rect,.t-hydro .hero .btn.sec svg rect,.t-grey .hero .btn.sec svg circle,.t-hydro .hero .btn.sec svg circle{fill:#fff}.t-grey .hero .btn.sec svg path[fill],.t-hydro .hero .btn.sec svg path[fill]{fill:#E30613}
+.t-forte .hero .btn.sec{background:transparent;color:#12239E;box-shadow:inset 0 0 0 2px #12239E}
+.t-white .hero .btn.sec{color:var(--slate);box-shadow:inset 0 0 0 2px var(--slate)}
 .t-evt .hero .btn.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .diag{height:44px;background:linear-gradient(to bottom right,var(--hero) 49.6%,#fff 50%)}
 @container (max-width:480px){.diag{height:28px}}
@@ -396,8 +411,8 @@
 .demo>div{position:absolute;top:0;left:0;transform-origin:0 0;width:600px}
 .opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
 .opts li{padding:8px 0;border-top:1px solid #ececec}
-.hcol{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-@media (max-width:600px){.hcol{grid-template-columns:1fr}}
+.hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+@media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
 .hcol p small{display:block;font-weight:400;color:#737373;font-size:12px}
 .hcol p i{width:12px;height:12px;border-radius:50%;border:1px solid #ddd;display:block}
@@ -456,10 +471,10 @@ const pic = (src, ratio, pos, fit) => fit
   : `<div class="ph" style="aspect-ratio:${RATIO[ratio || '16:9']};background-image:url(${IMG + src});background-position:${pos || 'center'}"></div>`;
 const texts = (o, tag) => `${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<${tag === 'h1' ? 'h1 class="h1"' : 'h2 class="h2"'}>${o.t}</${tag === 'h1' ? 'h1' : 'h2'}>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}`;
 
-const BRANDS = { flen: 'Flen Health', flamicare: 'Flamicare', flamigel: 'Flamigel' };
+const BRANDS = { flen: 'Flen Health', flaminal: 'Flaminal', flamigel: 'Flamigel' };
 const header = () => { const b = (typeof cur !== 'undefined' && cur.brand) || 'flen';
   const logo = b === 'flen' ? '<img src="assets/mail/flen-health-logo.png" alt="Flen Health">'
-    : `<span class="wm"><b>${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`;
+    : `<span class="wm" style="--wm:${b === 'flamigel' ? '#001689' : '#12239E'}"><b>${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`;
   return m('Header', 'brand: ' + BRANDS[b], `<div class="hd">${logo}</div><div class="spec"></div>`, true); };
 
 /* 1. Hero: three versions. The colour follows the email type (newsletter, welcome, opt-in, event, education). */
@@ -585,13 +600,13 @@ const T = {
 };
 
 /* ---------- module library (menu item "Modules") ---------- */
-const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'the newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome, events and downloads'], ['t-sub', 'White', '#FFFFFF', 'white', 'a quiet announcement']];
+const COLOURS = [['t-grey', 'Flen Health grey', '#51535A', 'grey', 'the Flen Health newsletter'], ['t-white', 'Flen Health white', '#FFFFFF', 'white', 'Flen Health welcome and events'], ['t-hydro', 'Flaminal Hydro', '#12239E', 'dark blue', 'Flaminal emails'], ['t-forte', 'Flaminal Forte', '#FFD200', 'yellow', 'Flaminal Forte news'], ['t-gel', 'Flamigel', '#ECF0F5', 'light, with navy and yellow', 'Flamigel emails']];
 const LIB = [
-  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour comes from the template, and can be set to blue, light blue or white.',
+  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte or Flamigel.',
     opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
-    demo: [['t-onb', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
-           ['t-onb', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
-           ['t-news', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
+    demo: [['t-white', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
+           ['t-gel', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
+           ['t-grey', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
   { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
     opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred', 'Background: white, grey or light blue'],
     demo: [['t-news', text({ bg: 'grey', k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
@@ -754,12 +769,12 @@ let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c', brand: 'flen' };
 const $ = s => document.querySelector(s);
 const renderV = (v, mob) => v.web === 4 ? contactPage(mob) : v.web === 3 ? eventPage(mob) : v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
-const themeOf = v => ({ news: 't-news', onb: 't-onb', evt: 't-onb', dl: 't-onb' })[groupOf(v)];
+const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flamigel' ? 't-gel' : ({ news: 't-grey', onb: 't-white', evt: 't-white', dl: 't-white' })[groupOf(v)];
 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'small accents'], ['#EAF5FC', 'Light blue', 'hero and panels'], ['#51535A', 'Grey', 'footer, from the logo'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#E30613', 'Red', 'buttons and accents'], ['#51535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#12239E', 'Flaminal blue', 'Flaminal Hydro'], ['#FFD200', 'Flaminal yellow', 'Flaminal Forte'], ['#001689', 'Flamigel navy', 'Flamigel titles, buttons, CTA'], ['#FCDC00', 'Flamigel yellow', 'Flamigel accents']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
@@ -779,7 +794,7 @@ function library() {
   document.querySelector('.app').classList.add('solo');
   $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc"><h3>Three hero colours</h3><p class="why">Blue for the newsletter, light blue for the other emails, white for a quiet message. Red stays for the buttons only.</p>
+    <div class="ovc libc"><h3>One hero colour per brand</h3><p class="why">Flen Health is grey and white, like the website. Flaminal takes the colours of its packs. Flamigel stays light, with navy and yellow, like flamigel.be.</p>
       <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
       <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
@@ -791,6 +806,7 @@ function library() {
 function view() {
   document.querySelector('.app').classList.add('solo');
   const g = T[cur.t], v = g.versions[cur.v], mob = cur.vp === 'm';
+  if (cur.seen !== v.id) { cur.seen = v.id; cur.brand = cur.t === 'dl' ? 'flamigel' : 'flen'; }
   $('#stage').innerHTML = `<div class="bar">
       <div class="vers">${g.versions.map((y, i) => `<button data-i="${i}" aria-pressed="${i === cur.v}"><b>${y.id}</b>&nbsp; ${y.name}</button>`).join('')}</div>
       <div class="ctrls">${v.web ? '' : `<div class="seg brand">${Object.entries(BRANDS).map(([k, n]) => `<button data-brand="${k}" aria-pressed="${cur.brand === k}">${n}</button>`).join('')}</div><label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
@@ -847,7 +863,7 @@ addEventListener('DOMContentLoaded', () => setTimeout(navState, 0));
 render();
 </script>
 
-<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Events|#evt;Downloadable|#dl;Landing pages|#web" defer></script>
+<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Events|#evt;Downloadable|#dl;Landing pages|#web;Brand guide|brands.html" defer></script>
 <script src="feedback.js" data-site="flen-email" data-accent="#d02329" defer></script>
 </body>
 </html>
