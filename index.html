@@ -64,6 +64,9 @@
 /* header (fixed partial) */
 .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 40px 20px}
 .hd img{height:38px;display:block}
+.hd .wm{display:flex;flex-direction:column;line-height:1}.hd .wm b{font:700 30px/1 var(--mont);color:var(--blue);letter-spacing:-.01em}.hd .wm sup{font-size:12px;vertical-align:14px;margin-left:1px}.hd .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}
+@container (max-width:480px){.hd .wm b{font-size:24px}}
+
 @container (max-width:480px){.hd{padding:16px 20px}.hd img{height:30px}}
 .htag{display:flex;align-items:center;gap:8px;font:600 13px var(--mont);letter-spacing:0;color:var(--ink)}
 .htag i{width:10px;height:10px;border-radius:50%;background:var(--a);display:block}
@@ -450,7 +453,11 @@ const pic = (src, ratio, pos, fit) => fit
   : `<div class="ph" style="aspect-ratio:${RATIO[ratio || '16:9']};background-image:url(${IMG + src});background-position:${pos || 'center'}"></div>`;
 const texts = (o, tag) => `${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<${tag === 'h1' ? 'h1 class="h1"' : 'h2 class="h2"'}>${o.t}</${tag === 'h1' ? 'h1' : 'h2'}>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}`;
 
-const header = () => m('Header', 'fixed', `<div class="hd"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"></div><div class="spec"></div>`, true);
+const BRANDS = { flen: 'Flen Health', flamicare: 'Flamicare', flamigel: 'Flamigel' };
+const header = () => { const b = (typeof cur !== 'undefined' && cur.brand) || 'flen';
+  const logo = b === 'flen' ? '<img src="assets/mail/flen-health-logo.png" alt="Flen Health">'
+    : `<span class="wm"><b>${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`;
+  return m('Header', 'brand: ' + BRANDS[b], `<div class="hd">${logo}</div><div class="spec"></div>`, true); };
 
 /* 1. Hero: three versions. The colour follows the email type (newsletter, welcome, opt-in, event, education). */
 const HERO = { photo: 'Photo on top', split: 'Text and image', text: 'Text only' };
@@ -553,26 +560,15 @@ const T = {
         products('Understand Flamicare')
       ] }
   ]},
-  sub: { name: 'Opt-in', color: '#E30613', why: 'Ask contacts to stay subscribed (re-permission), with a clear picture of what they get.', versions: [
-    { id: 'S1', name: 'Keep me informed', type: 'Based on the current re-permission email', use: 'One-off campaign to confirm opt-ins. The button is linked to the subscription type in HubSpot.',
-      line: ['Hero, text only, centred', 'List as checklist', 'Cards with 4 photos', 'Call to action', ''],
-      note: 'The annotated newsletter image with yellow arrows is replaced by a checklist in live text. It is readable on a phone, and no new image has to be made.',
+  evt: { name: 'Events', color: '#FBB900', why: 'Invitations to Flen Health Roadshows, congresses and symposia, and a recap afterwards. One template for every kind of event.', isNew: 1, versions: [
+    { id: 'E1', name: 'Invitation', type: 'New', use: 'Invitation to any event: a Flen Health Roadshow, a congress booth or a symposium. Here the Roadshow, linked to the event registration landing page.',
+      line: ['Hero, photo on top', 'List with details', 'Text, then Cards with speakers', 'Call to action', ''],
       mods: () => [
-        hero({ v: 'text', align: 'center', k: 'Not your usual newsletter', t: 'Stay connected with Flen Health', p: ['To make sure you continue hearing from us, simply click below to confirm that you’d like to stay connected.'], b: [{ t: 'Yes, keep me informed' }] }),
-        list({ t: 'What’s new every month, straight to your inbox', check: [['Practical answers', 'for patients and professionals'], ['Key outcomes', 'from new studies'], ['One paragraph', 'with all you need to know'], ['One click away', 'patient reports and brand new studies'], ['Short videos', 'big knowledge, small bites'], ['Flamicare', 'direct access, every month']] }),
-        cards({ cols: 2, ratio: '3:2', items: [{ l: 'Flen Health event', img: 'ph-team.jpg' }, { l: 'International event', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Expert interviews', img: 'foto-expert.jpg' }, { l: 'Extraordinary patient story', img: 'ph-family.jpg' }] }),
-        cta({ t: 'Get more in our newsletter', p: ['One click and you stay in the loop.'], b: [{ t: 'Yes, keep me informed' }] })
-      ] }
-  ]},
-  evt: { name: 'Events', color: '#FBB900', why: 'New proposal: invitations to congresses, the booth and symposia, and a recap afterwards.', isNew: 1, versions: [
-    { id: 'E1', name: 'Congress invitation', type: 'New', use: 'Invitation to visit the Flen Health booth or symposium at a congress.',
-      line: ['Hero, text only', 'List with details', 'Image and text, then Cards with speakers', 'Call to action with photo', ''],
-      mods: () => [
-        hero({ v: 'text', k: 'International event', t: 'Meet us at <span class="tok">[congress]</span>', p: ['Visit our booth for live demos, the latest clinical evidence and a chat with our Medical team.'], b: [{ t: 'Book a meeting' }, { t: 'Add to calendar' }] }),
-        list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>'], ['flag', 'Booth', '<em>[booth number]</em>']] }),
-        imgtext({ side: 'left', size: 'third', img: 'spk-booth.jpg', ratio: '4:5', pos: 'center 20%', t: 'What to expect', p: ['Hands-on demonstrations of Flaminal® and the full Flamicare range, plus our new DFU material.'] }),
-        cards({ cols: 3, ratio: '4:5', t: 'Satellite symposium', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-andy.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
-        cta({ photo: 'spk-astrid.jpg', t: 'Questions about the event?', p: ['Our team is happy to plan a meeting with you.'], b: [{ t: 'Contact us' }] })
+        hero({ v: 'photo', img: 'foto-event.jpg', k: 'Flen Health Roadshow', t: 'Join us for an Educational Wound Care Day', p: ['Learn from experts, discuss best practices and meet colleagues, at a venue near you.'], b: [{ t: 'Reserve my seat' }, { t: 'See the programme' }] }),
+        list({ rows: [['cal', 'Date', '<em>[dates]</em>'], ['pin', 'Venues', '<em>[city 1, city 2, city 3]</em>'], ['flag', 'Price', 'Free for healthcare professionals']] }),
+        text({ t: 'One day, from science to practice', p: ['Talks in the morning, hands-on workshops with real cases in the afternoon, and time to talk with the experts in between.'] }),
+        cards({ cols: 3, ratio: '4:5', t: 'Your speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-andy.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
+        cta({ t: 'Places are limited', p: ['Pick your venue and reserve your seat in one minute.'], b: [{ t: 'Reserve my seat' }] })
       ] },
     { id: 'E2', name: 'Recap', type: 'New', use: 'After a congress or own event: a thank you, photos and the key insights.',
       line: ['Hero, text only, no button', 'Cards with 4 photos', 'Text with 3 insights', 'Document', ''],
@@ -583,24 +579,15 @@ const T = {
         download({ t: 'Take the presentations home', doc: ['Symposium', 'Presentations and poster'], list: ['Symposium slides', 'Poster', 'Case report'] })
       ] }
   ]},
-  edu: { name: 'Education', color: '#0A8F96', why: 'New proposal: webinars, clinical cases and studies. Flen Health as a knowledge brand in the inbox.', isNew: 1, versions: [
-    { id: 'L1', name: 'Webinar', type: 'New', use: 'Invitation to a webinar, with speakers and practical info.',
-      line: ['Hero, photo on top', 'List with details', 'Cards with speakers, then Text', 'Call to action', ''],
+  dl: { name: 'Downloadable', color: '#0A8F96', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
+    { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. Delivers the file, says what is inside, and points to the next step.',
+      line: ['Hero, text only, with first name', 'Document with the download', 'Text with three tips', 'Call to action', 'Products, the product of the guide'],
       mods: () => [
-        hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Free webinar', t: 'Supported self-care in wound management', b: [{ t: 'Register for free', icon: 'arrow' }, { t: 'Add to calendar' }] }),
-        list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['clock', 'Time', '<em>[time] CET, 45 minutes</em>'], ['screen', 'Where', 'Online, on demand afterwards']] }),
-        cards({ cols: 2, ratio: '1:1', t: 'Your speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
-        text({ t: 'What you will learn', p: ['How to decide which patients can self-manage, which tools they need, and how to follow up without losing control of the healing process.'] }),
-        cta({ t: 'Save your seat', p: ['Can’t make it live? Register anyway and we send you the recording.'], b: [{ t: 'Register for free', icon: 'arrow' }] })
-      ] },
-    { id: 'L2', name: 'Clinical case', type: 'New', use: 'One case report or study in the spotlight, with the key figure and the download.',
-      line: ['Hero, photo on top', 'Image and text as key figure', 'Text', 'Document, then Call to action with photo', ''],
-      mods: () => [
-        hero({ v: 'photo', img: 'ph-doctor.jpg', pos: 'center 30%', k: 'Case report', t: '<span class="tok">[Case title]</span>', p: ['A short line on patient, wound and outcome.'] }),
-        imgtext({ side: 'right', size: 'third', fit: 1, img: 'pk-flaminal.jpg', pre: 'Wound closure in', num: '<span class="tok">6</span> wks', post: 'with Flaminal® Forte', fn: 'Source: [reference]' }),
-        text({ t: 'The case in short', p: ['Patient background, treatment protocol and the key turning point, in three to five sentences. The full report is one click away.'] }),
-        download({ t: 'Read the full case', doc: ['Case report', '<span class="tok">[Case title]</span>'], b: [{ t: 'Download PDF', icon: 'dl' }], list: ['Case report (PDF)', 'Photo documentation'] }),
-        cta({ photo: 'spk-astrid.jpg', t: 'Discuss a case with our Medical team', p: ['Direct access to Astrid and the team.'], b: [{ t: 'Contact the team' }] })
+        hero({ v: 'text', k: 'Your free guide', t: 'Here is your guide, <span class="tok">Sarah</span>', p: ['Thank you for downloading the self-care guide. Keep it close: it fits in your first-aid kit.'] }),
+        download({ t: 'Self-care guide: mask related superficial skin injuries', doc: ['Guide', 'Mask related superficial skin injuries'], b: [{ t: 'Download the guide', icon: 'dl' }], list: ['Recognise it early', 'Treat it at home', 'Prevent it'] }),
+        text({ t: 'Three tips to start today', p: ['<b>1.</b> Check the skin behind the ears and on the nose after every shift.<br><b>2.</b> Clean gently and apply a thin layer of Flamigel on red or sore spots.<br><b>3.</b> Take short mask breaks when you can, and keep the skin hydrated.'] }),
+        cta({ photo: 'spk-astrid.jpg', t: 'Questions about wound care?', p: ['Talk to your regional Flen Health specialist.'], b: [{ t: 'Get in touch' }] }),
+        products({ t: 'Used in the guide', items: ['flamigel'], bar: false })
       ] }
   ]},
   web: { name: 'Landing pages', color: 'spectrum', why: 'The same tokens, carried over to landing pages for a download, an event and a sales contact. A preview of how a HubSpot website theme in this style would look.', isWeb: 1, versions: [
@@ -614,7 +601,7 @@ const T = {
 };
 
 /* ---------- module library (menu item "Modules") ---------- */
-const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome flow'], ['t-sub', 'White', '#FFFFFF', 'white', 'opt-in'], ['t-evt', 'Yellow', '#FBB900', 'yellow', 'events'], ['t-edu', 'Teal', '#0A8F96', 'teal', 'education']];
+const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome flow'], ['t-sub', 'White', '#FFFFFF', 'white', 'any other email'], ['t-evt', 'Yellow', '#FBB900', 'yellow', 'events'], ['t-edu', 'Teal', '#0A8F96', 'teal', 'downloadable']];
 const LIB = [
   { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour comes from the template, and can be set to any of the five brand colours.',
     opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
@@ -779,11 +766,11 @@ function contactPage(mob) {
 }
 
 /* ---------- weergave ---------- */
-let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c' };
+let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c', brand: 'flen' };
 const $ = s => document.querySelector(s);
 const renderV = (v, mob) => v.web === 4 ? contactPage(mob) : v.web === 3 ? eventPage(mob) : v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
-const themeOf = v => ({ news: 't-news', onb: 't-onb', sub: 't-sub', evt: 't-evt', edu: 't-edu' })[groupOf(v)];
+const themeOf = v => ({ news: 't-news', onb: 't-onb', evt: 't-evt', dl: 't-edu' })[groupOf(v)];
 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
@@ -831,7 +818,7 @@ function view() {
   const g = T[cur.t], v = g.versions[cur.v], mob = cur.vp === 'm';
   $('#stage').innerHTML = `<div class="bar">
       <div class="vers">${g.versions.map((y, i) => `<button data-i="${i}" aria-pressed="${i === cur.v}"><b>${y.id}</b>&nbsp; ${y.name}</button>`).join('')}</div>
-      <div class="ctrls">${v.web ? '' : `<label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
+      <div class="ctrls">${v.web ? '' : `<div class="seg brand">${Object.entries(BRANDS).map(([k, n]) => `<button data-brand="${k}" aria-pressed="${cur.brand === k}">${n}</button>`).join('')}</div><label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
     </div>
     <div class="frame ty-${cur.ty}${cur.mods ? ' show-mods' : ''}">${v.web ? `<div class="webwrap" id="ww">${renderV(v, mob)}</div>` : renderV(v, mob)}</div>`;
   const modNames = v.web ? [] : [...new Set([...$('#stage').querySelectorAll('.mod')].map(x => x.dataset.mod))];
@@ -839,6 +826,7 @@ function view() {
     ${v.line ? `<h3>The line</h3><ol class="line">${LINE.map((l, i) => `<li><b>${l[0]}</b>${v.line[i] || '<span class="skip">not used</span>'}</li>`).join('')}</ol>` : ''}
     ${modNames.length ? `<h3>Modules in this email</h3><ol>${modNames.map(n => `<li>${n}</li>`).join('')}</ol>` : ''}
     ${v.note ? `<p class="note">${v.note}</p>` : ''}
+    ${v.web ? '' : `<p class="note"><b>Sender brand.</b> Every template can be sent as Flen Health, Flamicare or Flamigel: pick the brand in the Header module, try it with the switch above. Flamicare and Flamigel show their name in text until Flen sends the logos.</p>`}
     <p class="note"><b>Images</b> in this proposal come from flenhealth.com and the current emails. Text highlighted in yellow is to be filled in.</p>`;
   if (v.web) fitWeb();
 }
@@ -877,6 +865,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-lib]')) { e.preventDefault(); cur.t = 'mods'; render(); scrollTo(0, 0); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); const [a, b] = g.dataset.go.split(':'); cur.t = a; cur.v = +b; render(); scrollTo(0, 0); return; }
+  const br = e.target.closest('[data-brand]');
+  if (br) { cur.brand = br.dataset.brand; render(); return; }
   if (e.target.closest('.mail a, .web a')) { e.preventDefault(); return; }
   const b = e.target.closest('.bar button'); if (!b) return;
   if (b.dataset.i) cur.v = +b.dataset.i; else if (b.dataset.vp) cur.vp = b.dataset.vp; else if (b.dataset.ty) cur.ty = b.dataset.ty; else return;
@@ -888,7 +878,7 @@ addEventListener('DOMContentLoaded', () => setTimeout(navState, 0));
 render();
 </script>
 
-<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Opt-in|#sub;Events|#evt;Education|#edu;Landing pages|#web" defer></script>
+<script src="ls-bar.js" data-title="Email templates proposal" data-brand="Flen Health" data-nav="Overview|#overview;Modules|#mods;News|#news;Welcome|#onb;Events|#evt;Downloadable|#dl;Landing pages|#web" defer></script>
 <script src="feedback.js" data-site="flen-email" data-accent="#d02329" defer></script>
 </body>
 </html>
