@@ -416,8 +416,7 @@
 .opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
 .opts li{padding:8px 0;border-top:1px solid #ececec}
 .opts li.brand{font-weight:600;color:#0b0a0a}
-.brandbar{position:sticky;top:84px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brandbar h3{margin-bottom:4px}.brandbar .why{margin:0}
+.bsw{display:block;margin-bottom:14px}.bsw span{display:block;font-size:13px;font-weight:600;color:#0b0a0a;margin-bottom:6px}.bsw select{width:100%;font:500 14px/1.2 inherit;color:#0b0a0a;padding:10px 36px 10px 14px;border:1px solid #d4d4d4;border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23525252' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;appearance:none;-webkit-appearance:none;cursor:pointer}
 .hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
@@ -610,7 +609,7 @@ const T = {
 const COLOURS = [['t-grey', 'Flen Health grey', '#51535A', 'grey', 'the Flen Health newsletter'], ['t-white', 'Flen Health white', '#FFFFFF', 'white', 'Flen Health welcome and events'], ['t-hydro', 'Flaminal Hydro', '#12239E', 'dark blue', 'Flaminal emails'], ['t-forte', 'Flaminal Forte', '#FFD200', 'yellow', 'Flaminal Forte news'], ['t-gel', 'Flamigel', '#ECF0F5', 'light, with navy and yellow', 'Flamigel emails']];
 const LIB = [
   { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte or Flamigel.',
-    opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
+    opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
     demo: [['t-white', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-gel', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
            ['t-grey', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
@@ -798,16 +797,14 @@ function overview() {
 const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; if (mi.classList.contains('demo')) mi.style.height = (c.firstElementChild.offsetHeight * mi.clientWidth / w) + 'px'; }); f(); requestAnimationFrame(f); setTimeout(f, 400); };
 
 const LIBBRANDS = [['flen', 'Flen Health'], ['hydro', 'Flaminal Hydro'], ['forte', 'Flaminal Forte'], ['gel', 'Flamigel']];
-const libTheme = t => { const b = cur.lb || 'flen'; return b === 'flen' ? (['t-news', 't-grey'].includes(t) ? 't-grey' : 't-white') : 't-' + b; };
+const libTheme = (t, i) => { const b = (cur.lb || {})[i] || 'flen'; return b === 'flen' ? (['t-news', 't-grey'].includes(t) ? 't-grey' : 't-white') : 't-' + b; };
 function library() {
   document.querySelector('.app').classList.add('solo');
   $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc brandbar"><div><h3>See every module per brand</h3><p class="why">In HubSpot you pick the brand in Header, Hero, Call to action and List. The other modules look the same for every brand.</p></div>
-      <div class="seg">${LIBBRANDS.map(([k, n]) => `<button data-libbrand="${k}" aria-pressed="${(cur.lb || 'flen') === k}">${n}</button>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
-      <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${libTheme(d[0])}">${d[1]}</div></div></div>`).join('')}</div>
-      <ul class="opts">${x.opts.map(o => `<li${o.startsWith('Brand') ? ' class="brand"' : ''}>${o}</li>`).join('')}</ul></div></div>`).join('')}
+      <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${libTheme(d[0], i)}">${d[1]}</div></div></div>`).join('')}</div>
+      <div>${x.opts.some(o => o.startsWith('Brand')) ? `<label class="bsw"><span>Brand</span><select data-m="${i}">${LIBBRANDS.map(([k, n]) => `<option value="${k}"${((cur.lb || {})[i] || 'flen') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}<ul class="opts">${x.opts.filter(o => !o.startsWith('Brand')).map(o => `<li>${o}</li>`).join('')}</ul></div></div></div>`).join('')}
   </div>`;
   fitMini();
 }
@@ -852,15 +849,13 @@ function render() {
   if (mm && T[mm[1]]) { const i = T[mm[1]].versions.findIndex(x => x.id === mm[2]); if (i >= 0) { cur.t = mm[1]; cur.v = i; if (mm[3]) cur.vp = 'm'; } }
   else if (T[h] || h === 'mods') cur.t = h;
 })();
-document.addEventListener('change', e => { if (e.target.id === 'mods') { cur.mods = e.target.checked; document.querySelector('.frame').classList.toggle('show-mods', cur.mods); } });
+document.addEventListener('change', e => { if (e.target.matches('.bsw select')) { const y = scrollY; cur.lb = Object.assign({}, cur.lb, { [e.target.dataset.m]: e.target.value }); library(); scrollTo(0, y); return; } if (e.target.id === 'mods') { cur.mods = e.target.checked; document.querySelector('.frame').classList.toggle('show-mods', cur.mods); } });
 document.addEventListener('click', e => {
   const n = e.target.closest('.lsb-nav a[href^="#"]');
   if (n) { e.preventDefault(); const k = n.getAttribute('href').slice(1); cur.t = k === 'mods' ? 'mods' : (k === 'overview' || !T[k]) ? 'overview' : k; cur.v = 0; render(); scrollTo(0, 0); return; }
   if (e.target.closest('[data-lib]')) { e.preventDefault(); cur.t = 'mods'; render(); scrollTo(0, 0); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); const [a, b] = g.dataset.go.split(':'); cur.t = a; cur.v = +b; render(); scrollTo(0, 0); return; }
-  const lb = e.target.closest('[data-libbrand]');
-  if (lb) { const y = scrollY; cur.lb = lb.dataset.libbrand; library(); scrollTo(0, y); return; }
   const br = e.target.closest('[data-brand]');
   if (br) { cur.brand = br.dataset.brand; render(); return; }
   if (e.target.closest('.mail a, .web a')) { e.preventDefault(); return; }
