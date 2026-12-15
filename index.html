@@ -9,7 +9,7 @@
 <style>
 /* ===================== Flen Health tokens (gedeeld door email en website) ===================== */
 :root{
-  --blue:#023EA5;--navy:#0B1F55;--ink:#1D2B4F;--red:#E30613;--sky:#0096DC;--yel:#FBB900;--org:#F39200;--pink:#E6007E;--teal:#0A8F96;--slate:#485B64;
+  --blue:#023EA5;--navy:#0B1F55;--ink:#1D2B4F;--red:#E30613;--sky:#0096DC;--yel:#FBB900;--org:#F39200;--pink:#E6007E;--teal:#0A8F96;--slate:#51535A;
   --grey:#EEF1F5;--line:#DCE2EB;--mut:#5A6785;--skyt:#EAF5FC;--yelt:#FFF6DC;
   --spectrum:linear-gradient(90deg,#023EA5 0%,#0096DC 24%,#FBB900 50%,#F39200 70%,#E6007E 100%);
   --mont:Montserrat,Arial,Helvetica,sans-serif;
@@ -168,11 +168,11 @@
 .ft .li{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;font:700 13px var(--mont);text-decoration:none}
 .ft .li i{width:26px;height:26px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
 .ft .li svg{width:14px;height:14px}.ft .li svg path{fill:var(--blue)}
-.ft .legal{background:var(--slate);color:#DCE3E7;padding:28px 40px 32px;font:400 12px/1.65 var(--mont)}
+.ft .legal{background:var(--slate);color:#E4E5E8;padding:28px 40px 32px;font:400 12px/1.65 var(--mont)}
 .ft .legal img{height:28px;display:block;margin-bottom:14px}
 .ft .legal a{color:#fff;text-decoration:underline}
 .ft .legal .lk a{margin-right:16px}
-.ft .legal .dis{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:12px;font-size:11px;color:#B9C5CB}
+.ft .legal .dis{border-top:1px solid rgba(255,255,255,.18);margin-top:14px;padding-top:12px;font-size:11px;color:#C2C4C9}
 @container (max-width:480px){.ft .band{display:block;padding:22px 20px;text-align:center}.ft .band .li{margin-top:12px}.ft .legal{padding:24px 20px}}
 .tbd{background:#FFF1B8;color:var(--navy);padding:0 3px;border-radius:2px}
 
@@ -759,7 +759,7 @@ const themeOf = v => ({ news: 't-news', onb: 't-onb', evt: 't-onb', dl: 't-onb' 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'small accents'], ['#EAF5FC', 'Light blue', 'hero and panels'], ['#485B64', 'Slate', 'footer, from the logo'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'small accents'], ['#EAF5FC', 'Light blue', 'hero and panels'], ['#51535A', 'Grey', 'footer, from the logo'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
