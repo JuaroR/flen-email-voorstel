@@ -153,7 +153,7 @@
 @container (max-width:480px){.check{grid-template-columns:1fr}}
 .check li{position:relative;padding-left:34px;font:500 15px/1.45 var(--mont);color:var(--ink)}
 .check li b{display:block;color:var(--blue);font-weight:700}
-.check li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B1F55' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.check li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--skyt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23023EA5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 /* call to action */
 .cta .box{background:var(--blue);color:#fff;padding:36px 40px;border-radius:0 0 48px 0;text-align:center}
 .cta .box .h2{color:#fff}.cta .box .p{color:#E3ECFA}.cta .box .k{color:#8FD3F4}
@@ -412,8 +412,8 @@
 .side .note{font-size:13px;line-height:1.5;color:#737373;border-top:1px solid #e5e5e5;margin-top:18px;padding-top:14px}
 .side .note b{color:#0b0a0a}
 @media (max-width:1600px){.lsb .lsb-ctx{display:none}}
-.lsb-nav a[href="#news"]::before,.lsb-nav a[href="#onb"]::before,.lsb-nav a[href="#sub"]::before,.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#edu"]::before,.lsb-nav a[href="#web"]::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
-.lsb-nav a[href="#news"]::before{background:#023EA5}.lsb-nav a[href="#onb"]::before{background:#0096DC}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before{background:#FBB900}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
+.lsb-nav a[href="#news"]::before,.lsb-nav a[href="#onb"]::before,.lsb-nav a[href="#sub"]::before,.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before,.lsb-nav a[href="#web"]::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
+.lsb-nav a[href="#news"]::before{background:#023EA5}.lsb-nav a[href="#onb"]::before{background:#0096DC}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before{background:#0096DC}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
 </style>
 <link rel="stylesheet" href="ls-ui.css">
 </head>
@@ -553,7 +553,7 @@ const T = {
         products('Understand Flamicare')
       ] },
   ]},
-  evt: { name: 'Events', color: '#FBB900', why: 'Invitations to Flen Health Roadshows, congresses and symposia. One template for every kind of event.', isNew: 1, versions: [
+  evt: { name: 'Events', color: '#0096DC', why: 'Invitations to Flen Health Roadshows, congresses and symposia. One template for every kind of event.', isNew: 1, versions: [
     { id: 'E1', name: 'Invitation', type: 'New', use: 'Invitation to any event: a Flen Health Roadshow, a congress booth or a symposium. Here the Roadshow, linked to the event registration landing page.',
       line: ['Hero, photo on top', 'List with details', 'Text, then Cards with speakers', 'Call to action', ''],
       mods: () => [
@@ -564,7 +564,7 @@ const T = {
         cta({ t: 'Places are limited', p: ['Pick your venue and reserve your seat in one minute.'], b: [{ t: 'Reserve my seat' }] })
       ] },
   ]},
-  dl: { name: 'Downloadable', color: '#0A8F96', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
+  dl: { name: 'Downloadable', color: '#0096DC', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
     { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. The guide and its download button come first, then what is inside, the product and the next step.',
       line: ['Hero, text and image: the cover and the download button', 'List, checklist: what is inside', 'Image and text: the product of the guide', 'Call to action: talk to a specialist', ''],
       mods: () => [
@@ -585,13 +585,13 @@ const T = {
 };
 
 /* ---------- module library (menu item "Modules") ---------- */
-const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome flow'], ['t-sub', 'White', '#FFFFFF', 'white', 'any other email'], ['t-evt', 'Yellow', '#FBB900', 'yellow', 'events'], ['t-edu', 'Teal', '#0A8F96', 'teal', 'downloadable']];
+const COLOURS = [['t-news', 'Blue', '#023EA5', 'blue', 'the newsletter'], ['t-onb', 'Light blue', '#EAF5FC', 'light blue', 'welcome, events and downloads'], ['t-sub', 'White', '#FFFFFF', 'white', 'a quiet announcement']];
 const LIB = [
-  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour comes from the template, and can be set to any of the five brand colours.',
+  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour comes from the template, and can be set to blue, light blue or white.',
     opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
-    demo: [['t-edu', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
+    demo: [['t-onb', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-onb', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
-           ['t-evt', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
+           ['t-news', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
   { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
     opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred', 'Background: white, grey or light blue'],
     demo: [['t-news', text({ bg: 'grey', k: 'Small line', t: 'Title of the section', p: ['Paragraph text. Leave the small line or the title empty and the block simply starts with what is there.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
@@ -602,18 +602,18 @@ const LIB = [
            ['t-news', imgtext({ side: 'right', fit: 1, img: 'pk-flaminal.jpg', pre: 'Line above', num: '100%', post: 'line below', fn: 'Footnote' })]] },
   { n: 'Cards', what: 'A grid of 1 to 6 cards. For photos, videos, people, articles or anything that comes in a set.',
     opts: ['2 or 3 columns', 'Image ratio for all cards', 'Per card: label, image, title, text, link', 'Button group below the grid', 'Background: white, grey or light blue'],
-    demo: [['t-edu', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
+    demo: [['t-onb', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
            ['t-news', cards({ cols: 3, ratio: '4:3', t: 'Videos', items: [{ img: 'vida-3.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-1.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Video title', link: 'Watch' }] })]] },
   { n: 'List', what: 'Rows with an icon (date, place, time, contact), or a checklist.',
     opts: ['Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
-    demo: [['t-evt', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
+    demo: [['t-onb', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
            ['t-sub', list({ check: [['Practical answers', 'for professionals'], ['Short videos', 'big knowledge, small bites']] })]] },
   { n: 'Document', what: 'Any file or resource: a brochure, a study, slides, a welcome pack. The cover is built from type and title, or use your own cover image.',
     opts: ['Cover: built from type and title, or own image', 'Link or file', 'What is inside: 0 to 5 lines', 'Button group (text free, for example Download, Read, Watch)', 'Background: grey, white or light blue'],
     demo: [['t-news', download({ t: 'Title', doc: ['Case report', 'Title of the document'], list: ['1 clinical study', '1 case report'] })]] },
   { n: 'Call to action', what: 'The ask, in a blue box: register, sign up, contact, buy. With a photo when a person invites.',
     opts: ['With or without photo', 'Small line, title, text', 'Button group'],
-    demo: [['t-evt', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
+    demo: [['t-onb', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
   { n: 'Products', what: 'One to five products from the range, in any order. For the whole range, a launch or a single product.',
     opts: ['Pick products: Flamirins, Flaminal, Flamigel, Flamigel RT, extra calm', 'Title', 'Spectrum bar: on or off', 'Button group', 'Background: white, grey or light blue'],
     demo: [['t-onb', products('Understand Flamicare')], ['t-news', products({ t: 'For burns', items: ['flaminal', 'flamigel'], bar: false, b: [{ t: 'See the products' }] })]] }
@@ -754,12 +754,12 @@ let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c', brand: 'flen' };
 const $ = s => document.querySelector(s);
 const renderV = (v, mob) => v.web === 4 ? contactPage(mob) : v.web === 3 ? eventPage(mob) : v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
-const themeOf = v => ({ news: 't-news', onb: 't-onb', evt: 't-evt', dl: 't-edu' })[groupOf(v)];
+const themeOf = v => ({ news: 't-news', onb: 't-onb', evt: 't-onb', dl: 't-onb' })[groupOf(v)];
 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'accent'], ['#FBB900', 'Yellow', 'events'], ['#0A8F96', 'Teal', 'education'], ['#0B1F55', 'Navy', 'footer'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#023EA5', 'Blue', 'titles'], ['#E30613', 'Red', 'buttons'], ['#0096DC', 'Sky', 'small accents'], ['#EAF5FC', 'Light blue', 'hero and panels'], ['#0B1F55', 'Navy', 'footer'], ['#EEF1F5', 'Grey', 'panels']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
@@ -786,9 +786,9 @@ function library() {
       <li><b>Photos fill the frame.</b> Choose a ratio (16:9, 3:2, 4:3, 1:1, 4:5). Fit is only for cut-out product images.</li>
       <li><b>Any purpose.</b> Modules are named after what they look like, not after an email type. A new kind of email needs no new module.</li>
       <li><b>Background.</b> Content modules can sit on white, grey or light blue, to separate sections.</li>
-      <li><b>Colour from the template.</b> The hero takes the template colour, and can be set to any of the five brand colours.</li></ul>`;
+      <li><b>Colour from the template.</b> The hero takes the template colour, and can be set to blue, light blue or white. Fewer colours keep the emails calm.</li></ul>`;
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc"><h3>Five hero colours</h3><p class="why">Each template sets a default colour, so every event email looks like an event. For a new kind of email, pick any of the five.</p>
+    <div class="ovc libc"><h3>Three hero colours</h3><p class="why">Blue for the newsletter, light blue for the other emails, white for a quiet message. Red stays for the buttons only.</p>
       <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
       <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
