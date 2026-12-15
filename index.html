@@ -66,6 +66,8 @@
 .t-gel .check li::before{background-color:#FCDC00}
 .t-gel .btn{background:#001689;color:#fff}
 .t-gel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
+.t-grey .cta .box,.t-white .cta .box{background:var(--slate)}.t-grey .cta .box .k,.t-white .cta .box .k{color:#fff}.t-grey .cta .box .p,.t-white .cta .box .p{color:#E4E5E8}
+.t-hydro .cta .box,.t-forte .cta .box{background:#12239E}.t-hydro .cta .box .k,.t-forte .cta .box .k{color:#40BAEC}
 .t-gel .cta .box{background:#001689}.t-gel .cta .box .k{color:#FCDC00}
 .t-gel .cta .box .btn:not(.sec){background:#FCDC00;color:#001689}
 .t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#001689}
@@ -626,8 +628,8 @@ const LIB = [
   { n: 'Document', what: 'Any file or resource: a brochure, a study, slides, a welcome pack. The cover is built from type and title, or use your own cover image.',
     opts: ['Cover: built from type and title, or own image', 'Link or file', 'What is inside: 0 to 5 lines', 'Button group (text free, for example Download, Read, Watch)', 'Background: grey, white or light blue'],
     demo: [['t-news', download({ t: 'Title', doc: ['Case report', 'Title of the document'], list: ['1 clinical study', '1 case report'] })]] },
-  { n: 'Call to action', what: 'The ask, in a blue box: register, sign up, contact, buy. With a photo when a person invites.',
-    opts: ['With or without photo', 'Small line, title, text', 'Button group'],
+  { n: 'Call to action', what: 'The ask, in a box in the brand colour: register, sign up, contact, buy. With a photo when a person invites.',
+    opts: ['Brand: Flen Health, Flaminal or Flamigel', 'With or without photo', 'Small line, title, text', 'Button group'],
     demo: [['t-onb', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
   { n: 'Products', what: 'One to five products from the range, in any order. For the whole range, a launch or a single product.',
     opts: ['Pick products: Flamirins, Flaminal, Flamigel, Flamigel RT, extra calm', 'Title', 'Spectrum bar: on or off', 'Button group', 'Background: white, grey or light blue'],
