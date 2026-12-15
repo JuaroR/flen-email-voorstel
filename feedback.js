@@ -4,8 +4,8 @@
 (function () {
   'use strict';
 
-  var SUPABASE_URL = 'https://mqdxtacichisgckzjckk.supabase.co';       // bv. https://abcd1234.supabase.co
-  var SUPABASE_ANON_KEY = 'sb_publishable_gpzDoPPe_X7omOr2d1RMYQ_AVuiSNof';  // de publieke anon key
+  var SUPABASE_URL = 'https://nlnsbaolfenyrhamldpr.supabase.co';       // bv. https://abcd1234.supabase.co
+  var SUPABASE_ANON_KEY = 'sb_publishable_XT1ycEgt5VxSr4A3F0-O1w_xt6CKnEJ';  // de publieke anon key
   var TABLE = 'feedback_comments';
   var POLL_MS = 15000;
 
