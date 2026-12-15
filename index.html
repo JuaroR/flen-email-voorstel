@@ -136,6 +136,7 @@
 .prod .h3{margin-bottom:6px}
 .prod .grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;align-items:end;max-width:calc(var(--n,4) * 130px);margin:0 auto}
 .prod .p1 img{width:100%;display:block;mix-blend-mode:multiply}
+.fit[src$='.png']{mix-blend-mode:normal}
 .prod .bar{height:12px;background:var(--spectrum);margin:-6px 0 14px}
 .prod .lbls{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;text-align:center;max-width:calc(var(--n,4) * 130px);margin:0 auto}
 .prod .bar{max-width:calc(var(--n,4) * 130px);margin-left:auto;margin-right:auto}
@@ -540,7 +541,7 @@ const T = {
         products('Introducing Flamicare')
       ] }
   ]},
-  onb: { name: 'Welcome flow', color: '#0096DC', why: 'Automated emails after sign-up: introduction, welcome pack and a direct line to the Medical team.', versions: [
+  onb: { name: 'Welcome', color: '#0096DC', why: 'The first email after sign-up: introduction to Flen Health and Flamicare, and the welcome pack.', versions: [
     { id: 'O1', name: 'Welcome', type: 'Based on the current welcome email', use: 'First email after sign-up, sent by a workflow. Introduces Flen Health and Flamicare and delivers the welcome pack.',
       line: ['Hero, text only, with product image', 'Image and text, zigzag row 1', 'Image and text, zigzag row 2', 'Document', 'Products, whole range'],
       mods: () => [
@@ -551,18 +552,8 @@ const T = {
         download({ t: 'Your free Flaminal welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
         products('Understand Flamicare')
       ] },
-    { id: 'O2', name: 'Message from the Medical team', type: 'Based on the current email from Astrid', use: 'Second email in the flow: a personal video from the Medical team, and a reminder of the welcome pack.',
-      line: ['Hero, text and image, with first name', 'Image and text with a packshot', 'Image and text, two buttons', 'Document', 'Products, whole range'],
-      note: 'The first name comes from HubSpot: <span class="tok">{{ contact.firstname }}</span>, with “there” as a fallback when the first name is missing.',
-      mods: () => [
-        hero({ v: 'split', t: 'Hi <span class="tok">Sijo</span>!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], img: 'portret-astrid.jpg', fit: 1, cap: ['Astrid Fremau', 'Head of Medical'] }),
-        imgtext({ side: 'left', size: 'third', fit: 1, top: 1, img: 'pk-flaminal.jpg', p: ['<h3 class="h3">Did you know?</h3>', 'Flaminal® protects against microbes and preserves the cells that heal: antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic</b>.', '<h3 class="h3">Did you know?</h3>', 'Flaminal® covers different indications: leg ulcers, diabetic foot ulcers, partial thickness burns, post-surgical and traumatic wounds, pressure ulcers, skin tears, radiotherapy and oncology wounds.'] }),
-        imgtext({ side: 'right', size: 'half', fit: 1, bg: 'tint', img: 'laptop.jpg', k: 'Explore more for free', p: ['Our channels bring together expert insights, clinical evidence and product know-how.'], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
-        download({ t: 'Don’t forget your welcome pack', doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
-        products('Understand Flamicare')
-      ] }
   ]},
-  evt: { name: 'Events', color: '#FBB900', why: 'Invitations to Flen Health Roadshows, congresses and symposia, and a recap afterwards. One template for every kind of event.', isNew: 1, versions: [
+  evt: { name: 'Events', color: '#FBB900', why: 'Invitations to Flen Health Roadshows, congresses and symposia. One template for every kind of event.', isNew: 1, versions: [
     { id: 'E1', name: 'Invitation', type: 'New', use: 'Invitation to any event: a Flen Health Roadshow, a congress booth or a symposium. Here the Roadshow, linked to the event registration landing page.',
       line: ['Hero, photo on top', 'List with details', 'Text, then Cards with speakers', 'Call to action', ''],
       mods: () => [
@@ -572,24 +563,15 @@ const T = {
         cards({ cols: 3, ratio: '4:5', t: 'Your speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Astrid Fremau', s: 'Head of Medical, Flen Health' }, { img: 'spk-andy.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }, { img: 'spk-kristine.jpg', pos: 'center top', t: '<span class="tok">[speaker]</span>', s: '[role, hospital]' }] }),
         cta({ t: 'Places are limited', p: ['Pick your venue and reserve your seat in one minute.'], b: [{ t: 'Reserve my seat' }] })
       ] },
-    { id: 'E2', name: 'Recap', type: 'New', use: 'After a congress or own event: a thank you, photos and the key insights.',
-      line: ['Hero, text only, no button', 'Cards with 4 photos', 'Text with 3 insights', 'Document', ''],
-      mods: () => [
-        hero({ v: 'text', k: 'Event recap', t: 'Thank you for visiting us at <span class="tok">[congress]</span>', p: ['Missed a session? Here are the highlights and the material to take home.'] }),
-        cards({ cols: 2, ratio: '3:2', items: [{ l: 'Our booth', img: 'spk-booth.jpg', pos: 'center 20%' }, { l: 'Symposium', img: 'foto-event.jpg' }, { l: 'Expert talk', img: 'vida-1.jpg', link: 'Watch the video' }, { l: 'The team', img: 'ph-team.jpg' }] }),
-        text({ t: 'Three things we learned', p: ['<b>1.</b> Dead space in DFU care deserves more attention.<br><b>2.</b> Supported self-care works, when patients get the right tools.<br><b>3.</b> AMR starts with the choices we make at the bedside.'] }),
-        download({ t: 'Take the presentations home', doc: ['Symposium', 'Presentations and poster'], list: ['Symposium slides', 'Poster', 'Case report'] })
-      ] }
   ]},
   dl: { name: 'Downloadable', color: '#0A8F96', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
-    { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. Delivers the file, says what is inside, and points to the next step.',
-      line: ['Hero, text only, with first name', 'Document with the download', 'Text with three tips', 'Call to action', 'Products, the product of the guide'],
+    { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. The guide and its download button come first, then what is inside, the product and the next step.',
+      line: ['Hero, text and image: the cover and the download button', 'List, checklist: what is inside', 'Image and text: the product of the guide', 'Call to action: talk to a specialist', ''],
       mods: () => [
-        hero({ v: 'text', k: 'Your free guide', t: 'Here is your guide, <span class="tok">Sarah</span>', p: ['Thank you for downloading the self-care guide. Keep it close: it fits in your first-aid kit.'] }),
-        download({ t: 'Self-care guide: mask related superficial skin injuries', doc: ['Guide', 'Mask related superficial skin injuries'], b: [{ t: 'Download the guide', icon: 'dl' }], list: ['Recognise it early', 'Treat it at home', 'Prevent it'] }),
-        text({ t: 'Three tips to start today', p: ['<b>1.</b> Check the skin behind the ears and on the nose after every shift.<br><b>2.</b> Clean gently and apply a thin layer of Flamigel on red or sore spots.<br><b>3.</b> Take short mask breaks when you can, and keep the skin hydrated.'] }),
-        cta({ photo: 'spk-astrid.jpg', t: 'Questions about wound care?', p: ['Talk to your regional Flen Health specialist.'], b: [{ t: 'Get in touch' }] }),
-        products({ t: 'Used in the guide', items: ['flamigel'], bar: false })
+        hero({ v: 'split', img: 'guide-cover.png', fit: true, k: 'Your free guide', t: 'Here is your guide, <span class="tok">Sarah</span>', p: ['Thank you for downloading it. Keep it close: it fits in your first-aid kit.'], b: [{ t: 'Download the guide', icon: 'dl' }] }),
+        list({ t: 'What is inside', check: [['Recognise it early.', ' The first signs of pressure and friction from a mask.'], ['Treat it at home.', ' Clean, protect and soothe, step by step.'], ['Prevent it.', ' Small habits that keep the skin healthy during long shifts.'], ['When to ask for help.', ' The signs that need a healthcare professional.']] }),
+        imgtext({ side: 'right', fit: true, img: 'pk-flamigel.jpg', k: 'Used in the guide', t: 'Flamigel®', p: ['A hydro-active gel that cools and soothes, and supports the healing of superficial skin injuries.'], b: [{ t: 'About Flamigel' }] }),
+        cta({ t: 'Questions about wound care?', p: ['Talk to your regional Flen Health specialist.'], b: [{ t: 'Get in touch' }] })
       ] }
   ]},
   web: { name: 'Landing pages', color: 'spectrum', why: 'The same tokens, carried over to landing pages for a download, an event and a sales contact. A preview of how a HubSpot website theme in this style would look.', isWeb: 1, versions: [
