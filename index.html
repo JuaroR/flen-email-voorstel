@@ -274,7 +274,19 @@
 .lp-au q{display:block;font:var(--hw) 26px/1.4 var(--mont);color:var(--blue);quotes:none;margin:0 0 18px}
 .lp-au b{display:block;font:700 16px var(--mont);color:var(--ink)}.lp-au small{font:400 15px var(--mont);color:var(--mut)}
 .lp-foot{background:var(--navy);color:#C5CFE4;padding:28px 56px;font:400 14px/1.6 var(--mont);display:flex;align-items:center;gap:30px}
-.lp-foot img{height:30px}.lp-foot span:last-child{margin-left:auto}
+.lp-foot img{height:30px}
+/* landing pages per brand */
+.web .lp-foot{background:#51535A;color:#E4E5E8}
+.web.b-flen{--blue:#51535A;--navy:#51535A;--sky:#E30613;--skyt:#F4F4F5;--org:#E30613;--yelt:#F4F4F5}
+.web.b-flaminal{--blue:#12239E;--navy:#12239E;--sky:#0096DC;--skyt:#EAF5FC;--org:#0096DC;--yelt:#EAF5FC}
+.web.b-flamigel{--blue:#001689;--navy:#001689;--sky:#001689;--skyt:#ECF0F5;--org:#001689;--yelt:#FFF3C4}
+.web.b-flamigel .btn{background:#001689}
+.web.b-flamigel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
+.web.b-flamigel .wband .btn,.web.b-flamigel .lp-f .btn{background:#FFC600;color:#001689}
+.web.b-flamigel .wband .btn svg rect,.web.b-flamigel .wband .btn svg circle{fill:#001689}
+.web.b-flamigel .check li::before{background-color:#FFC600}
+.web.b-flamigel .k{display:inline-block;background:#FFC600;color:#001689!important;padding:6px 12px;border-radius:999px;font-size:13px}
+.web .lp-n .wm{margin-left:0}.web .wm{display:flex;flex-direction:column;line-height:1}.web .wm b{font:700 30px/1 var(--mont);letter-spacing:-.01em}.web .wm sup{font-size:12px;vertical-align:14px}.web .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}.lp-foot span:last-child{margin-left:auto}
 @container (max-width:600px){
   .lp-n{padding:16px 20px}.lp-n img{height:30px}.lp-n span{font-size:13px}
   .lp-h{grid-template-columns:1fr;gap:0;padding:36px 20px 40px}.lp-t{display:contents}.lp-t>*{order:1}.lp-f{order:2;margin-top:26px}.lp-in{order:3}.lp-h .h1{font-size:34px}.lp-h .p{font-size:16px}
@@ -434,7 +446,7 @@
 .side .note b{color:#0b0a0a}
 @media (max-width:1600px){.lsb .lsb-ctx{display:none}}
 .lsb-nav a[href="#news"]::before,.lsb-nav a[href="#onb"]::before,.lsb-nav a[href="#sub"]::before,.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before,.lsb-nav a[href="#web"]::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
-.lsb-nav a[href="#news"]::before{background:#023EA5}.lsb-nav a[href="#onb"]::before{background:#0096DC}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before{background:#0096DC}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
+.lsb-nav a[href="#news"]::before{background:#51535A}.lsb-nav a[href="#onb"]::before{background:#E30613}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before{background:#0096DC}.lsb-nav a[href="#dl"]::before{background:#FFC600}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
 </style>
 <link rel="stylesheet" href="ls-ui.css">
 </head>
@@ -549,7 +561,7 @@ const LINE = [
 
 /* ---------- content: types (= menu items) with versions ---------- */
 const T = {
-  news: { name: 'Newsletter', color: '#023EA5', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
+  news: { name: 'Newsletter', color: '#51535A', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
     { id: 'N1', name: 'Monthly newsletter', type: 'Based on the current newsletter', use: 'The fixed monthly format. A different theme every month (DFU, burns, AMR), the same structure.',
       line: ['Hero, photo on top', 'Image and text as key figure', 'Text, then Cards with 3 videos', 'Document', 'Products, whole range'],
       note: 'The blue panel below the photo replaces the text that is now inside the photo. The title stays readable and searchable, even when images are turned off.',
@@ -562,7 +574,7 @@ const T = {
         products('Introducing Flamicare')
       ] }
   ]},
-  onb: { name: 'Welcome', color: '#0096DC', why: 'The first email after sign-up: introduction to Flen Health and Flamicare, and the welcome pack.', versions: [
+  onb: { name: 'Welcome', color: '#E30613', why: 'The first email after sign-up: introduction to Flen Health and Flamicare, and the welcome pack.', versions: [
     { id: 'O1', name: 'Welcome', type: 'Based on the current welcome email', use: 'First email after sign-up, sent by a workflow. Introduces Flen Health and Flamicare and delivers the welcome pack.',
       line: ['Hero, text only, with product image', 'Image and text, zigzag row 1', 'Image and text, zigzag row 2', 'Document', 'Products, whole range'],
       mods: () => [
@@ -585,7 +597,7 @@ const T = {
         cta({ t: 'Places are limited', p: ['Pick your venue and reserve your seat in one minute.'], b: [{ t: 'Reserve my seat' }] })
       ] },
   ]},
-  dl: { name: 'Downloadable', color: '#0096DC', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
+  dl: { name: 'Downloadable', color: '#FFC600', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
     { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. The guide and its download button come first, then what is inside, the product and the next step.',
       line: ['Hero, text and image: the cover and the download button', 'List, checklist: what is inside', 'Image and text: the product of the guide', 'Call to action: talk to a specialist', ''],
       mods: () => [
@@ -773,7 +785,8 @@ function contactPage(mob) {
 /* ---------- weergave ---------- */
 let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c', brand: 'flen' };
 const $ = s => document.querySelector(s);
-const renderV = (v, mob) => v.web === 4 ? contactPage(mob) : v.web === 3 ? eventPage(mob) : v.web === 2 ? landing(mob) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
+const brandWeb = h => { const b = cur.brand || 'flen'; h = h.replace('class="web', 'class="web b-' + b + ' '); return b === 'flen' ? h : h.replace('<img src="assets/mail/flen-health-logo.png" alt="Flen Health">', `<span class="wm"><b style="color:var(--blue)">${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`); };
+const renderV = (v, mob) => v.web === 4 ? brandWeb(contactPage(mob)) : v.web === 3 ? brandWeb(eventPage(mob)) : v.web === 2 ? brandWeb(landing(mob)) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
 const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flamigel' ? 't-gel' : ({ news: 't-grey', onb: 't-white', evt: 't-white', dl: 't-white' })[groupOf(v)];
 
@@ -818,10 +831,10 @@ function library() {
 function view() {
   document.querySelector('.app').classList.add('solo');
   const g = T[cur.t], v = g.versions[cur.v], mob = cur.vp === 'm';
-  if (cur.seen !== v.id) { cur.seen = v.id; cur.brand = cur.t === 'dl' ? 'flamigel' : 'flen'; }
+  if (cur.seen !== v.id) { cur.seen = v.id; cur.brand = (cur.t === 'dl' || v.id === 'H1') ? 'flamigel' : 'flen'; }
   $('#stage').innerHTML = `<div class="bar">
       <div class="vers">${g.versions.map((y, i) => `<button data-i="${i}" aria-pressed="${i === cur.v}"><b>${y.id}</b>&nbsp; ${y.name}</button>`).join('')}</div>
-      <div class="ctrls">${v.web ? '' : `<div class="seg brand">${Object.entries(BRANDS).map(([k, n]) => `<button data-brand="${k}" aria-pressed="${cur.brand === k}">${n}</button>`).join('')}</div><label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
+      <div class="ctrls"><div class="seg brand">${Object.entries(BRANDS).map(([k, n]) => `<button data-brand="${k}" aria-pressed="${cur.brand === k}">${n}</button>`).join('')}</div>${v.web ? '' : `<label><input type="checkbox" id="mods" ${cur.mods ? 'checked' : ''}>Module names</label>`}<div class="seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>
     </div>
     <div class="frame ty-${cur.ty}${cur.mods ? ' show-mods' : ''}">${v.web ? `<div class="webwrap" id="ww">${renderV(v, mob)}</div>` : renderV(v, mob)}</div>`;
   $('#side').innerHTML = '';
