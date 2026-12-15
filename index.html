@@ -415,6 +415,7 @@
 .demo>div{position:absolute;top:0;left:0;transform-origin:0 0;width:600px}
 .opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
 .opts li{padding:8px 0;border-top:1px solid #ececec}
+.opts li.brand{font-weight:600;color:#0b0a0a}
 .hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
@@ -607,7 +608,7 @@ const T = {
 const COLOURS = [['t-grey', 'Flen Health grey', '#51535A', 'grey', 'the Flen Health newsletter'], ['t-white', 'Flen Health white', '#FFFFFF', 'white', 'Flen Health welcome and events'], ['t-hydro', 'Flaminal Hydro', '#12239E', 'dark blue', 'Flaminal emails'], ['t-forte', 'Flaminal Forte', '#FFD200', 'yellow', 'Flaminal Forte news'], ['t-gel', 'Flamigel', '#ECF0F5', 'light, with navy and yellow', 'Flamigel emails']];
 const LIB = [
   { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte or Flamigel.',
-    opts: ['Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
+    opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred', 'Colour: from the template, or blue, light blue, white, yellow, teal'],
     demo: [['t-white', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-gel', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
            ['t-grey', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
@@ -624,7 +625,7 @@ const LIB = [
     demo: [['t-onb', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
            ['t-news', cards({ cols: 3, ratio: '4:3', t: 'Videos', items: [{ img: 'vida-3.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-1.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Video title', link: 'Watch' }] })]] },
   { n: 'List', what: 'Rows with an icon (date, place, time, contact), or a checklist.',
-    opts: ['Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
+    opts: ['Brand: Flen Health, Flaminal or Flamigel (Flamigel gets yellow checkmarks)', 'Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
     demo: [['t-onb', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
            ['t-sub', list({ check: [['Practical answers', 'for professionals'], ['Short videos', 'big knowledge, small bites']] })]] },
   { n: 'Document', what: 'Any file or resource: a brochure, a study, slides, a welcome pack. The cover is built from type and title, or use your own cover image.',
@@ -798,11 +799,11 @@ function library() {
   document.querySelector('.app').classList.add('solo');
   $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc"><h3>One hero colour per brand</h3><p class="why">Flen Health is grey and white, like the website. Flaminal takes the colours of its packs. Flamigel stays light, with navy and yellow, like flamigel.be.</p>
+    <div class="ovc libc"><h3>One hero colour per brand</h3><p class="why">Flen Health is grey and white, like the website. Flaminal takes the colours of its packs. Flamigel stays light, with navy and yellow, like flamigel.be.</p><p class="why"><b>Where you pick the brand in HubSpot:</b> Header (brand), Hero (brand colour), Call to action (brand) and List (brand). All other modules look the same for every brand.</p>
       <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
       <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
-      <ul class="opts">${x.opts.map(o => `<li>${o}</li>`).join('')}</ul></div></div>`).join('')}
+      <ul class="opts">${x.opts.map(o => `<li${o.startsWith('Brand') ? ' class="brand"' : ''}>${o}</li>`).join('')}</ul></div></div>`).join('')}
   </div>`;
   fitMini();
 }
