@@ -255,7 +255,7 @@
   function openComposer(d) {
     draft = d; openId = null;
     pop.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center"><b>New comment</b><button type="button" class="fb-x" data-act="close" aria-label="Close">×</button></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b>New comment' + (d.ctx ? ' on ' + esc(d.ctx) : '') + '</b><button type="button" class="fb-x" data-act="close" aria-label="Close">×</button></div>' +
       nameField() +
       '<label class="fb-lbl">Your comment<textarea class="fb-body" placeholder="What would you like to change or ask here?" maxlength="4000"></textarea></label>' +
       '<span class="fb-err" hidden></span>' +
@@ -276,7 +276,7 @@
       if (!name) return showErr('Enter your name.');
       if (!body.trim()) return showErr('Schrijf eerst een comment.');
       b.disabled = true;
-      var row = { site: SITE, page: PAGE, author: name, body: body.trim() };
+      var row = { site: SITE, page: PAGE, author: name, body: (act === 'post' && draft && draft.ctx ? '[' + draft.ctx + '] ' : '') + body.trim() };
       if (act === 'post') Object.assign(row, { anchor: draft.anchor, rel_x: draft.rel_x, rel_y: draft.rel_y, page_x: draft.page_x, page_y: draft.page_y, viewport_w: innerWidth });
       else Object.assign(row, { parent_id: openId, page_x: 0, page_y: 0 });
       api.add(row).then(function (saved) {
@@ -323,7 +323,8 @@
       anchor: anchorFor(t),
       rel_x: r.width ? Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) : 0,
       rel_y: r.height ? Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) : 0,
-      page_x: e.pageX, page_y: e.pageY
+      page_x: e.pageX, page_y: e.pageY,
+      ctx: (function () { try { return window.fbContext ? window.fbContext(t) || '' : ''; } catch (x) { return ''; } })()
     });
   }, true);
   document.addEventListener('keydown', function (e) {

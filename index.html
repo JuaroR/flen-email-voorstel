@@ -60,7 +60,7 @@
 .t-sub{--a:var(--red);--hero:#fff;--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--blue)}
 .t-grey{--a:var(--red);--hero:var(--slate);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--red)}
 .t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red)}
-.t-hydro{--a:#40BAEC;--hero:#12239E;--hero-ink:#fff;--hero-t:#fff;--hero-k:#40BAEC}
+.t-hydro{--a:#12239E;--hero:#12239E;--hero-ink:#fff;--hero-t:#fff;--hero-k:#40BAEC}
 .t-forte{--a:#12239E;--hero:#FFD200;--hero-ink:#12239E;--hero-t:#12239E;--hero-k:#12239E}
 .t-gel{--a:#FFC600;--hero:#ECF0F5;--hero-ink:#515865;--hero-t:#001689;--hero-k:#001689;--blue:#001689}
 .t-gel .check li::before{background-color:#FFC600}
@@ -798,13 +798,19 @@ const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo'
 
 const LIBBRANDS = [['flen', 'Flen Health'], ['hydro', 'Flaminal Hydro'], ['forte', 'Flaminal Forte'], ['gel', 'Flamigel']];
 const libTheme = (t, i) => { const b = (cur.lb || {})[i] || 'flen'; return b === 'flen' ? (['t-news', 't-grey'].includes(t) ? 't-grey' : 't-white') : 't-' + b; };
+/* feedback: say which brand a comment was given on */
+window.fbContext = t => {
+  if (cur.t === 'mods') { const c = t.closest('.libc'), sel = c && c.querySelector('.bsw select'); return sel ? sel.options[sel.selectedIndex].text : ''; }
+  if (cur.t !== 'overview' && T[cur.t] && !T[cur.t].versions[cur.v].web) return BRANDS[cur.brand] || '';
+  return '';
+};
 function library() {
   document.querySelector('.app').classList.add('solo');
   $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
       <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${libTheme(d[0], i)}">${d[1]}</div></div></div>`).join('')}</div>
-      <div>${x.opts.some(o => o.startsWith('Brand')) ? `<label class="bsw"><span>Brand</span><select data-m="${i}">${LIBBRANDS.map(([k, n]) => `<option value="${k}"${((cur.lb || {})[i] || 'flen') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}<ul class="opts">${x.opts.filter(o => !o.startsWith('Brand')).map(o => `<li>${o}</li>`).join('')}</ul></div></div></div>`).join('')}
+      <div>${true ? `<label class="bsw"><span>Brand</span><select data-m="${i}">${LIBBRANDS.map(([k, n]) => `<option value="${k}"${((cur.lb || {})[i] || 'flen') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}<ul class="opts">${x.opts.filter(o => !o.startsWith('Brand')).map(o => `<li>${o}</li>`).join('')}</ul></div></div></div>`).join('')}
   </div>`;
   fitMini();
 }
