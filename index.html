@@ -62,14 +62,16 @@
 .t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red)}
 .t-hydro{--a:#40BAEC;--hero:#12239E;--hero-ink:#fff;--hero-t:#fff;--hero-k:#40BAEC}
 .t-forte{--a:#12239E;--hero:#FFD200;--hero-ink:#12239E;--hero-t:#12239E;--hero-k:#12239E}
-.t-gel{--a:#FCDC00;--hero:#ECF0F5;--hero-ink:#515865;--hero-t:#001689;--hero-k:#0058A2;--blue:#001689}
-.t-gel .check li::before{background-color:#FCDC00}
+.t-gel{--a:#FFC600;--hero:#ECF0F5;--hero-ink:#515865;--hero-t:#001689;--hero-k:#0058A2;--blue:#001689}
+.t-gel .check li::before{background-color:#FFC600}
+.t-gel .k{display:inline-block;background:#FFC600;color:#001689;padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2}
+.t-gel .cta .box .k{background:none;padding:0;color:#FFC600;font-size:15px}
 .t-gel .btn{background:#001689;color:#fff}
 .t-gel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
 .t-grey .cta .box,.t-white .cta .box{background:var(--slate)}.t-grey .cta .box .k,.t-white .cta .box .k{color:#fff}.t-grey .cta .box .p,.t-white .cta .box .p{color:#E4E5E8}
 .t-hydro .cta .box,.t-forte .cta .box{background:#12239E}.t-hydro .cta .box .k,.t-forte .cta .box .k{color:#40BAEC}
-.t-gel .cta .box{background:#001689}.t-gel .cta .box .k{color:#FCDC00}
-.t-gel .cta .box .btn:not(.sec){background:#FCDC00;color:#001689}
+.t-gel .cta .box{background:#001689}.t-gel .cta .box .k{color:#FFC600}
+.t-gel .cta .box .btn:not(.sec){background:#FFC600;color:#001689}
 .t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#001689}
 .t-white .hero{box-shadow:inset 0 -1px 0 #fff}
 .t-evt{--a:#B98600;--hero:var(--yel);--hero-ink:var(--navy);--hero-t:var(--navy);--hero-k:var(--navy)}
@@ -776,7 +778,7 @@ const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flami
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#E30613', 'Red', 'buttons and accents'], ['#51535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#12239E', 'Flaminal blue', 'Flaminal Hydro'], ['#FFD200', 'Flaminal yellow', 'Flaminal Forte'], ['#001689', 'Flamigel navy', 'Flamigel titles, buttons, CTA'], ['#FCDC00', 'Flamigel yellow', 'Flamigel accents']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#E30613', 'Red', 'buttons and accents'], ['#51535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#12239E', 'Flaminal blue', 'Flaminal Hydro'], ['#FFD200', 'Flaminal yellow', 'Flaminal Forte'], ['#001689', 'Flamigel navy', 'Flamigel titles, buttons, CTA'], ['#FFC600', 'Flamigel yellow', 'Flamigel accents']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
