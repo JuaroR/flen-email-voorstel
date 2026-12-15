@@ -102,6 +102,8 @@
 .it .tx>.btns{margin-top:20px}
 .it.third .img{flex:0 0 34%}
 .it.half .img{flex:0 0 46%}
+/* two buttons in a narrow text column: stacked, full width, one line each (as in HubSpot) */
+.it.half .row .btns:has(.btn+.btn){flex-direction:column}.it.half .row .btns:has(.btn+.btn) .btn{width:100%;justify-content:center}
 .it .h3{margin-top:18px}.it .h3:first-child{margin-top:0}
 .fig .k2{font:var(--hw) 26px/1.15 var(--mont);color:var(--blue);margin:0}
 .fig .num{font:var(--hw) 88px/0.95 var(--mont);letter-spacing:-.02em;color:var(--blue);margin:4px 0 6px;white-space:nowrap}
