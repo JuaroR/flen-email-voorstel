@@ -416,6 +416,8 @@
 .opts{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45;color:#404040}
 .opts li{padding:8px 0;border-top:1px solid #ececec}
 .opts li.brand{font-weight:600;color:#0b0a0a}
+.brandbar{position:sticky;top:84px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brandbar h3{margin-bottom:4px}.brandbar .why{margin:0}
 .hcol{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media (max-width:900px){.hcol{grid-template-columns:1fr 1fr}}
 .hcol p{font-size:13px;font-weight:600;color:#0b0a0a;margin:8px 0 0;display:flex;align-items:center;gap:8px}
@@ -795,14 +797,16 @@ function overview() {
 
 const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; if (mi.classList.contains('demo')) mi.style.height = (c.firstElementChild.offsetHeight * mi.clientWidth / w) + 'px'; }); f(); requestAnimationFrame(f); setTimeout(f, 400); };
 
+const LIBBRANDS = [['flen', 'Flen Health'], ['hydro', 'Flaminal Hydro'], ['forte', 'Flaminal Forte'], ['gel', 'Flamigel']];
+const libTheme = t => { const b = cur.lb || 'flen'; return b === 'flen' ? (['t-news', 't-grey'].includes(t) ? 't-grey' : 't-white') : 't-' + b; };
 function library() {
   document.querySelector('.app').classList.add('solo');
   $('#side').innerHTML = '';
   $('#stage').innerHTML = `<div class="lib">
-    <div class="ovc libc"><h3>One hero colour per brand</h3><p class="why">Flen Health is grey and white, like the website. Flaminal takes the colours of its packs. Flamigel stays light, with navy and yellow, like flamigel.be.</p><p class="why"><b>Where you pick the brand in HubSpot:</b> Header (brand), Hero (brand colour), Call to action (brand) and List (brand). All other modules look the same for every brand.</p>
-      <div class="hcol">${COLOURS.map(c => `<div><div class="demo"><div><div class="mail ${c[0]}">${hero({ v: 'text', k: c[1], t: 'Title of the email', b: [{ t: 'Button' }, { t: 'Button two' }] })}</div></div></div><p><i style="background:${c[2]}"></i><span>${c[1]}<small>default for ${c[4]}</small></span></p></div>`).join('')}</div></div>
+    <div class="ovc libc brandbar"><div><h3>See every module per brand</h3><p class="why">In HubSpot you pick the brand in Header, Hero, Call to action and List. The other modules look the same for every brand.</p></div>
+      <div class="seg">${LIBBRANDS.map(([k, n]) => `<button data-libbrand="${k}" aria-pressed="${(cur.lb || 'flen') === k}">${n}</button>`).join('')}</div></div>
     ${LIB.map((x, i) => `<div class="ovc libc"><h3><span class="no">${i + 1}</span>${x.n}</h3><p class="why">${x.what}</p>
-      <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${d[0]}">${d[1]}</div></div></div>`).join('')}</div>
+      <div class="lrow"><div class="demos">${x.demo.map(d => `<div class="demo"><div><div class="mail ${libTheme(d[0])}">${d[1]}</div></div></div>`).join('')}</div>
       <ul class="opts">${x.opts.map(o => `<li${o.startsWith('Brand') ? ' class="brand"' : ''}>${o}</li>`).join('')}</ul></div></div>`).join('')}
   </div>`;
   fitMini();
@@ -855,6 +859,8 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-lib]')) { e.preventDefault(); cur.t = 'mods'; render(); scrollTo(0, 0); return; }
   const g = e.target.closest('[data-go]');
   if (g) { e.preventDefault(); const [a, b] = g.dataset.go.split(':'); cur.t = a; cur.v = +b; render(); scrollTo(0, 0); return; }
+  const lb = e.target.closest('[data-libbrand]');
+  if (lb) { const y = scrollY; cur.lb = lb.dataset.libbrand; library(); scrollTo(0, y); return; }
   const br = e.target.closest('[data-brand]');
   if (br) { cur.brand = br.dataset.brand; render(); return; }
   if (e.target.closest('.mail a, .web a')) { e.preventDefault(); return; }
