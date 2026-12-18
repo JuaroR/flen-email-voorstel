@@ -98,6 +98,18 @@
 .htag{display:flex;align-items:center;gap:8px;font:600 13px var(--mont);letter-spacing:0;color:var(--ink)}
 .htag i{width:10px;height:10px;border-radius:50%;background:var(--a);display:block}
 .spec{height:5px;background:var(--spectrum)}
+.hline{height:4px;background:#E30613}
+.t-hydro .hline,.t-forte .hline{background:#009FE3}.t-gel .hline{background:#FAFA02}.t-rt .hline{background:#E75525}
+.t-grey .cov .cb,.t-white .cov .cb{background:#EEEFF1}.t-grey .cov .cb span,.t-white .cov .cb span{color:#E30613}.t-grey .cov .cb b,.t-white .cov .cb b{color:#50535A}
+.cards.vid .card .ph::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:#E30613 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat}
+.web{--hw:700;--ht:0em}
+.web.b-flen .wband{background:#E30613}.web.b-flen .wband .k{color:#0b0a0a!important}
+.web.b-flen .wband .btn{background:#fff;color:#E30613}.web.b-flen .wband .btn svg rect,.web.b-flen .wband .btn svg circle{fill:#E30613}
+.web.b-flaminal .lp-h{background:#009FE3}
+.web.b-flaminal .lp-t .h1,.web.b-flaminal .lp-t .p,.web.b-flaminal .lp-t .k,.web.b-flaminal .lp-t .check li,.web.b-flaminal .lp-t .check li b{color:#fff!important}
+.lp-au img.cut{width:100%;display:block}
+.wsec.au{padding-bottom:0}.wsec.au .lp-au{align-items:end}.wsec.au .lp-au>div:last-child{padding-bottom:72px}
+.lp-foot .li-l{display:inline-flex;align-items:center;gap:6px}.lp-foot .li-l svg{width:18px;height:18px}
 /* hero: three versions, colour from the email type */
 .hero{background:var(--hero);color:var(--hero-ink)}
 .hero .k{color:var(--hero-k)}
@@ -185,14 +197,14 @@
 .check li b{display:block;color:var(--blue);font-weight:700}
 .check li::before{content:"";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--skyt) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23023EA5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
 /* call to action */
-.cta .box{background:var(--blue);color:#fff;padding:36px 40px;border-radius:0 0 48px 0;text-align:center}
+.cta .box{background:var(--blue);color:#fff;padding:36px 40px;border-radius:24px;text-align:center}
 .cta .box .h2{color:#fff}.cta .box .p{color:#E3ECFA}.cta .box .k{color:#8FD3F4}
 .cta .box .btns{justify-content:center}
 .cta .box .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
 .cta.ph-on .box{display:flex;gap:22px;align-items:center;text-align:left}
 .cta.ph-on .btns{justify-content:flex-start}
 .cta .av{width:84px;height:84px;border-radius:50%;flex:0 0 84px;background:#fff 50% 18%/150% no-repeat;border:3px solid #fff}
-@container (max-width:480px){.cta .box{padding:28px 20px;border-radius:0 0 32px 0}.cta.ph-on .box{display:block}.cta .av{margin-bottom:14px}}
+@container (max-width:480px){.cta .box{padding:28px 20px;border-radius:16px}.cta.ph-on .box{display:block}.cta .av{margin-bottom:14px}}
 /* footer (fixed partial) */
 .ft .band{background:var(--skyt);padding:22px 40px;display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--blue);font:700 16px var(--mont)}
 .ft .li{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;border-radius:999px;padding:8px 16px 8px 8px;font:700 13px var(--mont);text-decoration:none}
@@ -312,7 +324,7 @@
   .lp-in{grid-template-columns:1fr;gap:28px;margin-top:36px}.lp-in .gc{width:180px;margin-left:8px}
   .lp-f .in{padding:26px 20px 24px}.lp-f .two{grid-template-columns:1fr;gap:0}
   .lp-ch{grid-template-columns:1fr}
-  .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au q{font-size:20px}
+  .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au img.cut{width:220px}.wsec.au .lp-au>div:last-child{padding-bottom:40px}.lp-au q{font-size:20px}
   .lp-foot{flex-direction:column;align-items:flex-start;gap:10px;padding:26px 20px}.lp-foot span:last-child{margin-left:0}
 }
 /* event landing page (H2) */
@@ -520,7 +532,7 @@ const wmName = b => BRANDS[b].replace(/^(\w+)/, '$1<sup>®</sup>');
 const header = () => { const b = (typeof cur !== 'undefined' && cur.brand) || 'flen';
   const logo = b === 'flen' ? '<img src="assets/mail/flen-health-logo.png" alt="Flen Health">'
     : `<span class="wm" style="--wm:${WMC[b]}"><b>${wmName(b)}</b><small>by Flen Health</small></span>`;
-  return m('Header', 'brand: ' + BRANDS[b], `<div class="hd">${logo}</div><div class="spec"></div>`, true); };
+  return m('Header', 'brand: ' + BRANDS[b], `<div class="hd">${logo}</div><div class="hline"></div>`, true); };
 
 /* 1. Hero: three versions. The colour follows the email type (newsletter, welcome, opt-in, event, education). */
 const HERO = { photo: 'Photo on top', split: 'Text and image', text: 'Text only' };
@@ -555,13 +567,13 @@ function imgtext(o) {
 }
 
 /* 4. Cards: 2 or 3 columns, 1 to 6 cards. Also used for videos and speakers. */
-const cards = o => m('Cards', [`${o.cols || 2} columns, ${o.ratio || '4:3'}`, bgo(o)].filter(Boolean).join(', '), `<div class="pad cards c${o.cols || 2}${bgc(o)}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}${c.img ? pic(c.img, o.ratio || '4:3', c.pos) : ''}${c.t ? `<p class="ct">${c.t}</p>` : ''}${c.s ? `<p class="cs">${c.s}</p>` : ''}${c.link ? `<a class="cln" href="#">${c.link}</a>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
+const cards = o => m('Cards', [`${o.cols || 2} columns, ${o.ratio || '4:3'}`, bgo(o)].filter(Boolean).join(', '), `<div class="pad cards c${o.cols || 2}${o.video ? ' vid' : ''}${bgc(o)}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}<div class="grid">${o.items.map(c => `<div class="card">${c.l ? `<p class="cl">${c.l}</p>` : ''}${c.img ? pic(c.img, o.ratio || '4:3', c.pos) : ''}${c.t ? `<p class="ct">${c.t}</p>` : ''}${c.s ? `<p class="cs">${c.s}</p>` : ''}${c.link ? `<a class="cln" href="#">${c.link}</a>` : ''}</div>`).join('')}</div>${btns(o.b)}</div>`);
 
 /* 5. List: details with icons, or a checklist */
 const list = o => m('List', [o.check ? 'checklist' : 'details', bgo(o)].filter(Boolean).join(', '), `<div class="pad info${bgc(o)}">${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<h2 class="h2">${o.t}</h2>` : ''}${o.check ? `<ul class="check">${o.check.map(c => `<li><b>${c[0]}</b>${c[1]}</li>`).join('')}</ul>` : `<div class="rows">${o.rows.map(r => `<div class="r">${I[r[0]]}<div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('')}</div>`}${btns(o.b)}</div>`);
 
 /* 6. Document: any file or resource. The cover is built from type and title, or use your own cover image */
-const cover = d => `<div class="cov"><div class="cb"><span>${d[0]}</span><b>${d[1]}</b></div><div class="spec"></div><div class="cf"><img src="${IMG}flen-health-logo.png" alt=""></div></div>`;
+const cover = d => `<div class="cov"><div class="cb"><span>${d[0]}</span><b>${d[1]}</b></div><div class="cf"><img src="${IMG}flen-health-logo.png" alt=""></div></div>`;
 const download = o => m('Document', [o.coverImg ? 'own cover' : 'built cover', bgo(o, 'grey')].join(', '), `<div class="dl pad${bgc(o, 'grey')}">${o.t ? `<h2 class="h3">${o.t}</h2>` : ''}<div class="row"><div class="dc">${o.coverImg ? pic(o.coverImg, '3:2') : cover(o.doc)}</div><div>${btns(o.b || [{ t: 'Download', icon: 'dl' }])}${o.list ? `<ul>${o.list.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</div></div></div>`);
 
 /* 7. Call to action: blue box, with or without a contact photo */
@@ -596,7 +608,7 @@ const T = {
         hero({ v: 'photo', img: 'ph-dfu.jpg', pos: '30% center', k: 'Video on diabetic foot ulcers', t: 'How to manage dead space in diabetic foot ulcers?', b: [{ t: 'Watch the video', icon: 'play' }, { t: 'Read the study' }] }),
         imgtext({ side: 'right', size: 'third', fit: 1, img: 'pk-flaminal.jpg', pre: 'Flaminal® contours', num: '100%', post: 'to the wound bed.*', fn: '* When applied correctly.' }),
         text({ t: 'Every step matters when living with diabetes.', p: ['In the management of diabetic foot ulcers, maintaining close and continuous contact with the wound bed is essential. Gaps between the dressing and the wound bed can create dead space, allowing exudate to accumulate.', 'Rheological data demonstrate that <b>Flaminal® provides continual 3D contouring</b> of the wound bed, moulding closely to the wound’s contours while remaining where it is applied throughout wear time.'] }),
-        cards({ cols: 3, ratio: '4:3', t: 'Rheology in 30 sec', items: [{ img: 'vida-3.jpg', t: 'Not all antimicrobial dressings work the same', link: 'Watch' }, { img: 'vida-1.jpg', t: 'How Flaminal® provides antimicrobial protection', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Why debridement matters', link: 'Watch' }] }),
+        cards({ cols: 3, ratio: '4:3', video: 1, t: 'Rheology in 30 sec', items: [{ img: 'vida-3-yt.jpg', t: 'Not all antimicrobial dressings work the same', link: 'Watch' }, { img: 'vida-1-yt.jpg', t: 'How Flaminal® provides antimicrobial protection', link: 'Watch' }, { img: 'vida-2-yt.jpg', t: 'Why debridement matters', link: 'Watch' }] }),
         download({ t: 'Rheology in DFU care', doc: ['Clinical study and case report', 'Rheology in DFU care'], list: ['1 clinical study', '1 case report'] }),
         products('Introducing Flamicare')
       ] },
@@ -694,7 +706,7 @@ const LIB = [
 function website(mob) {
   return `<div class="web${mob ? ' m' : ''}">
   <div class="wn"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><nav><span>Products</span><span>Professionals</span><span>Patients</span><span>Evidence</span><span>About</span></nav><a class="btn" href="#">Contact</a></div>
-  <div class="spec"></div>
+  
   <div class="wh"><div class="t"><p class="k" style="color:var(--sky)">Advanced skin healing</p><h1 class="h1">Healing that works with the body, not against it.</h1><p class="p lead">Non-cytotoxic wound and skin care that supports natural healing and helps fight antimicrobial resistance.</p><div class="btns"><a class="btn" href="#">Explore Flamicare</a><a class="btn sec" href="#">For professionals</a></div></div><div class="im"></div></div>
   <div class="wstat"><div><b>100%</b><span>contouring to the wound bed with Flaminal®*</span></div><div><b>25+</b><span>countries where professionals use our products</span></div><div><b>0</b><span>contribution to antimicrobial resistance</span></div></div>
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
@@ -703,24 +715,24 @@ function website(mob) {
     <div class="wedu">${[['ph-dfu.jpg', 'Video', 'How to manage dead space in diabetic foot ulcers'], ['ph-care.jpg', 'Webinar', 'Supported self-care in wound management'], ['cov', 'Case reports', 'Real cases, documented step by step']].map(c => `<div>${c[0] === 'cov' ? `<div class="wcov">${cover(['Case report', 'Partial thickness burn in a paediatric patient'])}</div>` : `<div class="ph" style="background-image:url(${IMG + c[0]})"></div>`}<p class="k cl" style="color:var(--sky)">${c[1]}</p><h3 class="h3">${c[2]}</h3></div>`).join('')}</div></div>
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Not your usual newsletter</p><h2 class="h2">What’s new every month, straight to your inbox.</h2></div><a class="btn" href="#">Keep me informed</a></div>
-  <div class="spec"></div>
+  
   <div class="wfoot"><div><img src="assets/mail/flen-health-logo-wit.png" alt=""><p>Flen Health<br><span class="tbd">[address]</span></p></div><div><b>Products</b>Flaminal<br>Flamigel<br>Flamirins<br>extra calm</div><div><b>Professionals</b>Case reports<br>Webinars<br>Evidence</div><div><b>Company</b>About us<br>News<br>Contact</div></div>
 </div>`;
 }
 
 /* ---------- landing page preview (H2) ---------- */
-const guideCover = () => `<div class="gc"><div class="gc-top"><span class="gc-tag">Brochure</span><span class="gc-brand">Flamigel<sup>®</sup></span></div><div class="gc-body"><b>Self-care guide: mask related superficial skin injuries</b><span class="gc-pill">Essential in your first-aid kit</span></div><div class="gc-f"><div class="spec"></div><div><img src="${IMG}flen-health-logo.png" alt=""></div></div></div>`;
+const guideCover = () => `<div class="gc"><div class="gc-top"><span class="gc-tag">Brochure</span><span class="gc-brand">Flamigel<sup>®</sup></span></div><div class="gc-body"><b>Self-care guide: mask related superficial skin injuries</b><span class="gc-pill">Essential in your first-aid kit</span></div><div class="gc-f"><div><img src="${IMG}flen-health-logo.png" alt=""></div></div></div>`;
 function landing(mob) {
   const f = (l, ph, sel) => `<label>${l} <i>*</i><span class="fi${sel ? ' sel' : ''}">${ph}</span></label>`;
   return `<div class="web${mob ? ' m' : ''}">
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Questions? <a href="#">Contact our team</a></span></div>
-  <div class="spec"></div>
+  
   <div class="lp-h">
     <div class="lp-t"><p class="k" style="color:var(--org)">Free self-care guide</p><h1 class="h1">Sore skin from a mask all day?</h1>
       <p class="p lead">Redness, chafing and small wounds behind the ears or on the nose heal faster when you treat them early. This short guide shows you how, step by step.</p>
       <div class="lp-in">${guideCover()}
         <ul class="check"><li><b>Recognise it early</b>the first signs of pressure and friction damage</li><li><b>Treat it at home</b>clean, protect and soothe in three steps</li><li><b>Prevent it</b>simple habits for long shifts behind a mask</li></ul></div></div>
-    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Download the free guide</h2><p class="sub">Fill in your details and the guide is in your inbox within a minute.</p>
+    <div class="lp-f"><div class="in"><h2 class="h3">Download the free guide</h2><p class="sub">Fill in your details and the guide is in your inbox within a minute.</p>
       <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
       ${f('Email', 'name@example.com')}
       ${f('I am a', 'Choose', 1)}
@@ -730,12 +742,11 @@ function landing(mob) {
   </div>
   <div class="wsec"><p class="k" style="color:var(--sky)">Inside the guide</p><h2 class="h2">Three steps you can start today.</h2>
     <div class="lp-ch">${[['ph-care.jpg', 'Step 1', 'Recognise', 'Redness, dryness, small cracks: how mask friction damages the skin, and where it starts.'], ['pk-flamigel.jpg', 'Step 2', 'Treat', 'Clean gently, apply a thin layer of Flamigel and let the gel cool and protect the skin.', 1], ['ph-team.jpg', 'Step 3', 'Prevent', 'Fit, breaks and skin care before a shift: small habits that keep the skin intact.']].map(c => `<div><div class="ph${c[4] ? ' fit' : ''}" style="background-image:url(${IMG + c[0]})"></div><p class="n">${c[1]}</p><h3 class="h3">${c[2]}</h3><p class="p">${c[3]}</p></div>`).join('')}</div></div>
-  <div class="wsec" style="background:var(--grey)"><div class="lp-au"><div class="ph" style="background-image:url(${IMG}portret-astrid.jpg)"></div><div><p class="k" style="color:var(--teal)">From our Medical team</p><q>“Small skin injuries from masks are easy to treat at home. The key is to start early, before a red spot turns into a wound.”</q><b>Astrid Fremau</b><small>Head of Medical, Flen Health</small></div></div></div>
-  <div class="wstat"><div><b>3</b><span>steps: recognise, treat, prevent</span></div><div><b><span class="tbd">[2]</span></b><span>pages, easy to print and share with your team</span></div><div><b>1</b><span>gel for your first-aid kit: Flamigel</span></div></div>
+  <div class="wsec au" style="background:var(--grey)"><div class="lp-au"><img class="cut" src="${IMG}astrid-cutout.png" alt="Astrid Fremau"><div><p class="k" style="color:var(--org)">From our Medical team</p><q>“Small skin injuries from masks are easy to treat at home. The key is to start early, before a red spot turns into a wound.”</q><b>Astrid Fremau</b><small>Head of Medical, Flen Health</small></div></div></div>
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Free download</p><h2 class="h2">Keep this guide in your first-aid kit.</h2></div><a class="btn" href="#">Get the guide</a></div>
-  <div class="spec"></div>
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -745,13 +756,13 @@ function eventPage(mob) {
   const T = x => `<span class="tbd">${x}</span>`;
   return `<div class="web ev${mob ? ' m' : ''}">
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Questions? <a href="#">Contact our team</a></span></div>
-  <div class="spec"></div>
+  
   <div class="lp-h">
     <div class="lp-t"><p class="k" style="color:var(--org)">Flen Health Roadshow</p><h1 class="h1">Educational Wound Care Day</h1>
       <p class="p lead">A day to explore the latest in wound care. Learn from experts, discuss best practices and meet colleagues, at a venue near you.</p>
       <ul class="ev-facts"><li>${I.cal}<span><b>${T('[dates]')}</b>one day, 09:00 to 16:00</span></li><li>${I.pin}<span><b>Three venues</b>pick the one near you</span></li><li>${I.flag}<span><b>Free</b>for healthcare professionals</span></li></ul>
       <div class="ev-ph" style="background-image:url(${IMG}foto-event.jpg)"></div></div>
-    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Reserve your seat</h2><p class="sub">Places are limited. Fill in your details and pick your venue.</p>
+    <div class="lp-f"><div class="in"><h2 class="h3">Reserve your seat</h2><p class="sub">Places are limited. Fill in your details and pick your venue.</p>
       <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
       ${f('Work email', 'name@hospital.org')}
       ${f('I am a', 'Choose', 1)}
@@ -767,8 +778,8 @@ function eventPage(mob) {
   <div class="wsec"><p class="k" style="color:var(--org)">Speakers</p><h2 class="h2">Learn from people who treat wounds every day.</h2>
     <div class="ev-spk">${[['spk-astrid.jpg', 'Astrid Fremau', 'Head of Medical, Flen Health'], ['spk-andy.jpg', T('[speaker]'), T('[role, organisation]')], ['spk-kristine.jpg', T('[speaker]'), T('[role, organisation]')]].map(p => `<div><div class="ph" style="background-image:url(${IMG + p[0]})"></div><h3 class="h3">${p[1]}</h3><small>${p[2]}</small></div>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Places are limited</p><h2 class="h2">Join us at a Flen Health Roadshow.</h2></div><a class="btn" href="#">Reserve my seat</a></div>
-  <div class="spec"></div>
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -783,13 +794,13 @@ function contactPage(mob) {
   };
   return `<div class="web ct${mob ? ' m' : ''}">
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Adverse event? <a href="#">Safety request</a></span></div>
-  <div class="spec"></div>
+  
   <div class="lp-h">
     <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to your regional wound care specialist</h1>
       <p class="p lead">Tell us who you are and where you work. Your regional Flen Health specialist gets in touch to answer your questions, show the products and help you get started.</p>
       <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our office or distribution partner in your region</span></div></li></ul>
       <div class="ct-team"><div class="ct-ph">${['spk-andy.jpg', 'spk-booth.jpg', 'spk-kristine.jpg', 'spk-astrid.jpg'].map(x => `<div style="background-image:url(${IMG + x})"></div>`).join('')}</div><p><b>Our regional specialists</b>Wound care experts who work with hospitals, clinics and home care teams in more than 40 countries.</p></div></div>
-    <div class="lp-f"><div class="spec"></div><div class="in"><h2 class="h3">Get in touch</h2><p class="sub">The fields help us connect you with the right specialist in your region.</p>
+    <div class="lp-f"><div class="in"><h2 class="h3">Get in touch</h2><p class="sub">The fields help us connect you with the right specialist in your region.</p>
       <p class="grp">About you</p>
       <div class="known"><span>Welcome back, Sarah. We filled in what we already know.</span><a href="#">Not you?</a></div>
       <div class="two">${v('First name', 'Sarah')}${v('Last name', 'Peeters')}</div>
@@ -815,8 +826,8 @@ function contactPage(mob) {
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">One minute</p><h2 class="h2">Your regional specialist is one form away.</h2></div><a class="btn" href="#">Contact me</a></div>
-  <div class="spec"></div>
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -882,6 +893,7 @@ function fitWeb() {
   const ww = $('#ww'); if (!ww) return; const w = ww.firstElementChild, nat = w.classList.contains('m') ? 390 : 1280;
   const s = Math.min(1, ww.clientWidth / nat); w.style.transform = `scale(${s})`; ww.style.height = (w.offsetHeight * s) + 'px';
   if (w.classList.contains('m')) { ww.style.width = (nat * s) + 'px'; ww.style.margin = '0 auto'; }
+  w.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', fitWeb, { once: true }); });
 }
 
 function key() { return cur.t === 'overview' || cur.t === 'mods' ? cur.t : cur.t + '-' + T[cur.t].versions[cur.v].id; }
