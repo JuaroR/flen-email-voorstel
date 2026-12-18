@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="ls-ui.css">
 <style>
 body{margin:0;background:#f5f5f5}
-.wrap{max-width:1180px;margin:0 auto;padding:110px 16px 80px;font-family:var(--ls-font,system-ui);color:#0b0a0a}
+.wrap{max-width:1360px;margin:0 auto;padding:110px 16px 80px;font-family:var(--ls-font,system-ui);color:#0b0a0a}
 h1{font:700 34px/1.15 var(--ls-font,system-ui);margin:0 0 8px}
 .lead{font-size:16px;color:#525252;margin:0 0 28px}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
-@media (max-width:960px){.cols{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cols{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
 .col{background:#fff;border:1px solid #e5e5e5;border-radius:24px;padding:22px}
 .col h2{font:700 22px/1.2 var(--ls-font,system-ui);margin:0 0 14px}
 .sw{display:flex;gap:8px;margin-bottom:18px}
@@ -38,7 +39,7 @@ h1{font:700 34px/1.15 var(--ls-font,system-ui);margin:0 0 8px}
 .chk i{width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:700 9px/1 Arial;font-style:normal}
 .cta{margin:0 16px 16px;padding:16px;border-radius:0 0 22px 0;text-align:center}
 .cta .t{font-size:14px;margin-bottom:10px;color:#fff}
-.ft{background:#EAF5FC;height:16px}.ft2{background:#51535A;height:26px}
+.ft{background:#EAF5FC;height:16px}.ft2{background:#50535A;height:26px}
 .alt{margin-top:10px}
 .cap{font-size:12px;color:#737373;margin:6px 0 0}
 .same{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -59,18 +60,18 @@ h1{font:700 34px/1.15 var(--ls-font,system-ui);margin:0 0 8px}
       <h2>Flen Health</h2>
       <div class="sw">
         <div><i style="background:#E30613"></i>Red<br>#E30613</div>
-        <div><i style="background:#51535A"></i>Grey<br>#51535A</div>
+        <div><i style="background:#50535A"></i>Grey<br>#50535A</div>
         <div><i style="background:#FFFFFF"></i>White<br>#FFFFFF</div>
         <div><i style="background:#023EA5"></i>Blue<br>#023EA5</div>
       </div>
       <div class="mail">
         <div class="mhd"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"></div><div class="spec"></div>
-        <div class="hero" style="background:#51535A"><p class="k" style="color:#E30613">Newsletter</p><p class="t" style="color:#fff">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span><span class="b o" style="color:#fff">Button</span></div>
+        <div class="hero" style="background:#50535A"><p class="k" style="color:#E30613">Newsletter</p><p class="t" style="color:#fff">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span><span class="b o" style="color:#fff">Button</span></div>
         <div class="body"><p class="k" style="color:#E30613">Small line</p><p class="t" style="color:#023EA5">Section title</p><p class="chk"><i style="background:#EAF5FC;color:#023EA5">✓</i>Checklist item</p><span class="b" style="background:#E30613;color:#fff">Button</span></div>
-        <div class="cta" style="background:#51535A"><p class="t">Call to action</p><span class="b" style="background:#E30613;color:#fff">Button</span></div>
+        <div class="cta" style="background:#50535A"><p class="t">Call to action</p><span class="b" style="background:#E30613;color:#fff">Button</span></div>
         <div class="ft"></div><div class="ft2"></div>
       </div>
-      <div class="mail alt"><div class="hero" style="background:#fff;border-bottom:1px solid #eee"><p class="k" style="color:#E30613">Welcome</p><p class="t" style="color:#51535A">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span></div></div>
+      <div class="mail alt"><div class="hero" style="background:#fff;border-bottom:1px solid #eee"><p class="k" style="color:#E30613">Welcome</p><p class="t" style="color:#50535A">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span></div></div>
       <p class="cap">White hero for welcome and events</p>
       <p class="hs">HubSpot: <b>Brand: Flen Health</b>, hero <b>grey</b> or <b>white</b></p>
     </section>
@@ -78,19 +79,18 @@ h1{font:700 34px/1.15 var(--ls-font,system-ui);margin:0 0 8px}
     <section class="col">
       <h2>Flaminal</h2>
       <div class="sw">
-        <div><i style="background:#12239E"></i>Blue<br>#12239E</div>
-        <div><i style="background:#40BAEC"></i>Light blue<br>#40BAEC</div>
-        <div><i style="background:#FFD200"></i>Forte<br>#FFD200</div>
-        <div><i style="background:#E30613"></i>Red<br>#E30613</div>
+        <div><i style="background:#003DA6"></i>Blue<br>#003DA6</div>
+        <div><i style="background:#009FE3"></i>Light blue<br>#009FE3</div>
+        <div><i style="background:#FBBA00"></i>Yellow<br>#FBBA00</div>
       </div>
       <div class="mail">
-        <div class="mhd"><span class="wm"><b style="color:#12239E">Flaminal<sup>®</sup></b><small>by Flen Health</small></span></div><div class="spec"></div>
-        <div class="hero" style="background:#12239E"><p class="k" style="color:#40BAEC">Flaminal Hydro</p><p class="t" style="color:#fff">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span><span class="b o" style="color:#fff">Button</span></div>
-        <div class="body"><p class="k" style="color:#12239E">Small line</p><p class="t" style="color:#023EA5">Section title</p><p class="chk"><i style="background:#EAF5FC;color:#023EA5">✓</i>Checklist item</p><span class="b" style="background:#E30613;color:#fff">Button</span></div>
-        <div class="cta" style="background:#12239E"><p class="t">Call to action</p><span class="b" style="background:#E30613;color:#fff">Button</span></div>
+        <div class="mhd"><span class="wm"><b style="color:#003DA6">Flaminal<sup>®</sup></b><small>by Flen Health</small></span></div><div class="spec"></div>
+        <div class="hero" style="background:#003DA6"><p class="k" style="color:#009FE3">Flaminal Hydro</p><p class="t" style="color:#fff">Title of the email</p><span class="b" style="background:#FBBA00;color:#003DA6">Button</span><span class="b o" style="color:#fff">Button</span></div>
+        <div class="body"><p class="k" style="color:#003DA6">Small line</p><p class="t" style="color:#003DA6">Section title</p><p class="chk"><i style="background:#EAF5FC;color:#003DA6">✓</i>Checklist item</p><span class="b" style="background:#003DA6;color:#fff">Button</span></div>
+        <div class="cta" style="background:#003DA6"><p class="t">Call to action</p><span class="b" style="background:#FBBA00;color:#003DA6">Button</span></div>
         <div class="ft"></div><div class="ft2"></div>
       </div>
-      <div class="mail alt"><div class="hero" style="background:#FFD200"><p class="k" style="color:#12239E">Flaminal Forte</p><p class="t" style="color:#12239E">Title of the email</p><span class="b" style="background:#E30613;color:#fff">Button</span></div></div>
+      <div class="mail alt"><div class="hero" style="background:#FBBA00"><p class="k" style="color:#003DA6">Flaminal Forte</p><p class="t" style="color:#003DA6">Title of the email</p><span class="b" style="background:#003DA6;color:#fff">Button</span></div></div>
       <p class="cap">Forte hero, only for Forte news</p>
       <p class="hs">HubSpot: <b>Brand: Flaminal</b>, hero <b>Hydro</b> or <b>Forte</b></p>
     </section>
@@ -98,25 +98,41 @@ h1{font:700 34px/1.15 var(--ls-font,system-ui);margin:0 0 8px}
     <section class="col">
       <h2>Flamigel</h2>
       <div class="sw">
-        <div><i style="background:#001689"></i>Navy<br>#001689</div>
-        <div><i style="background:#FFC600"></i>Yellow<br>#FFC600</div>
-        <div><i style="background:#ECF0F5"></i>Light<br>#ECF0F5</div>
-        <div><i style="background:#FFFFFF"></i>White<br>#FFFFFF</div>
+        <div><i style="background:#0500B8"></i>Blue<br>#0500B8</div>
+        <div><i style="background:#FAFA02"></i>Yellow<br>#FAFA02</div>
+        <div><i style="background:#575961"></i>Grey<br>#575961</div>
       </div>
       <div class="mail">
-        <div class="mhd"><span class="wm"><b style="color:#001689">Flamigel<sup>®</sup></b><small>by Flen Health</small></span></div><div class="spec"></div>
-        <div class="hero" style="background:#ECF0F5"><p class="k"><span class="lbl" style="background:#FFC600;color:#001689">Your free guide</span></p><p class="t" style="color:#001689">Title of the email</p><span class="b" style="background:#001689;color:#fff">Button</span><span class="b o" style="color:#001689">Button</span></div>
-        <div class="body"><p class="k"><span class="lbl" style="background:#FFC600;color:#001689">Small line</span></p><p class="t" style="color:#001689">Section title</p><p class="chk"><i style="background:#FFC600;color:#001689">✓</i>Checklist item</p><span class="b" style="background:#001689;color:#fff">Button</span></div>
-        <div class="cta" style="background:#001689"><p class="t">Call to action</p><span class="b" style="background:#FFC600;color:#001689">Button</span></div>
+        <div class="mhd"><span class="wm"><b style="color:#0500B8">Flamigel<sup>®</sup></b><small>by Flen Health</small></span></div><div class="spec"></div>
+        <div class="hero" style="background:#ECF0F5"><p class="k"><span class="lbl" style="background:#FAFA02;color:#0500B8">Your free guide</span></p><p class="t" style="color:#0500B8">Title of the email</p><span class="b" style="background:#0500B8;color:#fff">Button</span><span class="b o" style="color:#0500B8">Button</span></div>
+        <div class="body"><p class="k"><span class="lbl" style="background:#FAFA02;color:#0500B8">Small line</span></p><p class="t" style="color:#0500B8">Section title</p><p class="chk"><i style="background:#FAFA02;color:#0500B8">✓</i>Checklist item</p><span class="b" style="background:#0500B8;color:#fff">Button</span></div>
+        <div class="cta" style="background:#0500B8"><p class="t">Call to action</p><span class="b" style="background:#FAFA02;color:#0500B8">Button</span></div>
         <div class="ft"></div><div class="ft2"></div>
       </div>
       <p class="hs">HubSpot: <b>Brand: Flamigel</b>, hero <b>Flamigel</b></p>
+    </section>
+
+    <section class="col">
+      <h2>Flamigel RT</h2>
+      <div class="sw">
+        <div><i style="background:#2A317D"></i>Navy<br>#2A317D</div>
+        <div><i style="background:#0197CE"></i>Blue<br>#0197CE</div>
+        <div><i style="background:#E75525"></i>Orange<br>#E75525</div>
+      </div>
+      <div class="mail">
+        <div class="mhd"><span class="wm"><b style="color:#2A317D">Flamigel<sup>®</sup> RT</b><small>by Flen Health</small></span></div><div class="spec"></div>
+        <div class="hero" style="background:#2A317D"><p class="k" style="color:#0197CE">Flamigel RT</p><p class="t" style="color:#fff">Title of the email</p><span class="b" style="background:#E75525;color:#fff">Button</span><span class="b o" style="color:#fff">Button</span></div>
+        <div class="body"><p class="k" style="color:#E75525">Small line</p><p class="t" style="color:#2A317D">Section title</p><p class="chk"><i style="background:#0197CE;color:#fff">✓</i>Checklist item</p><span class="b" style="background:#E75525;color:#fff">Button</span></div>
+        <div class="cta" style="background:#2A317D"><p class="t">Call to action</p><span class="b" style="background:#E75525;color:#fff">Button</span></div>
+        <div class="ft"></div><div class="ft2"></div>
+      </div>
+      <p class="hs">HubSpot: <b>Brand: Flamigel RT</b>, hero <b>Flamigel RT</b></p>
     </section>
   </div>
 
   <div class="same">
     <div><b>Every brand: spectrum bar</b><div class="bar"></div></div>
-    <div><b>Every brand: footer</b><div class="foot"><span style="background:#EAF5FC"></span><span style="background:#51535A"></span></div></div>
+    <div><b>Every brand: footer</b><div class="foot"><span style="background:#EAF5FC"></span><span style="background:#50535A"></span></div></div>
     <div><b>Every brand: font</b><span style="font:600 20px Montserrat,Arial;color:#0b0a0a">Montserrat SemiBold</span></div>
   </div>
 </div>

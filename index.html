@@ -9,7 +9,7 @@
 <style>
 /* ===================== Flen Health tokens (gedeeld door email en website) ===================== */
 :root{
-  --blue:#023EA5;--navy:#0B1F55;--ink:#1D2B4F;--red:#E30613;--sky:#0096DC;--yel:#FBB900;--org:#F39200;--pink:#E6007E;--teal:#0A8F96;--slate:#51535A;
+  --blue:#023EA5;--navy:#0B1F55;--ink:#1D2B4F;--red:#E30613;--sky:#0096DC;--yel:#FBB900;--org:#F39200;--pink:#E6007E;--teal:#0A8F96;--slate:#50535A;
   --grey:#EEF1F5;--line:#DCE2EB;--mut:#5A6785;--skyt:#EAF5FC;--yelt:#FFF6DC;
   --spectrum:linear-gradient(90deg,#023EA5 0%,#0096DC 24%,#FBB900 50%,#F39200 70%,#E6007E 100%);
   --mont:Montserrat,Arial,Helvetica,sans-serif;
@@ -60,19 +60,30 @@
 .t-sub{--a:var(--red);--hero:#fff;--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--blue)}
 .t-grey{--a:var(--red);--hero:var(--slate);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--red)}
 .t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red)}
-.t-hydro{--a:#12239E;--hero:#12239E;--hero-ink:#fff;--hero-t:#fff;--hero-k:#40BAEC}
-.t-forte{--a:#12239E;--hero:#FFD200;--hero-ink:#12239E;--hero-t:#12239E;--hero-k:#12239E}
-.t-gel{--a:#FFC600;--hero:#ECF0F5;--hero-ink:#515865;--hero-t:#001689;--hero-k:#001689;--blue:#001689}
-.t-gel .check li::before{background-color:#FFC600}
-.t-gel .k{display:inline-block;background:#FFC600;color:#001689;padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2}
-.t-gel .cta .box .k{background:none;padding:0;color:#FFC600;font-size:15px}
-.t-gel .btn{background:#001689;color:#fff}
-.t-gel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
+.t-hydro{--a:#003DA6;--hero:#003DA6;--hero-ink:#fff;--hero-t:#fff;--hero-k:#009FE3}
+.t-forte{--a:#003DA6;--hero:#FBBA00;--hero-ink:#003DA6;--hero-t:#003DA6;--hero-k:#003DA6}
+.t-gel{--a:#FAFA02;--hero:#ECF0F5;--hero-ink:#575961;--hero-t:#0500B8;--hero-k:#0500B8;--blue:#0500B8}
+.t-gel .check li::before{background-color:#FAFA02}
+.t-gel .k{display:inline-block;background:#FAFA02;color:#0500B8;padding:6px 12px;border-radius:999px;font-size:13px;line-height:1.2}
+.t-gel .cta .box .k{background:none;padding:0;color:#FAFA02;font-size:15px}
+.t-gel .btn{background:#0500B8;color:#fff}
+.t-gel .btn.sec{background:transparent;color:#0500B8;box-shadow:inset 0 0 0 2px #0500B8}
 .t-grey .cta .box,.t-white .cta .box{background:var(--slate)}.t-grey .cta .box .k,.t-white .cta .box .k{color:#fff}.t-grey .cta .box .p,.t-white .cta .box .p{color:#E4E5E8}
-.t-hydro .cta .box,.t-forte .cta .box{background:#12239E}.t-hydro .cta .box .k,.t-forte .cta .box .k{color:#40BAEC}
-.t-gel .cta .box{background:#001689}.t-gel .cta .box .k{color:#FFC600}
-.t-gel .cta .box .btn:not(.sec){background:#FFC600;color:#001689}
-.t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#001689}
+.t-hydro .cta .box,.t-forte .cta .box{background:#003DA6}.t-hydro .cta .box .k,.t-forte .cta .box .k{color:#009FE3}
+.t-gel .cta .box{background:#0500B8}.t-gel .cta .box .k{color:#FAFA02}
+.t-gel .cta .box .btn:not(.sec){background:#FAFA02;color:#0500B8}
+.t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#0500B8}
+.t-hydro,.t-forte{--blue:#003DA6}
+.t-hydro .btn,.t-forte .btn{background:#003DA6;color:#fff}
+.t-hydro .hero .btn:not(.sec),.t-hydro .cta .box .btn:not(.sec),.t-forte .cta .box .btn:not(.sec){background:#FBBA00;color:#003DA6}
+.t-hydro .hero .btn:not(.sec) svg rect,.t-hydro .hero .btn:not(.sec) svg circle,.t-hydro .cta .box .btn:not(.sec) svg rect,.t-hydro .cta .box .btn:not(.sec) svg circle,.t-forte .cta .box .btn:not(.sec) svg rect,.t-forte .cta .box .btn:not(.sec) svg circle{fill:#003DA6}
+.t-hydro .hero .btn:not(.sec) svg path[fill],.t-hydro .cta .box .btn:not(.sec) svg path[fill],.t-forte .cta .box .btn:not(.sec) svg path[fill]{fill:#FBBA00}
+.t-hydro .btn.sec,.t-forte .btn.sec{color:#003DA6;box-shadow:inset 0 0 0 2px #003DA6}
+.t-rt{--a:#E75525;--hero:#2A317D;--hero-ink:#fff;--hero-t:#fff;--hero-k:#0197CE;--blue:#2A317D}
+.t-rt .btn{background:#E75525;color:#fff}
+.t-rt .btn.sec{background:#fff;color:#2A317D;box-shadow:inset 0 0 0 2px #2A317D}
+.t-rt .check li::before{background:#0197CE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.t-rt .cta .box{background:#2A317D}.t-rt .cta .box .k{color:#0197CE}.t-rt .cta .box .p{color:#DADCEB}
 .t-white .hero{box-shadow:inset 0 -1px 0 #fff}
 .t-evt{--a:#B98600;--hero:var(--yel);--hero-ink:var(--navy);--hero-t:var(--navy);--hero-k:var(--navy)}
 .t-edu{--a:var(--teal);--hero:var(--teal);--hero-ink:#fff;--hero-t:#fff;--hero-k:#BFEDEA}
@@ -102,9 +113,9 @@
 .hero .cap{font:500 12px/1.45 var(--mont);margin:22px 0 0;color:var(--hero-ink)}
 .hero .cap b{display:block;font-weight:700;color:var(--hero-t)}
 @container (max-width:480px){.hero .sp .txt{padding:30px 20px 10px}.hero .sp .img{width:70%;margin:0 0 0 auto}}
-.t-news .hero .btn.sec,.t-edu .hero .btn.sec,.t-grey .hero .btn.sec,.t-hydro .hero .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
-.t-grey .hero .btn.sec svg rect,.t-hydro .hero .btn.sec svg rect,.t-grey .hero .btn.sec svg circle,.t-hydro .hero .btn.sec svg circle{fill:#fff}.t-grey .hero .btn.sec svg path[fill],.t-hydro .hero .btn.sec svg path[fill]{fill:#E30613}
-.t-forte .hero .btn.sec{background:transparent;color:#12239E;box-shadow:inset 0 0 0 2px #12239E}
+.t-news .hero .btn.sec,.t-edu .hero .btn.sec,.t-grey .hero .btn.sec,.t-hydro .hero .btn.sec,.t-rt .hero .btn.sec{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.t-grey .hero .btn.sec svg rect,.t-hydro .hero .btn.sec svg rect,.t-rt .hero .btn.sec svg rect,.t-grey .hero .btn.sec svg circle,.t-hydro .hero .btn.sec svg circle,.t-rt .hero .btn.sec svg circle{fill:#fff}.t-hydro .hero .btn.sec svg path[fill]{fill:#003DA6!important}.t-rt .hero .btn.sec svg path[fill]{fill:#2A317D!important}.t-grey .hero .btn.sec svg path[fill],.t-hydro .hero .btn.sec svg path[fill]{fill:#E30613}
+.t-forte .hero .btn.sec{background:transparent;color:#003DA6;box-shadow:inset 0 0 0 2px #003DA6}
 .t-white .hero .btn.sec{color:var(--slate);box-shadow:inset 0 0 0 2px var(--slate)}
 .t-evt .hero .btn.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
 .diag{height:44px;background:linear-gradient(to bottom right,var(--hero) 49.6%,#fff 50%)}
@@ -276,16 +287,24 @@
 .lp-foot{background:var(--navy);color:#C5CFE4;padding:28px 56px;font:400 14px/1.6 var(--mont);display:flex;align-items:center;gap:30px}
 .lp-foot img{height:30px}
 /* landing pages per brand */
-.web .lp-foot{background:#51535A;color:#E4E5E8}
-.web.b-flen{--blue:#51535A;--navy:#51535A;--sky:#E30613;--skyt:#F4F4F5;--org:#E30613;--yelt:#F4F4F5}
-.web.b-flaminal{--blue:#12239E;--navy:#12239E;--sky:#0096DC;--skyt:#EAF5FC;--org:#0096DC;--yelt:#EAF5FC}
-.web.b-flamigel{--blue:#001689;--navy:#001689;--sky:#001689;--skyt:#ECF0F5;--org:#001689;--yelt:#FFF3C4}
-.web.b-flamigel .btn{background:#001689}
-.web.b-flamigel .btn.sec{background:transparent;color:#001689;box-shadow:inset 0 0 0 2px #001689}
-.web.b-flamigel .wband .btn,.web.b-flamigel .lp-f .btn{background:#FFC600;color:#001689}
-.web.b-flamigel .wband .btn svg rect,.web.b-flamigel .wband .btn svg circle{fill:#001689}
-.web.b-flamigel .check li::before{background-color:#FFC600}
-.web.b-flamigel .k{display:inline-block;background:#FFC600;color:#001689!important;padding:6px 12px;border-radius:999px;font-size:13px}
+.web .lp-foot{background:#50535A;color:#E4E5E8}
+.web.b-flen{--blue:#50535A;--navy:#50535A;--sky:#E30613;--skyt:#F4F4F5;--org:#E30613;--yelt:#F4F4F5}
+.web.b-flaminal{--blue:#003DA6;--navy:#003DA6;--sky:#009FE3;--skyt:#EAF5FC;--org:#009FE3;--yelt:#EAF5FC}
+.web.b-flaminal .btn{background:#003DA6}
+.web.b-flaminal .btn.sec{background:transparent;color:#003DA6;box-shadow:inset 0 0 0 2px #003DA6}
+.web.b-flaminal .wband .btn,.web.b-flaminal .lp-f .btn{background:#FBBA00;color:#003DA6}
+.web.b-flaminal .wband .btn svg rect,.web.b-flaminal .wband .btn svg circle{fill:#003DA6}
+.web.b-flamigelrt{--blue:#2A317D;--navy:#2A317D;--sky:#0197CE;--skyt:#EAF6FB;--org:#E75525;--yelt:#EAF6FB}
+.web.b-flamigelrt .btn{background:#E75525}
+.web.b-flamigelrt .btn.sec{background:transparent;color:#2A317D;box-shadow:inset 0 0 0 2px #2A317D}
+.web.b-flamigelrt .k{color:#E75525!important}
+.web.b-flamigel{--blue:#0500B8;--navy:#0500B8;--sky:#0500B8;--skyt:#ECF0F5;--org:#0500B8;--yelt:#FFF3C4}
+.web.b-flamigel .btn{background:#0500B8}
+.web.b-flamigel .btn.sec{background:transparent;color:#0500B8;box-shadow:inset 0 0 0 2px #0500B8}
+.web.b-flamigel .wband .btn,.web.b-flamigel .lp-f .btn{background:#FAFA02;color:#0500B8}
+.web.b-flamigel .wband .btn svg rect,.web.b-flamigel .wband .btn svg circle{fill:#0500B8}
+.web.b-flamigel .check li::before{background-color:#FAFA02}
+.web.b-flamigel .k{display:inline-block;background:#FAFA02;color:#0500B8!important;padding:6px 12px;border-radius:999px;font-size:13px}
 .web .lp-n .wm{margin-left:0}.web .wm{display:flex;flex-direction:column;line-height:1}.web .wm b{font:700 30px/1 var(--mont);letter-spacing:-.01em}.web .wm sup{font-size:12px;vertical-align:14px}.web .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}.lp-foot span:last-child{margin-left:auto}
 @container (max-width:600px){
   .lp-n{padding:16px 20px}.lp-n img{height:30px}.lp-n span{font-size:13px}
@@ -452,7 +471,7 @@
 .em-menu a:hover{background:#f5f5f5}.em-menu a[aria-current=page]{background:#f5f5f5;font-weight:600}
 .em-menu a i{width:9px;height:9px;border-radius:50%;display:block}
 .lsb-nav a[href="#news"]::before,.lsb-nav a[href="#onb"]::before,.lsb-nav a[href="#sub"]::before,.lsb-nav a[href="#evt"]::before,.lsb-nav a[href="#dl"]::before,.lsb-nav a[href="#web"]::before{content:"";width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
-.lsb-nav a[href="#news"]::before{background:#51535A}.lsb-nav a[href="#onb"]::before{background:#E30613}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before{background:#0096DC}.lsb-nav a[href="#dl"]::before{background:#FFC600}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
+.lsb-nav a[href="#news"]::before{background:#50535A}.lsb-nav a[href="#onb"]::before{background:#E30613}.lsb-nav a[href="#sub"]::before{background:#E30613}.lsb-nav a[href="#evt"]::before{background:#0096DC}.lsb-nav a[href="#dl"]::before{background:#FAFA02}.lsb-nav a[href="#edu"]::before{background:#0A8F96}.lsb-nav a[href="#web"]::before{background:var(--spectrum)}
 </style>
 <link rel="stylesheet" href="ls-ui.css">
 </head>
@@ -495,10 +514,12 @@ const pic = (src, ratio, pos, fit) => fit
   : `<div class="ph" style="aspect-ratio:${RATIO[ratio || '16:9']};background-image:url(${IMG + src});background-position:${pos || 'center'}"></div>`;
 const texts = (o, tag) => `${o.k ? `<p class="k">${o.k}</p>` : ''}${o.t ? `<${tag === 'h1' ? 'h1 class="h1"' : 'h2 class="h2"'}>${o.t}</${tag === 'h1' ? 'h1' : 'h2'}>` : ''}${ps(o.p)}${o.accent ? `<p class="accent">${o.accent}</p>` : ''}${btns(o.b)}`;
 
-const BRANDS = { flen: 'Flen Health', flaminal: 'Flaminal', flamigel: 'Flamigel' };
+const BRANDS = { flen: 'Flen Health', flaminal: 'Flaminal', flamigel: 'Flamigel', flamigelrt: 'Flamigel RT' };
+const WMC = { flaminal: '#003DA6', flamigel: '#0500B8', flamigelrt: '#2A317D' };
+const wmName = b => BRANDS[b].replace(/^(\w+)/, '$1<sup>®</sup>');
 const header = () => { const b = (typeof cur !== 'undefined' && cur.brand) || 'flen';
   const logo = b === 'flen' ? '<img src="assets/mail/flen-health-logo.png" alt="Flen Health">'
-    : `<span class="wm" style="--wm:${b === 'flamigel' ? '#001689' : '#12239E'}"><b>${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`;
+    : `<span class="wm" style="--wm:${WMC[b]}"><b>${wmName(b)}</b><small>by Flen Health</small></span>`;
   return m('Header', 'brand: ' + BRANDS[b], `<div class="hd">${logo}</div><div class="spec"></div>`, true); };
 
 /* 1. Hero: three versions. The colour follows the email type (newsletter, welcome, opt-in, event, education). */
@@ -567,7 +588,7 @@ const LINE = [
 
 /* ---------- content: types (= menu items) with versions ---------- */
 const T = {
-  news: { name: 'Newsletter', color: '#51535A', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
+  news: { name: 'Newsletter', color: '#50535A', why: 'Monthly newsletter for healthcare professionals: one main topic, a key figure, background, a download and videos.', versions: [
     { id: 'N1', name: 'Monthly newsletter', type: 'Based on the current newsletter', use: 'The fixed monthly format. A different theme every month (DFU, burns, AMR), the same structure.',
       line: ['Hero, photo on top', 'Image and text as key figure', 'Text, then Cards with 3 videos', 'Document', 'Products, whole range'],
       note: 'The blue panel below the photo replaces the text that is now inside the photo. The title stays readable and searchable, even when images are turned off.',
@@ -603,7 +624,7 @@ const T = {
         cta({ t: 'Places are limited', p: ['Pick your venue and reserve your seat in one minute.'], b: [{ t: 'Reserve my seat' }] })
       ] },
   ]},
-  dl: { name: 'Downloadable', color: '#FFC600', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
+  dl: { name: 'Downloadable', color: '#FAFA02', why: 'The email that delivers a guide, brochure or study after someone downloads it on a landing page. Sent at once by a workflow.', isNew: 1, versions: [
     { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. The guide and its download button come first, then what is inside, the product and the next step.',
       line: ['Hero, text and image: the cover and the download button', 'List, checklist: what is inside', 'Image and text: the product of the guide', 'Call to action: talk to a specialist', ''],
       mods: () => [
@@ -624,10 +645,10 @@ const T = {
 };
 
 /* ---------- module library (menu item "Modules") ---------- */
-const COLOURS = [['t-grey', 'Flen Health grey', '#51535A', 'grey', 'the Flen Health newsletter'], ['t-white', 'Flen Health white', '#FFFFFF', 'white', 'Flen Health welcome and events'], ['t-hydro', 'Flaminal Hydro', '#12239E', 'dark blue', 'Flaminal emails'], ['t-forte', 'Flaminal Forte', '#FFD200', 'yellow', 'Flaminal Forte news'], ['t-gel', 'Flamigel', '#ECF0F5', 'light, with navy and yellow', 'Flamigel emails']];
+const COLOURS = [['t-grey', 'Flen Health grey', '#50535A', 'grey', 'the Flen Health newsletter'], ['t-white', 'Flen Health white', '#FFFFFF', 'white', 'Flen Health welcome and events'], ['t-hydro', 'Flaminal Hydro', '#003DA6', 'dark blue', 'Flaminal emails'], ['t-forte', 'Flaminal Forte', '#FBBA00', 'yellow', 'Flaminal Forte news'], ['t-gel', 'Flamigel', '#ECF0F5', 'light, with blue and yellow', 'Flamigel emails'], ['t-rt', 'Flamigel RT', '#2A317D', 'navy, with orange', 'Flamigel RT emails']];
 const LIB = [
-  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte or Flamigel.',
-    opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
+  { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte, Flamigel or Flamigel RT.',
+    opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel, Flamigel RT', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
     demo: [['t-white', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
            ['t-gel', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
            ['t-grey', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
@@ -644,14 +665,14 @@ const LIB = [
     demo: [['t-onb', cards({ cols: 3, ratio: '4:5', t: 'Speakers', items: [{ img: 'spk-astrid.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-andy.jpg', pos: 'center top', t: 'Name', s: 'Role' }, { img: 'spk-kristine.jpg', pos: 'center top', t: 'Name', s: 'Role' }] })],
            ['t-news', cards({ cols: 3, ratio: '4:3', t: 'Videos', items: [{ img: 'vida-3.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-1.jpg', t: 'Video title', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Video title', link: 'Watch' }] })]] },
   { n: 'List', what: 'Rows with an icon (date, place, time, contact), or a checklist.',
-    opts: ['Brand: Flen Health, Flaminal or Flamigel (Flamigel gets yellow checkmarks)', 'Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
+    opts: ['Brand: Flen Health, Flaminal, Flamigel or Flamigel RT (Flamigel gets yellow checkmarks)', 'Style: details or checklist', 'Per row: icon from a fixed set, label, value', 'Title and button group', 'Background: white, grey or light blue'],
     demo: [['t-onb', list({ rows: [['cal', 'Date', '<em>[date]</em>'], ['pin', 'Location', '<em>[city, venue]</em>']] })],
            ['t-sub', list({ check: [['Practical answers', 'for professionals'], ['Short videos', 'big knowledge, small bites']] })]] },
   { n: 'Document', what: 'Any file or resource: a brochure, a study, slides, a welcome pack. The cover is built from type and title, or use your own cover image.',
     opts: ['Cover: built from type and title, or own image', 'Link or file', 'What is inside: 0 to 5 lines', 'Button group (text free, for example Download, Read, Watch)', 'Background: grey, white or light blue'],
     demo: [['t-news', download({ t: 'Title', doc: ['Case report', 'Title of the document'], list: ['1 clinical study', '1 case report'] })]] },
   { n: 'Call to action', what: 'The ask, in a box in the brand colour: register, sign up, contact, buy. With a photo when a person invites.',
-    opts: ['Brand: Flen Health, Flaminal or Flamigel', 'With or without photo', 'Small line, title, text', 'Button group'],
+    opts: ['Brand: Flen Health, Flaminal, Flamigel or Flamigel RT', 'With or without photo', 'Small line, title, text', 'Button group'],
     demo: [['t-onb', cta({ photo: 'spk-astrid.jpg', t: 'Questions?', p: ['Our team is happy to help.'], b: [{ t: 'Contact us' }, { t: 'Call us' }] })]] },
   { n: 'Products', what: 'One to five products from the range, in any order. For the whole range, a launch or a single product.',
     opts: ['Pick products: Flamirins, Flaminal, Flamigel, Flamigel RT, extra calm', 'Title', 'Spectrum bar: on or off', 'Button group', 'Background: white, grey or light blue'],
@@ -791,15 +812,15 @@ function contactPage(mob) {
 /* ---------- weergave ---------- */
 let cur = { t: 'overview', v: 0, vp: 'd', mods: false, ty: 'c', brand: 'flen' };
 const $ = s => document.querySelector(s);
-const brandWeb = h => { const b = cur.brand || 'flen'; h = h.replace('class="web', 'class="web b-' + b + ' '); return b === 'flen' ? h : h.replace('<img src="assets/mail/flen-health-logo.png" alt="Flen Health">', `<span class="wm"><b style="color:var(--blue)">${BRANDS[b]}<sup>®</sup></b><small>by Flen Health</small></span>`); };
+const brandWeb = h => { const b = cur.brand || 'flen'; h = h.replace('class="web', 'class="web b-' + b + ' '); return b === 'flen' ? h : h.replace('<img src="assets/mail/flen-health-logo.png" alt="Flen Health">', `<span class="wm"><b style="color:var(--blue)">${wmName(b)}</b><small>by Flen Health</small></span>`); };
 const renderV = (v, mob) => v.web === 4 ? brandWeb(contactPage(mob)) : v.web === 3 ? brandWeb(eventPage(mob)) : v.web === 2 ? brandWeb(landing(mob)) : v.web ? website(mob) : mail(themeOf(v), v.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
 const groupOf = v => Object.keys(T).find(k => T[k].versions.includes(v));
-const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flamigel' ? 't-gel' : ({ news: 't-grey', onb: 't-white', evt: 't-white', dl: 't-white' })[groupOf(v)];
+const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flamigel' ? 't-gel' : cur.brand === 'flamigelrt' ? 't-rt' : ({ news: 't-grey', onb: 't-white', evt: 't-white', dl: 't-white' })[groupOf(v)];
 
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#E30613', 'Red', 'buttons and accents'], ['#51535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#12239E', 'Flaminal blue', 'Flaminal Hydro'], ['#FFD200', 'Flaminal yellow', 'Flaminal Forte'], ['#001689', 'Flamigel navy', 'Flamigel titles, buttons, CTA'], ['#FFC600', 'Flamigel yellow', 'Flamigel accents']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#E30613', 'Red', 'Flen Health buttons'], ['#50535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#003DA6', 'Flaminal blue', 'Flaminal hero, buttons'], ['#FBBA00', 'Flaminal yellow', 'Flaminal Forte, hero buttons'], ['#0500B8', 'Flamigel blue', 'Flamigel titles, buttons, CTA'], ['#FAFA02', 'Flamigel yellow', 'Flamigel accents'], ['#2A317D', 'Flamigel RT navy', 'Flamigel RT hero, CTA'], ['#E75525', 'Flamigel RT orange', 'Flamigel RT buttons']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
@@ -815,7 +836,7 @@ function overview() {
 
 const fitMini = () => { const f = () => document.querySelectorAll('.mini, .demo').forEach(mi => { const c = mi.firstElementChild, w = c.firstElementChild.offsetWidth || 600; c.style.width = w + 'px'; c.style.transform = `scale(${mi.clientWidth / w})`; if (mi.classList.contains('demo')) mi.style.height = (c.firstElementChild.offsetHeight * mi.clientWidth / w) + 'px'; }); f(); requestAnimationFrame(f); setTimeout(f, 400); };
 
-const LIBBRANDS = [['flen', 'Flen Health'], ['hydro', 'Flaminal Hydro'], ['forte', 'Flaminal Forte'], ['gel', 'Flamigel']];
+const LIBBRANDS = [['flen', 'Flen Health'], ['hydro', 'Flaminal Hydro'], ['forte', 'Flaminal Forte'], ['gel', 'Flamigel'], ['rt', 'Flamigel RT']];
 const libTheme = (t, i) => { const b = (cur.lb || {})[i] || 'flen'; return b === 'flen' ? (['t-news', 't-grey'].includes(t) ? 't-grey' : 't-white') : 't-' + b; };
 /* feedback: say which brand a comment was given on */
 window.fbContext = t => {
