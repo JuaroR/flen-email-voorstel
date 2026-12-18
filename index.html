@@ -302,7 +302,7 @@
 .lp-foot img{height:30px}
 /* landing pages per brand */
 .web .lp-foot{background:#50535A;color:#E4E5E8}
-.web.b-flen{--blue:#50535A;--navy:#50535A;--sky:#E30613;--skyt:#F4F4F5;--org:#E30613;--yelt:#F4F4F5}
+.web.b-flen{--ink:#3A3C41;--mut:#6E7178;--grey:#F2F2F3;--line:#E2E3E5;--blue:#50535A;--navy:#50535A;--sky:#E30613;--skyt:#F4F4F5;--org:#E30613;--yelt:#F4F4F5}
 .web.b-flaminal{--blue:#003DA6;--navy:#003DA6;--sky:#009FE3;--skyt:#EAF5FC;--org:#009FE3;--yelt:#EAF5FC}
 .web.b-flaminal .btn{background:#003DA6}
 .web.b-flaminal .btn.sec{background:transparent;color:#003DA6;box-shadow:inset 0 0 0 2px #003DA6}
@@ -390,7 +390,6 @@
 .ct-team p{margin:16px 6px 0;font:400 15px/1.5 var(--mont);color:var(--ink)}.ct-team b{display:block;font:var(--hw) 17px/1.3 var(--mont);color:var(--blue);margin-bottom:2px}
 .ct-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px;counter-reset:st}
 .ct-steps>div{border-top:4px solid var(--sky);padding-top:20px}
-.ct-steps>div:nth-child(2){border-color:var(--yel)}.ct-steps>div:nth-child(3){border-color:var(--pink)}
 .ct-steps .n{font:var(--hw) 40px/1 var(--mont);color:var(--blue);margin-bottom:14px}
 .ct-steps .h3{font-size:20px}
 .ct-map{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -713,7 +712,7 @@ function website(mob) {
   <div class="wstat"><div><b>100%</b><span>contouring to the wound bed with Flaminal®*</span></div><div><b>25+</b><span>countries where professionals use our products</span></div><div><b>0</b><span>contribution to antimicrobial resistance</span></div></div>
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
-  <div class="wsec" style="background:var(--grey)"><p class="k" style="color:var(--teal)">Education</p><h2 class="h2">Big knowledge, small bites.</h2>
+  <div class="wsec" style="background:var(--grey)"><p class="k" style="color:var(--sky)">Education</p><h2 class="h2">Big knowledge, small bites.</h2>
     <div class="wedu">${[['ph-dfu.jpg', 'Video', 'How to manage dead space in diabetic foot ulcers'], ['ph-care.jpg', 'Webinar', 'Supported self-care in wound management'], ['cov', 'Case reports', 'Real cases, documented step by step']].map(c => `<div>${c[0] === 'cov' ? `<div class="wcov">${cover(['Case report', 'Partial thickness burn in a paediatric patient'])}</div>` : `<div class="ph" style="background-image:url(${IMG + c[0]})"></div>`}<p class="k cl" style="color:var(--sky)">${c[1]}</p><h3 class="h3">${c[2]}</h3></div>`).join('')}</div></div>
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Not your usual newsletter</p><h2 class="h2">What’s new every month, straight to your inbox.</h2></div><a class="btn" href="#">Keep me informed</a></div>
@@ -748,7 +747,7 @@ function landing(mob) {
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Free download</p><h2 class="h2">Keep this guide in your first-aid kit.</h2></div><a class="btn" href="#">Get the guide</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -781,7 +780,7 @@ function eventPage(mob) {
     <div class="ev-spk">${[['spk-astrid.jpg', 'Astrid Fremau', 'Head of Medical, Flen Health'], ['spk-andy.jpg', T('[speaker]'), T('[role, organisation]')], ['spk-kristine.jpg', T('[speaker]'), T('[role, organisation]')]].map(p => `<div><div class="ph" style="background-image:url(${IMG + p[0]})"></div><h3 class="h3">${p[1]}</h3><small>${p[2]}</small></div>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Places are limited</p><h2 class="h2">Join us at a Flen Health Roadshow.</h2></div><a class="btn" href="#">Reserve my seat</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -823,13 +822,13 @@ function contactPage(mob) {
   </div>
   <div class="wsec"><p class="k" style="color:var(--sky)">How it works</p><h2 class="h2">From your question to the right product.</h2>
     <div class="ct-steps">${[['1', 'Tell us about you', 'Fill in the form. It takes about a minute.'], ['2', 'We find your regional specialist', 'Your country and postal code bring your question to the right specialist.'], ['3', 'Talk, try, order', 'Your specialist calls or emails you, and arranges a visit, a demonstration or an order.']].map(c => `<div><p class="n">${c[0]}</p><h3 class="h3">${c[1]}</h3><p class="p">${c[2]}</p></div>`).join('')}</div></div>
-  <div class="wsec" style="background:var(--grey)"><div class="ct-map"><div><p class="k" style="color:var(--teal)">Regional specialists</p><h2 class="h2">An office or partner in more than 40 countries.</h2><p class="p">Flen Health works with its own offices and with trusted distribution partners. Whichever it is in your country, you get one specialist who knows your region.</p></div>
+  <div class="wsec" style="background:var(--grey)"><div class="ct-map"><div><p class="k" style="color:var(--sky)">Regional specialists</p><h2 class="h2">An office or partner in more than 40 countries.</h2><p class="p">Flen Health works with its own offices and with trusted distribution partners. Whichever it is in your country, you get one specialist who knows your region.</p></div>
     <ul>${['Belgium', 'Netherlands', 'France', 'Germany', 'United Kingdom', 'Ireland', 'Spain', 'Portugal', 'Italy', 'Poland', 'Switzerland', 'USA', 'Australia', 'South Africa'].map(c => `<li>${c}</li>`).join('')}<li class="more">and more</li></ul></div></div>
   <div class="wsec"><p class="k" style="color:var(--sky)">The Flamicare range</p><h2 class="h2">Clean. Heal. Repair. Soothe.</h2>
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">One minute</p><h2 class="h2">Your regional specialist is one form away.</h2></div><a class="btn" href="#">Contact me</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt=""><span>Flen Health</span><span><a href="#" class="li-l" style="color:#C5CFE4">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:#C5CFE4">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
