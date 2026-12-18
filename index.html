@@ -675,7 +675,7 @@ const LIB = [
   { n: 'Hero', what: 'The top of every email. Pick one of three versions. The colour follows the brand: Flen Health grey or white, Flaminal Hydro, Flaminal Forte, Flamigel or Flamigel RT.',
     opts: ['Brand colour: Flen Health grey or white, Flaminal Hydro or Forte, Flamigel, Flamigel RT', 'Version: photo on top, text and image, text only', 'Small line above the title, title, short text', 'Start the title with the first name', 'Button group: 1 or 2 buttons', 'Image ratio: 16:9, 3:2, 4:3, 1:1, 4:5, or Fit for cut-outs', 'Text alignment: left or centred'],
     demo: [['t-white', hero({ v: 'photo', img: 'ph-lab.jpg', k: 'Photo on top', t: 'A title on the colour panel', b: [{ t: 'Button one' }, { t: 'Button two' }] })],
-           ['t-gel', hero({ v: 'split', img: 'portret-astrid.jpg', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
+           ['t-gel', hero({ v: 'split', color: 'white', img: 'astrid-cutout.png', fit: 1, k: 'Text and image', t: 'Hi Sijo!', p: ['A short sentence next to a portrait.'], b: [{ t: 'Button one' }] })],
            ['t-grey', hero({ v: 'text', k: 'Text only', t: 'A title without a photo', p: ['Optional product image below.'], b: [{ t: 'Button one' }, { t: 'Button two' }] })]] },
   { n: 'Text', what: 'Title and paragraphs. Use it for an introduction, a summary or a short list.',
     opts: ['Small line above, title, text', 'Red closing line', 'Button group', 'Alignment: left or centred', 'Background: white, grey or light blue'],
