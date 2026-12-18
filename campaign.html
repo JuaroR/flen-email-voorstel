@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flen Health campaign preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* Viewer chrome only. The design itself (styles and modules) is loaded from index.html. */
+body{margin:0;background:#EEF0F3;font-family:Montserrat,sans-serif;color:#3A3C41}
+.cv-top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #E2E3E5;padding:14px 24px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+.cv-top h1{font:600 17px/1.2 Montserrat,sans-serif;margin:0}
+.cv-top h1 small{display:block;font-weight:400;font-size:13px;color:#6E7178;margin-top:3px}
+.cv-tabs,.cv-seg{display:flex;flex-wrap:wrap;gap:6px}
+.cv-tabs button,.cv-seg button{font:500 13px/1 Montserrat,sans-serif;border:1px solid #D5D7DB;background:#fff;color:#3A3C41;border-radius:999px;padding:9px 14px;cursor:pointer}
+.cv-tabs button[aria-pressed=true],.cv-seg button[aria-pressed=true]{background:#3A3C41;border-color:#3A3C41;color:#fff}
+.cv-top label{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.cv-right{margin-left:auto;display:flex;gap:16px;align-items:center}
+.cv-info{max-width:1280px;margin:20px auto 0;padding:0 24px;font-size:14px;line-height:1.5;color:#50535A}
+.cv-info b{color:#3A3C41}
+.cv-stage{padding:20px 24px 60px}
+.cv-stage .frame{display:flex;justify-content:center}
+.cv-stage .webwrap{max-width:1280px;margin:0 auto}
+.cv-err{max-width:720px;margin:60px auto;background:#fff;padding:24px;border-radius:12px;font-size:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="cv-top" id="top"></div>
+<div class="cv-info" id="info"></div>
+<div class="cv-stage" id="stage"></div>
+<script>
+/*
+  Campaign preview.
+  Open campaign.html?c=<name> to show campaigns/<name>.js.
+  The styles and the module functions (hero, text, imgtext, cards, list, download, cta, products,
+  mail, landing, eventPage, contactPage, brandWeb, ...) are taken from index.html at load time,
+  so a campaign always uses the current design. Do not copy styles into a campaign file.
+*/
+var cur = { brand: 'flen' };
+const qs = new URLSearchParams(location.search);
+const NAME = (qs.get('c') || '').replace(/[^\w-]/g, '');
+const state = { tab: 0, vp: 'd', mods: false };
+const fail = msg => { document.getElementById('stage').innerHTML = `<div class="cv-err">${msg}</div>`; };
+
+async function boot() {
+  if (!NAME) return fail('Add the campaign to the address, for example <b>campaign.html?c=example-flaminal-webinar</b>. Campaign files live in the folder <b>campaigns/</b>.');
+  const src = await (await fetch('index.html', { cache: 'no-store' })).text();
+  const css = src.slice(src.indexOf('<style>') + 7, src.indexOf('</style>'));
+  const a = src.indexOf('const I = {'), b = src.indexOf('/* ---------- weergave ---------- */');
+  if (a < 0 || b < 0) return fail('Could not read the design from index.html.');
+  const st = document.createElement('style'); st.textContent = css; document.head.prepend(st);
+  const sc = document.createElement('script'); sc.textContent = src.slice(a, b); document.body.appendChild(sc);
+  const cs = document.createElement('script'); cs.src = 'campaigns/' + NAME + '.js?v=' + Date.now();
+  cs.onload = () => { if (typeof CAMPAIGN === 'undefined') return fail('The file campaigns/' + NAME + '.js does not define CAMPAIGN.'); cur.brand = CAMPAIGN.brand || 'flen'; draw(); };
+  cs.onerror = () => fail('Campaign not found: <b>campaigns/' + NAME + '.js</b>');
+  document.body.appendChild(cs);
+}
+
+/* email colour theme per brand; an email can set its own theme (t-grey, t-white, t-hydro, t-forte, t-gel, t-rt) */
+const themeFor = e => e.theme || ({ flaminal: 't-hydro', flamigel: 't-gel', flamigelrt: 't-rt' })[cur.brand] || 't-white';
+const brandWeb = h => { const b = cur.brand || 'flen'; h = h.replace('class="web', 'class="web b-' + b + ' '); return b === 'flen' ? h : h.replace('<img src="assets/mail/flen-health-logo.png" alt="Flen Health">', `<span class="wm"><b style="color:var(--blue)">${wmName(b)}</b><small>by Flen Health</small></span>`); };
+const PAGES = { download: () => landing, event: () => eventPage, contact: () => contactPage };
+
+function items() { return [...(CAMPAIGN.emails || []).map(e => ({ kind: 'email', ...e })), ...(CAMPAIGN.pages || []).map(p => ({ kind: 'page', ...p }))]; }
+
+function draw() {
+  const list = items(), it = list[state.tab] || list[0], mob = state.vp === 'm';
+  document.title = CAMPAIGN.name + ' | Flen Health campaign preview';
+  document.getElementById('top').innerHTML = `<h1>${CAMPAIGN.name}<small>${BRANDS[cur.brand]}${CAMPAIGN.note ? ', ' + CAMPAIGN.note : ''}</small></h1>
+    <div class="cv-tabs">${list.map((x, i) => `<button data-tab="${i}" aria-pressed="${i === state.tab}">${x.kind === 'email' ? 'Email' : 'Page'}: ${x.name}</button>`).join('')}</div>
+    <div class="cv-right">${it.kind === 'email' ? `<label><input type="checkbox" id="mods" ${state.mods ? 'checked' : ''}>Module names</label>` : ''}
+    <div class="cv-seg"><button data-vp="d" aria-pressed="${!mob}">Desktop</button><button data-vp="m" aria-pressed="${mob}">Mobile</button></div></div>`;
+  document.getElementById('info').innerHTML = it.kind === 'email'
+    ? `${it.subject ? `<b>Subject</b> ${it.subject}` : ''}${it.preview ? `<br><b>Preview text</b> ${it.preview}` : ''}${it.send ? `<br><b>Send</b> ${it.send}` : ''}`
+    : `${it.url ? `<b>URL</b> ${it.url}` : ''}${it.form ? `<br><b>Form</b> ${it.form}` : ''}`;
+  let html;
+  if (it.kind === 'email') html = mail(themeFor(it), it.mods()).replace('class="mail ', 'class="mail ' + (mob ? 'm ' : ''));
+  else html = `<div class="webwrap" id="ww">${brandWeb((it.html || PAGES[it.base]())(mob))}</div>`;
+  document.getElementById('stage').innerHTML = `<div class="frame ty-c${state.mods ? ' show-mods' : ''}">${html}</div>`;
+  fit();
+}
+
+function fit() {
+  const ww = document.getElementById('ww'); if (!ww) return;
+  const w = ww.firstElementChild, nat = w.classList.contains('m') ? 390 : 1280, s = Math.min(1, ww.clientWidth / nat);
+  w.style.width = nat + 'px'; w.style.transformOrigin = '0 0'; w.style.transform = `scale(${s})`; ww.style.height = (w.offsetHeight * s) + 'px';
+  if (w.classList.contains('m')) { ww.style.width = (nat * s) + 'px'; ww.style.margin = '0 auto'; }
+  w.querySelectorAll('img').forEach(i => { if (!i.complete) i.addEventListener('load', fit, { once: true }); });
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'), v = e.target.closest('[data-vp]');
+  if (t) { state.tab = +t.dataset.tab; draw(); scrollTo(0, 0); return; }
+  if (v) { state.vp = v.dataset.vp; draw(); return; }
+  if (e.target.closest('.mail a, .web a')) e.preventDefault();
+});
+document.addEventListener('change', e => { if (e.target.id === 'mods') { state.mods = e.target.checked; draw(); } });
+addEventListener('resize', fit);
+boot();
+</script>
+</body>
+</html>
