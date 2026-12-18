@@ -108,8 +108,8 @@
 .web.b-flaminal .lp-h{background:#009FE3}
 .web.b-flaminal .lp-t .h1,.web.b-flaminal .lp-t .p,.web.b-flaminal .lp-t .k,.web.b-flaminal .lp-t .check li,.web.b-flaminal .lp-t .check li b{color:#fff!important}
 .lp-au img.cut{width:100%;display:block}
-.wsec.au{padding-bottom:0}.wsec.au .lp-au{align-items:end}.wsec.au .lp-au>div:last-child{padding-bottom:72px}
-.lp-foot .li-l{display:inline-flex;align-items:center;gap:6px}.lp-foot .li-l svg{width:18px;height:18px}
+.wsec.au{padding-bottom:0;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 7cqw))}.wsec.au .lp-au{align-items:end}.wsec.au .lp-au>div:last-child{padding-bottom:96px}
+.lp-foot .li-l{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}.lp-foot .li-l svg{width:16px;height:16px;flex:0 0 16px}.lp-foot span:last-child{display:flex;align-items:center;gap:22px}.lp-foot span:last-child a{line-height:1.6}
 /* hero: three versions, colour from the email type */
 .hero{background:var(--hero);color:var(--hero-ink)}
 .hero .k{color:var(--hero-k)}
@@ -253,7 +253,7 @@
 .wcov{aspect-ratio:16/10;display:flex}.wcov .cov{flex:1;display:flex;flex-direction:column}.wcov .cb{flex:1}
 .wedu .cl{margin-top:16px}
 .wedu .h3{font-size:20px}
-.wband{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:56px;border-radius:0 0 80px 0;margin:0 56px 72px}
+.wband{background:var(--blue);color:#fff;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;padding:56px;border-radius:24px;margin:0 56px 72px}
 .wband .h2{color:#fff;margin:0}
 .wfoot{background:var(--navy);color:#C5CFE4;padding:44px 56px;font:400 14px/1.7 var(--mont);display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
 .wfoot b{color:#fff;display:block;margin-bottom:8px}
@@ -326,7 +326,7 @@
   .lp-in{grid-template-columns:1fr;gap:28px;margin-top:36px}.lp-in .gc{width:180px;margin-left:8px}.lp-in .gcimg{width:220px;margin:-20px 0 -20px -10px}
   .lp-f .in{padding:26px 20px 24px}.lp-f .two{grid-template-columns:1fr;gap:0}
   .lp-ch{grid-template-columns:1fr}
-  .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au img.cut{width:220px}.wsec.au .lp-au>div:last-child{padding-bottom:40px}.lp-au q{font-size:20px}
+  .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au img.cut{width:220px}.wsec.au .lp-au>div:last-child{padding-bottom:48px}.wsec.au{clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 10cqw))}.lp-au q{font-size:20px}
   .lp-foot{flex-direction:column;align-items:flex-start;gap:10px;padding:26px 20px}.lp-foot span:last-child{margin-left:0}
 }
 /* event landing page (H2) */
@@ -409,7 +409,7 @@
   .wstat{grid-template-columns:1fr}.wstat>div{padding:22px 20px;border-right:0;border-bottom:1px solid var(--line)}.wstat b{font-size:40px}
   .wprod{grid-template-columns:1fr 1fr;gap:12px}.wprod .lb span{font-size:15px}
   .wedu{grid-template-columns:1fr}
-  .wband{grid-template-columns:1fr;margin:0 20px 44px;padding:32px 22px;border-radius:0 0 44px 0}
+  .wband{grid-template-columns:1fr;margin:0 20px 44px;padding:32px 22px;border-radius:16px}
   .wfoot{grid-template-columns:1fr;padding:32px 20px}
 }
 
@@ -747,7 +747,7 @@ function landing(mob) {
   <div class="wsec" style="padding-bottom:0"></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Free download</p><h2 class="h2">Keep this guide in your first-aid kit.</h2></div><a class="btn" href="#">Get the guide</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a><a href="#" style="color:inherit">Privacy policy</a><a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -780,7 +780,7 @@ function eventPage(mob) {
     <div class="ev-spk">${[['spk-astrid.jpg', 'Astrid Fremau', 'Head of Medical, Flen Health'], ['spk-andy.jpg', T('[speaker]'), T('[role, organisation]')], ['spk-kristine.jpg', T('[speaker]'), T('[role, organisation]')]].map(p => `<div><div class="ph" style="background-image:url(${IMG + p[0]})"></div><h3 class="h3">${p[1]}</h3><small>${p[2]}</small></div>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">Places are limited</p><h2 class="h2">Join us at a Flen Health Roadshow.</h2></div><a class="btn" href="#">Reserve my seat</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a><a href="#" style="color:inherit">Privacy policy</a><a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
@@ -828,7 +828,7 @@ function contactPage(mob) {
     <div class="wprod">${[['Clean', 'Flamirins', 'pk-flamirins.jpg', '#023EA5'], ['Heal', 'Flaminal', 'pk-flaminal.jpg', '#0096DC'], ['Repair', 'Flamigel', 'pk-flamigel.jpg', '#FBB900'], ['Repair', 'Flamigel RT', 'pk-flamigel-rt.jpg', '#F39200'], ['Soothe', 'extra calm', 'pk-extracalm.jpg', '#E6007E']].map(p => `<a href="#"><img src="${IMG + p[2]}" alt=""><div class="bar" style="background:${p[3]}"></div><div class="lb"><b>${p[0]}</b><span>${p[1]}</span></div></a>`).join('')}</div></div>
   <div class="wband on-dark"><div><p class="k" style="color:#8FD3F4">One minute</p><h2 class="h2">Your regional specialist is one form away.</h2></div><a class="btn" href="#">Contact me</a></div>
   
-  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Privacy policy</a>&nbsp;&nbsp;&nbsp;<a href="#" style="color:inherit">Cookie settings</a></span></div>
+  <div class="lp-foot"><img src="assets/mail/flen-health-logo-wit.png" alt="Flen Health"><span><a href="#" class="li-l" style="color:inherit">${I.li}LinkedIn</a><a href="#" style="color:inherit">Privacy policy</a><a href="#" style="color:inherit">Cookie settings</a></span></div>
 </div>`;
 }
 
