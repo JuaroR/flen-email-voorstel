@@ -599,6 +599,17 @@ const T = {
         cards({ cols: 3, ratio: '4:3', t: 'Rheology in 30 sec', items: [{ img: 'vida-3.jpg', t: 'Not all antimicrobial dressings work the same', link: 'Watch' }, { img: 'vida-1.jpg', t: 'How Flaminal® provides antimicrobial protection', link: 'Watch' }, { img: 'vida-2.jpg', t: 'Why debridement matters', link: 'Watch' }] }),
         download({ t: 'Rheology in DFU care', doc: ['Clinical study and case report', 'Rheology in DFU care'], list: ['1 clinical study', '1 case report'] }),
         products('Introducing Flamicare')
+      ] },
+    { id: 'N2', name: 'Personal newsletter', type: 'Based on newsletter 2', use: 'A personal message from the Medical team, with product facts, the welcome pack and the YouTube channels.',
+      line: ['Hero, text and image, white', 'Image and text, product left', 'Text with accent line', 'Document', 'Image and text, laptop left, 2 buttons', 'Products, whole range'],
+      note: 'Built from the same modules as N1. Only the order and the options differ.',
+      mods: () => [
+        hero({ v: 'split', color: 'white', img: 'portret-astrid-n2.jpg', fit: 1, t: 'Hi Sijo!', p: ['A 20 sec video message from Astrid to unlock direct access to our Medical team.'], b: [{ t: 'Watch the message', icon: 'play' }], cap: ['Astrid Fremau', 'Head of Medical'] }),
+        imgtext({ side: 'left', size: 'third', fit: 1, top: 1, img: 'pk-flaminal.jpg', t: 'Did you know?', p: ['Flaminal protects against microbes. Preserve the cells that heal.', 'Its unique enzyme alginogel combines antimicrobial protection, continuous debridement and exudate management, <b>while remaining non-cytotoxic to the healthy cells needed for healing</b>.'] }),
+        text({ t: 'Did you know?', p: ['<b>Flaminal covers different indications:</b> leg ulcers, diabetic foot ulcers, superficial and deep partial thickness burns, post-surgical wounds, traumatic wounds, pressure ulcers, MASD, skin tears and oncology wounds.'], accent: 'If not, don’t forget to download your Flaminal welcome pack!' }),
+        download({ doc: ['Welcome pack', 'Everything to get started with Flaminal®'], list: ['1 video', '1 case report', 'AMR brochure', 'DFU management'] }),
+        imgtext({ side: 'left', size: 'half', fit: 1, img: 'laptop.jpg', t: 'Explore more for free.', p: ['Our channels bring together expert insights, clinical evidence and product videos.'], b: [{ t: 'Flaminal', icon: 'yt' }, { t: 'Flen Health', icon: 'yt' }] }),
+        products({})
       ] }
   ]},
   onb: { name: 'Welcome', color: '#E30613', why: 'The first email after sign-up: introduction to Flen Health and Flamicare, and the welcome pack.', versions: [
