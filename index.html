@@ -58,8 +58,8 @@
 .t-news{--a:var(--blue);--hero:var(--blue);--hero-ink:#fff;--hero-t:#fff;--hero-k:#8FD3F4}
 .t-onb{--a:var(--sky);--hero:var(--skyt);--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--sky)}
 .t-sub{--a:var(--red);--hero:#fff;--hero-ink:var(--ink);--hero-t:var(--blue);--hero-k:var(--blue)}
-.t-grey{--a:var(--red);--hero:var(--slate);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--red)}
-.t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red)}
+.t-grey{--a:var(--red);--hero:var(--slate);--hero-ink:#fff;--hero-t:#fff;--hero-k:#fff;--blue:var(--slate)}
+.t-white{--a:var(--red);--hero:#fff;--hero-ink:var(--slate);--hero-t:var(--slate);--hero-k:var(--red);--blue:var(--slate)}
 .t-hydro{--a:#003DA6;--hero:#003DA6;--hero-ink:#fff;--hero-t:#fff;--hero-k:#009FE3}
 .t-forte{--a:#003DA6;--hero:#FBBA00;--hero-ink:#003DA6;--hero-t:#003DA6;--hero-k:#003DA6}
 .t-gel{--a:#FAFA02;--hero:#ECF0F5;--hero-ink:#575961;--hero-t:#0500B8;--hero-k:#0500B8;--blue:#0500B8}
@@ -74,7 +74,7 @@
 .t-gel .cta .box .btn:not(.sec){background:#FAFA02;color:#0500B8}
 .t-gel .cta .box .btn svg rect,.t-gel .cta .box .btn svg circle{fill:#0500B8}
 .t-hydro,.t-forte{--blue:#003DA6}
-.t-hydro .btn,.t-forte .btn{background:#003DA6;color:#fff}
+.t-hydro .btn:not(.sec),.t-forte .btn:not(.sec){background:#003DA6;color:#fff}
 .t-hydro .hero .btn:not(.sec),.t-hydro .cta .box .btn:not(.sec),.t-forte .cta .box .btn:not(.sec){background:#FBBA00;color:#003DA6}
 .t-hydro .hero .btn:not(.sec) svg rect,.t-hydro .hero .btn:not(.sec) svg circle,.t-hydro .cta .box .btn:not(.sec) svg rect,.t-hydro .cta .box .btn:not(.sec) svg circle,.t-forte .cta .box .btn:not(.sec) svg rect,.t-forte .cta .box .btn:not(.sec) svg circle{fill:#003DA6}
 .t-hydro .hero .btn:not(.sec) svg path[fill],.t-hydro .cta .box .btn:not(.sec) svg path[fill],.t-forte .cta .box .btn:not(.sec) svg path[fill]{fill:#FBBA00}
@@ -842,7 +842,7 @@ const themeOf = v => cur.brand === 'flaminal' ? 't-hydro' : cur.brand === 'flami
 function overview() {
   document.querySelector('.app').classList.remove('solo');
   $('#side').innerHTML = `<h2>Colours and font</h2>
-    <div class="swr">${[['#E30613', 'Red', 'Flen Health buttons'], ['#50535A', 'Grey', 'Flen Health hero, footer'], ['#023EA5', 'Blue', 'titles in the body'], ['#EAF5FC', 'Light blue', 'panels'], ['#003DA6', 'Flaminal blue', 'Flaminal hero, buttons'], ['#FBBA00', 'Flaminal yellow', 'Flaminal Forte, hero buttons'], ['#0500B8', 'Flamigel blue', 'Flamigel titles, buttons, CTA'], ['#FAFA02', 'Flamigel yellow', 'Flamigel accents'], ['#2A317D', 'Flamigel RT navy', 'Flamigel RT hero, CTA'], ['#E75525', 'Flamigel RT orange', 'Flamigel RT buttons']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
+    <div class="swr">${[['#E30613', 'Red', 'Flen Health buttons'], ['#50535A', 'Grey', 'Flen Health hero, titles, footer'], ['#EAF5FC', 'Light blue', 'panels'], ['#003DA6', 'Flaminal blue', 'Flaminal hero, buttons'], ['#FBBA00', 'Flaminal yellow', 'Flaminal Forte, hero buttons'], ['#0500B8', 'Flamigel blue', 'Flamigel titles, buttons, CTA'], ['#FAFA02', 'Flamigel yellow', 'Flamigel accents'], ['#2A317D', 'Flamigel RT navy', 'Flamigel RT hero, CTA'], ['#E75525', 'Flamigel RT orange', 'Flamigel RT buttons']].map(c => `<div><i style="background:${c[0]}"></i><b>${c[1]}</b>${c[0]}<br>${c[2]}</div>`).join('')}<div><i style="background:var(--spectrum)"></i><b>Spectrum</b>bar</div></div>
     <div class="fontdemo"><b>Montserrat SemiBold</b><span>Titles. Body text in Montserrat Regular, with Arial as fallback.</span></div>
     <h2 style="margin-top:24px">Eight modules, one line</h2><p class="use">All templates use the same eight section modules and follow the same order: hero, key info, content, action, close.</p>
     <a href="#mods" class="lsb-like" data-lib="1">See the modules</a>`;
