@@ -29,7 +29,7 @@
 .pad{padding:40px}
 @container (max-width:480px){.pad{padding:30px 20px}}
 /* typography */
-.k{font:600 15px/1.35 var(--mont);letter-spacing:0;color:var(--a);margin:0 0 10px}
+.k{font:500 15px/1.35 var(--mont);letter-spacing:0;color:var(--a);margin:0 0 10px}
 .k.it{font:italic 500 15px var(--mont);letter-spacing:0;text-transform:none}
 .h1{font:var(--hw) var(--h1)/var(--hl) var(--mont);letter-spacing:var(--ht);color:var(--blue);margin:0 0 16px}
 .h2{font:var(--hw) var(--h2)/var(--hl) var(--mont);letter-spacing:var(--ht);color:var(--blue);margin:0 0 12px}
@@ -262,7 +262,7 @@
 .lp-n{display:flex;align-items:center;gap:20px;padding:22px 56px;border-bottom:1px solid var(--line)}
 .lp-n img{height:40px}.lp-n span{margin-left:auto;font:500 15px var(--mont);color:var(--mut)}.lp-n span a{color:var(--blue);font-weight:600;text-decoration:none}
 .lp-h{background:var(--skyt);display:grid;grid-template-columns:1fr 470px;gap:64px;padding:72px 56px 80px;align-items:start}
-.lp-h .h1{font-size:52px;line-height:1.08}
+.lp-h .h1{font-size:52px;line-height:1.08;font-weight:500}.lp-h .h1 b{font-weight:700}
 .lp-h .p{font-size:19px;max-width:560px}
 .lp-in{display:grid;grid-template-columns:210px 1fr;gap:40px;align-items:center;margin-top:36px}
 .lp-in .check{grid-template-columns:1fr;gap:16px}
@@ -318,6 +318,7 @@
 .web.b-flamigel .wband .btn,.web.b-flamigel .lp-f .btn{background:#FAFA02;color:#0500B8}
 .web.b-flamigel .wband .btn svg rect,.web.b-flamigel .wband .btn svg circle{fill:#0500B8}
 .web.b-flamigel .check li::before{background-color:#FAFA02}
+.web.b-flen .check li::before{background:#FDE7E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23E30613' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .web.b-flamigel .k{display:inline-block;background:#FAFA02;color:#0500B8!important;padding:6px 12px;border-radius:999px;font-size:13px}
 .web .lp-n .wm{margin-left:0}.web .wm{display:flex;flex-direction:column;line-height:1}.web .wm b{font:700 30px/1 var(--mont);letter-spacing:-.01em}.web .wm sup{font-size:12px;vertical-align:14px}.web .wm small{font:500 12px/1 var(--mont);color:var(--mut);margin-top:6px}.lp-foot span:last-child{margin-left:auto}
 @container (max-width:600px){
@@ -729,7 +730,7 @@ function landing(mob) {
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Questions? <a href="#">Contact our team</a></span></div>
   
   <div class="lp-h">
-    <div class="lp-t"><p class="k" style="color:var(--org)">Free self-care guide</p><h1 class="h1">Sore skin from a mask all day?</h1>
+    <div class="lp-t"><p class="k" style="color:var(--org)">Free self-care guide</p><h1 class="h1">Sore skin from a mask <b>all day?</b></h1>
       <p class="p lead">Redness, chafing and small wounds behind the ears or on the nose heal faster when you treat them early. This short guide shows you how, step by step.</p>
       <div class="lp-in"><img class="gcimg" src="${IMG}guide-cover-${cur.brand || 'flen'}.png" alt="Self-care guide">
         <ul class="check"><li><b>Recognise it early</b>the first signs of pressure and friction damage</li><li><b>Treat it at home</b>clean, protect and soothe in three steps</li><li><b>Prevent it</b>simple habits for long shifts behind a mask</li></ul></div></div>
@@ -759,7 +760,7 @@ function eventPage(mob) {
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Questions? <a href="#">Contact our team</a></span></div>
   
   <div class="lp-h">
-    <div class="lp-t"><p class="k" style="color:var(--org)">Flen Health Roadshow</p><h1 class="h1">Educational Wound Care Day</h1>
+    <div class="lp-t"><p class="k" style="color:var(--org)">Flen Health Roadshow</p><h1 class="h1">Educational <b>Wound Care Day</b></h1>
       <p class="p lead">A day to explore the latest in wound care. Learn from experts, discuss best practices and meet colleagues, at a venue near you.</p>
       <ul class="ev-facts"><li>${I.cal}<span><b>${T('[dates]')}</b>one day, 09:00 to 16:00</span></li><li>${I.pin}<span><b>Three venues</b>pick the one near you</span></li><li>${I.flag}<span><b>Free</b>for healthcare professionals</span></li></ul>
       <div class="ev-ph" style="background-image:url(${IMG}foto-event.jpg)"></div></div>
@@ -797,7 +798,7 @@ function contactPage(mob) {
   <div class="lp-n"><img src="assets/mail/flen-health-logo.png" alt="Flen Health"><span>Adverse event? <a href="#">Safety request</a></span></div>
   
   <div class="lp-h">
-    <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to your regional wound care specialist</h1>
+    <div class="lp-t"><p class="k" style="color:var(--sky)">For hospitals, clinics and care organisations</p><h1 class="h1">Talk to your regional <b>wound care specialist</b></h1>
       <p class="p lead">Tell us who you are and where you work. Your regional Flen Health specialist gets in touch to answer your questions, show the products and help you get started.</p>
       <ul class="ct-gets"><li><i>${ic.talk}</i><div><b>Advice for your practice</b><span>which product fits which wound, and how to use it in your protocol</span></div></li><li><i>${ic.pack}</i><div><b>A product demonstration</b><span>at your ward or practice, or online</span></div></li><li><i>${ic.cart}</i><div><b>Ordering and pricing</b><span>through our office or distribution partner in your region</span></div></li></ul>
       <div class="ct-team"><div class="ct-ph">${['spk-andy.jpg', 'spk-booth.jpg', 'spk-kristine.jpg', 'spk-astrid.jpg'].map(x => `<div style="background-image:url(${IMG + x})"></div>`).join('')}</div><p><b>Our regional specialists</b>Wound care experts who work with hospitals, clinics and home care teams in more than 40 countries.</p></div></div>
