@@ -266,6 +266,7 @@
 .lp-h .p{font-size:19px;max-width:560px}
 .lp-in{display:grid;grid-template-columns:210px 1fr;gap:40px;align-items:center;margin-top:36px}
 .lp-in .check{grid-template-columns:1fr;gap:16px}
+.lp-in .gcimg{width:250px;max-width:none;display:block;margin:-30px 0 -30px -20px}
 .lp-f{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(11,31,85,.12)}
 .lp-f .in{padding:32px 34px 30px}
 .lp-f .h3{font-size:24px;margin-bottom:6px}
@@ -322,7 +323,7 @@
 @container (max-width:600px){
   .lp-n{padding:16px 20px}.lp-n img{height:30px}.lp-n span{font-size:13px}
   .lp-h{grid-template-columns:1fr;gap:0;padding:36px 20px 40px}.lp-t{display:contents}.lp-t>*{order:1}.lp-f{order:2;margin-top:26px}.lp-in{order:3}.lp-h .h1{font-size:34px}.lp-h .p{font-size:16px}
-  .lp-in{grid-template-columns:1fr;gap:28px;margin-top:36px}.lp-in .gc{width:180px;margin-left:8px}
+  .lp-in{grid-template-columns:1fr;gap:28px;margin-top:36px}.lp-in .gc{width:180px;margin-left:8px}.lp-in .gcimg{width:220px;margin:-20px 0 -20px -10px}
   .lp-f .in{padding:26px 20px 24px}.lp-f .two{grid-template-columns:1fr;gap:0}
   .lp-ch{grid-template-columns:1fr}
   .lp-au{grid-template-columns:1fr;gap:24px}.lp-au .ph{width:140px}.lp-au img.cut{width:220px}.wsec.au .lp-au>div:last-child{padding-bottom:40px}.lp-au q{font-size:20px}
@@ -652,7 +653,7 @@ const T = {
     { id: 'D1', name: 'Your download', type: 'New', use: 'Sent right after the form on the Downloadable landing page. The guide and its download button come first, then what is inside, the product and the next step.',
       line: ['Hero, text and image: the cover and the download button', 'List, checklist: what is inside', 'Image and text: the product of the guide', 'Call to action: talk to a specialist', ''],
       mods: () => [
-        hero({ v: 'split', img: 'guide-cover.png', fit: true, k: 'Your free guide', t: 'Here is your guide, <span class="tok">Sarah</span>', p: ['Thank you for downloading it. Keep it close: it fits in your first-aid kit.'], b: [{ t: 'Download the guide', icon: 'dl' }] }),
+        hero({ v: 'split', img: 'guide-cover-' + (cur.brand || 'flen') + '.png', fit: true, k: 'Your free guide', t: 'Here is your guide, <span class="tok">Sarah</span>', p: ['Thank you for downloading it. Keep it close: it fits in your first-aid kit.'], b: [{ t: 'Download the guide', icon: 'dl' }] }),
         list({ t: 'What is inside', check: [['Recognise it early.', ' The first signs of pressure and friction from a mask.'], ['Treat it at home.', ' Clean, protect and soothe, step by step.'], ['Prevent it.', ' Small habits that keep the skin healthy during long shifts.'], ['When to ask for help.', ' The signs that need a healthcare professional.']] }),
         imgtext({ side: 'right', fit: true, img: 'pk-flamigel.jpg', k: 'Used in the guide', t: 'Flamigel®', p: ['A hydro-active gel that cools and soothes, and supports the healing of superficial skin injuries.'], b: [{ t: 'About Flamigel' }] }),
         cta({ t: 'Questions about wound care?', p: ['Talk to your regional Flen Health specialist.'], b: [{ t: 'Get in touch' }] })
@@ -731,7 +732,7 @@ function landing(mob) {
   <div class="lp-h">
     <div class="lp-t"><p class="k" style="color:var(--org)">Free self-care guide</p><h1 class="h1">Sore skin from a mask all day?</h1>
       <p class="p lead">Redness, chafing and small wounds behind the ears or on the nose heal faster when you treat them early. This short guide shows you how, step by step.</p>
-      <div class="lp-in">${guideCover()}
+      <div class="lp-in"><img class="gcimg" src="${IMG}guide-cover-${cur.brand || 'flen'}.png" alt="Self-care guide">
         <ul class="check"><li><b>Recognise it early</b>the first signs of pressure and friction damage</li><li><b>Treat it at home</b>clean, protect and soothe in three steps</li><li><b>Prevent it</b>simple habits for long shifts behind a mask</li></ul></div></div>
     <div class="lp-f"><div class="in"><h2 class="h3">Download the free guide</h2><p class="sub">Fill in your details and the guide is in your inbox within a minute.</p>
       <div class="two">${f('First name', 'Your first name')}${f('Last name', 'Your last name')}</div>
